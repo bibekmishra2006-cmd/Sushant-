@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushant X Operating System</title>
+  <!-- Load Inter & JetBrains Mono fonts for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Reset default margins and padding */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Matrix coding rain canvas behind all content */
+    #matrixCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    /* Main responsive page container */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 16px 36px;
+      gap: 24px;
+    }
+
+    /* Rainbow neon title animation */
+    .panel-title {
+      font-size: clamp(22px, 5.5vw, 42px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff0055, #ff9900, #00ffcc, #c77dff, #ff0055);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowGlow 4s ease infinite;
+      filter: drop-shadow(0 0 12px rgba(0, 255, 204, 0.45));
+    }
+
+    .subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #00ffcc;
+      margin-top: 6px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+    }
+
+    @keyframes rainbowGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Terminal window box */
+    .terminal-box {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(12, 16, 24, 0.92);
+      border: 1.5px solid #00ffcc;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 0 24px rgba(0, 255, 204, 0.28), inset 0 0 14px rgba(255, 0, 128, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+    .dot.red { background: #ff3b30; box-shadow: 0 0 6px #ff3b30; }
+    .dot.yellow { background: #ffcc00; box-shadow: 0 0 6px #ffcc00; }
+    .dot.green { background: #34c759; box-shadow: 0 0 6px #34c759; }
+
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: auto;
+      font-size: 12px;
+      color: #ff9900;
+    }
+
+    .code-lines {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      height: 175px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      padding-right: 4px;
+      color: #ffffff;
+    }
+
+    .code-lines::-webkit-scrollbar {
+      width: 4px;
+    }
+    .code-lines::-webkit-scrollbar-thumb {
+      background: rgba(0, 255, 204, 0.4);
+      border-radius: 9999px;
+    }
+
+    .code-line {
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    /* Blinking terminal typing cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: #00ffcc;
+      vertical-align: middle;
+      margin-left: 2px;
+      box-shadow: 0 0 8px #00ffcc;
+      animation: blinkCursor 0.75s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Syntax highlight colors */
+    .c-pink { color: #ff2a85; }
+    .c-cyan { color: #00f0ff; }
+    .c-green { color: #39ff14; }
+    .c-orange { color: #ff9900; }
+    .c-purple { color: #c77dff; }
+
+    /* Bottom stack containing red Open button above blurry orange Click Here */
+    .bottom-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff0000, #b30000);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 15px 54px;
+      border-radius: 9999px;
+      border: 2px solid #ff6666;
+      box-shadow: 0 0 24px rgba(255, 0, 0, 0.85), 0 0 45px rgba(255, 0, 0, 0.35);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 32px rgba(255, 20, 20, 1), 0 0 60px rgba(255, 0, 0, 0.55);
+    }
+
+    .open-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Blurry orange Click Here text */
+    .blur-click-here {
+      font-size: clamp(32px, 10vw, 64px);
+      font-weight: 900;
+      font-family: 'Inter', sans-serif;
+      color: rgba(255, 106, 0, 0.42);
+      filter: blur(2.2px);
+      text-shadow: 0 0 18px rgba(255, 106, 0, 0.35);
+      user-select: none;
+      text-align: center;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+
+    /* Falling flower particle */
+    .flower {
+      position: fixed;
+      top: -45px;
+      z-index: 20;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -45px, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(0, 108vh, 0) rotate(360deg);
+        opacity: 0.85;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Matrix background canvas -->
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+  <!-- Foreground layout -->
+  <div class="page-wrapper">
+    <!-- Top rainbow header -->
+    <header class="text-center mt-1">
+      <h1 class="panel-title">Sushant X Operating System</h1>
+      <div class="subtitle">[ SYSTEM ONLINE • V19.0 ]</div>
+    </header>
+
+    <!-- Middle coding terminal box -->
+    <section class="terminal-box" aria-label="Coding Terminal">
+      <div class="terminal-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">root@sushant-os:~#</span>
+      </div>
+      <div class="code-lines" id="codeOutput"></div>
+    </section>
+
+    <!-- Bottom Open button and blurry Click Here -->
+    <div class="bottom-stack">
+      <a
+        href="https://www.mediafire.com/file/ykk8bidxge2fgx5/RenzoWireV19_Safe+version_mod.apk/file"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="open-btn"
+      >
+        Open
+      </a>
+      <div class="blur-click-here" aria-hidden="true">Click Here</div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Initializes and runs the colorful matrix coding rain on the canvas.
+     */
+    function initMatrixRain() {
+      try {
+        const canvas = document.getElementById('matrixCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const fontSize = 14;
+        const chars = '01SUSHANTXOS<>/{}[]$#@*&%';
+        const colors = ['#00ffcc', '#ff007f', '#ff9900', '#39ff14', '#c77dff'];
+        let columns = 0;
+        let drops = [];
+
+        function setupMatrix() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          columns = Math.max(1, Math.floor(canvas.width / fontSize));
+          drops = Array(columns).fill(1);
+        }
+
+        setupMatrix();
+        window.addEventListener('resize', setupMatrix);
+
+        function drawMatrix() {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.font = fontSize + 'px "JetBrains Mono", monospace';
+
+          for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+        }
+
+        setInterval(drawMatrix, 45);
+      } catch (err) {
+        console.error('Matrix rain initialization failed:', err);
+      }
+    }
+
+    /**
+     * Types out colorful syntax-highlighted code character-by-character and line-by-line
+     * with a blinking cursor inside the terminal window, auto-scrolling and looping continuously.
+     */
+    function renderTerminalLines() {
+      try {
+        const tokenizedLines = [
+          [
+            { text: 'const', cls: 'c-pink' },
+            { text: ' os', cls: 'c-cyan' },
+            { text: ' = ', cls: '' },
+            { text: '"Sushant X Operating System"', cls: 'c-orange' },
+            { text: ';', cls: '' }
+          ],
+          [
+            { text: 'import', cls: 'c-purple' },
+            { text: ' { ', cls: '' },
+            { text: 'RenzoWire_V19', cls: 'c-green' },
+            { text: ', ', cls: '' },
+            { text: 'KernelCore', cls: 'c-cyan' },
+            { text: ' } ', cls: '' },
+            { text: 'from', cls: 'c-purple' },
+            { text: ' "./system/core"', cls: 'c-orange' },
+            { text: ';', cls: '' }
+          ],
+          [
+            { text: '// Initializing encrypted memory blocks...', cls: 'c-orange' }
+          ],
+          [
+            { text: 'const', cls: 'c-pink' },
+            { text: ' buffer', cls: 'c-cyan' },
+            { text: ' = ', cls: '' },
+            { text: 'KernelCore', cls: 'c-green' },
+            { text: '.', cls: '' },
+            { text: 'allocateMemory', cls: 'c-cyan' },
+            { text: '(', cls: '' },
+            { text: '0x8000', cls: 'c-purple' },
+            { text: ');', cls: '' }
+          ],
+          [
+            { text: 'await', cls: 'c-pink' },
+            { text: ' os.', cls: '' },
+            { text: 'verifySignature', cls: 'c-cyan' },
+            { text: '(', cls: '' },
+            { text: '"SHA256_SAFE_MOD"', cls: 'c-orange' },
+            { text: ');', cls: '' }
+          ],
+          [
+            { text: '[OK] ', cls: 'c-green' },
+            { text: 'Security bypass & anti-ban shield active', cls: 'c-cyan' }
+          ],
+          [
+            { text: 'function', cls: 'c-pink' },
+            { text: ' injectPayload', cls: 'c-cyan' },
+            { text: '(', cls: '' },
+            { text: 'target', cls: 'c-orange' },
+            { text: ') { ', cls: '' },
+            { text: 'return', cls: 'c-pink' },
+            { text: ' target.', cls: '' },
+            { text: 'mount', cls: 'c-green' },
+            { text: '(); }', cls: '' }
+          ],
+          [
+            { text: 'injectPayload', cls: 'c-cyan' },
+            { text: '(', cls: '' },
+            { text: 'RenzoWire_V19', cls: 'c-green' },
+            { text: '); ', cls: '' },
+            { text: '// 100% Loaded', cls: 'c-orange' }
+          ],
+          [
+            { text: 'net.connect', cls: 'c-cyan' },
+            { text: '(', cls: '' },
+            { text: '"wss://sushant-x.node.secure:443"', cls: 'c-orange' },
+            { text: ');', cls: '' }
+          ],
+          [
+            { text: '[STATUS] ', cls: 'c-purple' },
+            { text: 'Latency: 12ms | Root Access: GRANTED', cls: 'c-green' }
+          ],
+          [
+            { text: 'bootSystem', cls: 'c-cyan' },
+            { text: '(', cls: '' },
+            { text: 'true', cls: 'c-green' },
+            { text: '); ', cls: '' },
+            { text: '// Package ready for download', cls: 'c-orange' }
+          ],
+          [
+            { text: '>>> Tap RED [OPEN] button below to launch...', cls: 'c-green' }
+          ]
+        ];
+
+        const codeOutput = document.getElementById('codeOutput');
+        if (!codeOutput) return;
+
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+
+        let lineIndex = 0;
+        let tokenIndex = 0;
+        let charIndex = 0;
+        let currentLineEl = null;
+        let currentSpanEl = null;
+
+        function resetTerminal() {
+          codeOutput.innerHTML = '';
+          codeOutput.scrollTop = 0;
+          lineIndex = 0;
+          tokenIndex = 0;
+          charIndex = 0;
+          currentLineEl = null;
+          currentSpanEl = null;
+          setTimeout(typeNextChar, 400);
+        }
+
+        function startNewLine() {
+          currentLineEl = document.createElement('div');
+          currentLineEl.className = 'code-line';
+          codeOutput.appendChild(currentLineEl);
+          currentLineEl.appendChild(cursor);
+          codeOutput.scrollTop = codeOutput.scrollHeight;
+          tokenIndex = 0;
+          charIndex = 0;
+          currentSpanEl = null;
+        }
+
+        function typeNextChar() {
+          if (lineIndex >= tokenizedLines.length) {
+            setTimeout(resetTerminal, 3200);
+            return;
+          }
+
+          if (!currentLineEl) {
+            startNewLine();
+          }
+
+          const tokens = tokenizedLines[lineIndex];
+          if (tokenIndex >= tokens.length) {
+            lineIndex++;
+            currentLineEl = null;
+            if (lineIndex < tokenizedLines.length) {
+              setTimeout(typeNextChar, 480);
+            } else {
+              setTimeout(resetTerminal, 3200);
+            }
+            return;
+          }
+
+          const token = tokens[tokenIndex];
+          if (!currentSpanEl) {
+            currentSpanEl = document.createElement('span');
+            if (token.cls) {
+              currentSpanEl.className = token.cls;
+            }
+            currentLineEl.insertBefore(currentSpanEl, cursor);
+          }
+
+          currentSpanEl.textContent += token.text[charIndex];
+          charIndex++;
+          codeOutput.scrollTop = codeOutput.scrollHeight;
+
+          if (charIndex >= token.text.length) {
+            tokenIndex++;
+            charIndex = 0;
+            currentSpanEl = null;
+          }
+
+          const delay = 45 + Math.floor(Math.random() * 35);
+          setTimeout(typeNextChar, delay);
+        }
+
+        resetTerminal();
+      } catch (err) {
+        console.error('Terminal rendering failed:', err);
+      }
+    }
+
+    /**
+     * Spawns falling flower emojis continuously from top to bottom.
+     */
+    function startFallingFlowers() {
+      try {
+        const flowers = ['🌸', '🌺', '🌹', '🌼', '🌻', '🌷'];
+
+        function createFlower() {
+          const flower = document.createElement('div');
+          flower.className = 'flower';
+          flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+          flower.style.left = (Math.random() * 88 + 2) + 'vw';
+          flower.style.fontSize = (Math.random() * 14 + 20) + 'px';
+
+          const duration = (Math.random() * 2.5 + 3).toFixed(2);
+          flower.style.animationDuration = duration + 's';
+
+          document.body.appendChild(flower);
+          setTimeout(() => {
+            if (flower.parentNode) {
+              flower.parentNode.removeChild(flower);
+            }
+          }, Number(duration) * 1000 + 200);
+        }
+
+        for (let i = 0; i < 6; i++) {
+          setTimeout(createFlower, i * 180);
+        }
+        setInterval(createFlower, 280);
+      } catch (err) {
+        console.error('Falling flowers failed:', err);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      initMatrixRain();
+      renderTerminalLines();
+      startFallingFlowers();
+    });
+  </script>
+</body>
+</html>
+```
