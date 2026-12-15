@@ -383,7 +383,6 @@
       text-transform: uppercase;
       transition: all 0.35s ease;
 
-      /* Locked State Styles */
       color: var(--locked-text);
       background: linear-gradient(135deg, #1c221f, #2a332e);
       border: 2px solid #44524a;
@@ -551,7 +550,6 @@
 
   <!-- Main Content Container -->
   <div class="main-wrapper">
-    <!-- Title Above Terminal Box -->
     <h1 class="header-title" id="headerTitle">SUSHANT X OPERATING PANEL SYSTEM</h1>
 
     <!-- 2 Mandatory WhatsApp Channel Join Cards -->
@@ -607,7 +605,7 @@
     <div class="modal-box">
       <div class="modal-title">ADMIN ACCESS</div>
       <div class="modal-desc">Enter password to view or update the live destination URL.</div>
-      <input type="password" id="adminPassInput" class="modal-input" placeholder="Enter Password (PANEL123)" />
+      <input type="password" id="adminPassInput" class="modal-input" placeholder="Enter Password" />
       <div class="modal-btns">
         <button class="btn-save" id="unlockBtn">UNLOCK</button>
         <button class="btn-cancel" id="closePassModal">CANCEL</button>
@@ -632,7 +630,7 @@
 
   <script>
     /* ==========================================================================
-       CONFIGURATION: JSONBIN CREDENTIALS & YOUR WHATSAPP CHANNELS
+       CONFIGURATION: JSONBIN CREDENTIALS, ADMIN PASS & WHATSAPP CHANNELS
        ========================================================================== */
     const JSONBIN_API_KEY = "$2a$10$fDzubSiNDvwu833STJhhw.zqIzkwLMWjaYxOH2YOKMjL4F4ojLVkm";
     const JSONBIN_URL     = "https://api.jsonbin.io/v3/b/6b213c8475de94618d5cff5b";
