@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +11,7 @@
     // [EASY MEDIAFIRE LINK UPDATE]
     // Change the MediaFire link inside the quotes below whenever you upload a new file:
     // =========================================================================
-    const MEDIAFIRE_LINK = "https://www.mediafire.com";
+    let MEDIAFIRE_LINK = "https://www.mediafire.com";
     // =========================================================================
   </script>
 
@@ -36,6 +37,7 @@
       position: relative;
     }
 
+    /* Dense green Matrix rain canvas */
     #matrixCanvas {
       position: fixed;
       top: 0;
@@ -47,6 +49,7 @@
       pointer-events: none;
     }
 
+    /* Multi-flower falling animation overlay */
     #flowerContainer {
       position: fixed;
       top: 0;
@@ -80,6 +83,156 @@
       }
     }
 
+    /* Top-left "+" button */
+    .top-plus-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(52, 211, 153, 0.65);
+      background: rgba(8, 22, 16, 0.92);
+      color: #34d399;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .top-plus-btn:hover {
+      transform: scale(1.06);
+      background: #10b981;
+      color: #03130b;
+    }
+
+    /* Admin modal for password verification & target URL editing */
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .admin-modal-backdrop.active {
+      display: flex;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 380px;
+      background: #091510;
+      border: 1.5px solid rgba(52, 211, 153, 0.6);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.28);
+      color: #ffffff;
+    }
+
+    .admin-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .admin-modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #34d399;
+      font-family: monospace;
+    }
+
+    .close-modal-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .admin-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: #040c08;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .admin-input:focus {
+      border-color: #00ff88;
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.25);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .admin-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .admin-btn:active {
+      transform: scale(0.98);
+    }
+
+    .admin-btn.primary {
+      background: linear-gradient(90deg, #00c853, #00ff88);
+      color: #03150b;
+    }
+
+    .admin-btn.secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .admin-feedback {
+      min-height: 18px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-family: monospace;
+      color: #4ade80;
+    }
+
+    .admin-feedback.error {
+      color: #f87171;
+    }
+
+    /* Main centered container */
     .wrapper {
       position: relative;
       z-index: 2;
@@ -121,6 +274,7 @@
       letter-spacing: 1px;
     }
 
+    /* WhatsApp verification cards */
     .wa-section {
       width: 100%;
       display: flex;
@@ -209,6 +363,7 @@
       background: #00ff88;
     }
 
+    /* OS-style typewriter terminal window */
     .terminal-window {
       width: 100%;
       background: rgba(7, 13, 22, 0.92);
@@ -279,6 +434,7 @@
     .str { color: #4ade80; }
     .fn { color: #38bdf8; }
     .cm { color: #64748b; }
+
     .cursor {
       display: inline-block;
       width: 7px;
@@ -293,6 +449,7 @@
       50%, 100% { opacity: 0; }
     }
 
+    /* Center unlock controls */
     .center-action {
       width: 100%;
       display: flex;
@@ -357,6 +514,51 @@
   <canvas id="matrixCanvas"></canvas>
   <div id="flowerContainer"></div>
 
+  <!-- Top-left "+" button for admin password & link update -->
+  <button type="button" id="topPlusBtn" class="top-plus-btn" title="Edit MediaFire Link" onclick="openAdminModal()">+</button>
+
+  <!-- Admin modal -->
+  <div id="adminModalBackdrop" class="admin-modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="admin-modal" onclick="event.stopPropagation()">
+      <div class="admin-modal-header">
+        <span id="adminModalTitle" class="admin-modal-title">ADMIN ACCESS</span>
+        <button type="button" class="close-modal-btn" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="authStep">
+        <p class="admin-desc">Enter password to view and change the MediaFire link:</p>
+        <input
+          type="password"
+          id="adminPassInput"
+          class="admin-input"
+          placeholder="Password"
+          autocomplete="off"
+          onkeydown="if (event.key === 'Enter') verifyAdminPass()"
+        />
+        <div class="admin-actions">
+          <button type="button" class="admin-btn primary" onclick="verifyAdminPass()">Unlock</button>
+          <button type="button" class="admin-btn secondary" onclick="closeAdminModal()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="linkUpdateStep" style="display: none;">
+        <p class="admin-desc">Current MediaFire link is shown below. Replace it with your new link and press Update:</p>
+        <input
+          type="url"
+          id="newTargetLinkInput"
+          class="admin-input"
+          onkeydown="if (event.key === 'Enter') saveNewTargetLink()"
+        />
+        <div class="admin-actions">
+          <button type="button" class="admin-btn primary" onclick="saveNewTargetLink()">Update</button>
+          <button type="button" class="admin-btn secondary" onclick="resetSavedTargetLink()">Reset</button>
+        </div>
+      </div>
+
+      <div id="adminFeedback" class="admin-feedback"></div>
+    </div>
+  </div>
+
   <div class="wrapper">
     <div class="title-box">
       <div class="main-title">SUSHANT X OPERATING<br>SYSTEM</div>
@@ -387,8 +589,8 @@
             </svg>
           </div>
           <div class="wa-text-group">
-            <span class="wa-label">Join WhatsApp Group</span>
-            <span class="wa-sub">Official Community Access</span>
+            <span class="wa-label">Join WhatsApp Channel 2</span>
+            <span class="wa-sub">Official Updates Channel</span>
           </div>
         </div>
         <span id="badge2" class="wa-badge">JOIN</span>
@@ -410,26 +612,146 @@
     <div class="center-action">
       <button type="button" id="openBtn" class="open-btn" onclick="handleOpenAction()">OPEN</button>
       <a id="clickHereLink" class="click-here-link" onclick="handleOpenAction()">Click Here</a>
-      <div id="hintMsg" class="hint-msg">Join both WhatsApp options above to unlock (0/2)</div>
+      <div id="hintMsg" class="hint-msg">Join both WhatsApp channels above to unlock (0/2)</div>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("matrixCanvas");
-    const ctx = canvas.getContext("2d");
+    // -------------------------------------------------------------------------
+    // Link persistence helpers synced with top-level MEDIAFIRE_LINK
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY_LINK = "SUSHANT_X_MEDIAFIRE_LINK";
+    const DEFAULT_MEDIAFIRE_LINK = MEDIAFIRE_LINK;
 
-    function resizeMatrix() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const fontSize = 13;
-      columns = Math.floor(canvas.width / fontSize);
-      drops = Array(columns).fill(1);
+    function getActiveLink() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_LINK);
+        if (saved && saved.trim().length > 0) {
+          MEDIAFIRE_LINK = saved.trim();
+        }
+      } catch (err) {
+        // Fallback to in-memory MEDIAFIRE_LINK if storage is restricted
+      }
+      return MEDIAFIRE_LINK;
     }
 
+    getActiveLink();
+
+    function openAdminModal() {
+      const backdrop = document.getElementById("adminModalBackdrop");
+      const authStep = document.getElementById("authStep");
+      const linkStep = document.getElementById("linkUpdateStep");
+      const passInput = document.getElementById("adminPassInput");
+      const feedback = document.getElementById("adminFeedback");
+      const title = document.getElementById("adminModalTitle");
+
+      title.textContent = "ADMIN ACCESS";
+      authStep.style.display = "block";
+      linkStep.style.display = "none";
+      passInput.value = "";
+      feedback.textContent = "";
+      feedback.classList.remove("error");
+
+      backdrop.classList.add("active");
+      setTimeout(() => passInput.focus(), 60);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModalBackdrop").classList.remove("active");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "adminModalBackdrop") {
+        closeAdminModal();
+      }
+    }
+
+    function verifyAdminPass() {
+      const passInput = document.getElementById("adminPassInput");
+      const feedback = document.getElementById("adminFeedback");
+      const authStep = document.getElementById("authStep");
+      const linkStep = document.getElementById("linkUpdateStep");
+      const linkInput = document.getElementById("newTargetLinkInput");
+      const title = document.getElementById("adminModalTitle");
+
+      if (passInput.value === "PANEL123") {
+        title.textContent = "MEDIAFIRE LINK";
+        authStep.style.display = "none";
+        linkStep.style.display = "block";
+        linkInput.value = getActiveLink();
+        feedback.classList.remove("error");
+        feedback.textContent = "Loaded current MediaFire link.";
+        setTimeout(() => {
+          linkInput.focus();
+          linkInput.select();
+        }, 60);
+      } else {
+        feedback.classList.add("error");
+        feedback.textContent = "Wrong password!";
+      }
+    }
+
+    function saveNewTargetLink() {
+      const linkInput = document.getElementById("newTargetLinkInput");
+      const feedback = document.getElementById("adminFeedback");
+      let val = linkInput.value.trim();
+
+      if (!val) {
+        feedback.classList.add("error");
+        feedback.textContent = "Link cannot be empty.";
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(val)) {
+        val = "https://" + val;
+        linkInput.value = val;
+      }
+
+      MEDIAFIRE_LINK = val;
+      try {
+        localStorage.setItem(STORAGE_KEY_LINK, val);
+      } catch (err) {
+        // Ignore storage write errors
+      }
+
+      feedback.classList.remove("error");
+      feedback.textContent = "Saved! OPEN / Click Here will now open this link.";
+      document.getElementById("hintMsg").textContent =
+        "Target link updated. Join both channels to open (" +
+        ((joined1 ? 1 : 0) + (joined2 ? 1 : 0)) + "/2)";
+    }
+
+    function resetSavedTargetLink() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_LINK);
+      } catch (err) {
+        // Ignore storage remove errors
+      }
+      MEDIAFIRE_LINK = DEFAULT_MEDIAFIRE_LINK;
+      const linkInput = document.getElementById("newTargetLinkInput");
+      const feedback = document.getElementById("adminFeedback");
+      linkInput.value = MEDIAFIRE_LINK;
+      feedback.classList.remove("error");
+      feedback.textContent = "Reset to https://www.mediafire.com";
+    }
+
+    // -------------------------------------------------------------------------
+    // Dense green Matrix rain canvas animation
+    // -------------------------------------------------------------------------
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
     const matrixGlyphs = "01アイウエオカキクケコサシスセソタチツテトSUSHANTX0123456789@#$%&*";
     const fontSize = 13;
     let columns = 1;
     let drops = [];
+
+    function resizeMatrix() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.max(1, Math.floor(canvas.width / fontSize));
+      drops = Array(columns).fill(1);
+    }
+
     resizeMatrix();
     window.addEventListener("resize", resizeMatrix);
 
@@ -452,6 +774,9 @@
     }
     setInterval(drawMatrix, 35);
 
+    // -------------------------------------------------------------------------
+    // Multi-flower falling animation
+    // -------------------------------------------------------------------------
     const flowerContainer = document.getElementById("flowerContainer");
     const flowers = ["🌸", "🌺", "🌼", "🌷", "🌹", "🌻", "💮", "🏵️"];
 
@@ -468,6 +793,9 @@
     }
     setInterval(spawnFlower, 320);
 
+    // -------------------------------------------------------------------------
+    // Continuous character-by-character typewriter terminal (up to 100 lines)
+    // -------------------------------------------------------------------------
     const terminalBody = document.getElementById("terminalBody");
     const MAX_LINES = 100;
     let totalGeneratedLines = 0;
@@ -476,7 +804,7 @@
       '<span class="kw">const</span> os = <span class="str">"Sushant X Operating System"</span>;',
       '<span class="kw">import</span> { RenzoWire_V1 } <span class="kw">from</span> <span class="str">"./core/wire"</span>;',
       '<span class="fn">initKernel</span>({ mode: <span class="str">"MATRIX_FLOW"</span>, threads: <span class="str">16</span> });',
-      '<span class="cm">// Verifying encrypted channel & group handshake...</span>',
+      '<span class="cm">// Verifying encrypted channel handshakes...</span>',
       '<span class="kw">async function</span> <span class="fn">syncPayload</span>(idx) { <span class="kw">return await</span> ping(idx); }',
       '<span class="kw">let</span> gateStatus = <span class="str">"LOCKED_UNTIL_JOIN"</span>;',
       '<span class="fn">mountModule</span>(<span class="str">"sushant-x-panel"</span>, { secure: <span class="kw">true</span> });'
@@ -543,9 +871,12 @@
     startNextTypedLine();
     setInterval(typeStep, 32);
 
+    // -------------------------------------------------------------------------
+    // Encoded WhatsApp channel URLs & two-step unlock verification
+    // -------------------------------------------------------------------------
     const _waVault = [
       [104,116,116,112,115,58,47,47,119,104,97,116,115,97,112,112,46,99,111,109,47,99,104,97,110,110,101,108,47,48,48,50,57,86,98,57,67,57,51,103,52,116,82,114,115,48,98,67,119,53,70,48,106],
-      [104,116,116,112,115,58,47,47,99,104,97,116,46,119,104,97,116,115,97,112,112,46,99,111,109,47,71,86,78,81,101,107,109,51,80,121,65,50,80,71,49,107,85,76,80,97,109,54,63,115,61,99,108,38,112,61,97,38,105,97,109,61,50]
+      [104,116,116,112,115,58,47,47,119,104,97,116,115,97,112,112,46,99,111,109,47,99,104,97,110,110,101,108,47,48,48,50,57,86,98,69,70,121,99,114,68,51,56,67,78,52,73,116,76,82,83,49,113]
     ];
 
     function resolveVault(idx) {
@@ -578,10 +909,10 @@
       const btn = document.getElementById("openBtn");
 
       if (count === 2) {
-        hint.textContent = "Unlocked (2/2)! Click OPEN to continue";
+        hint.textContent = "Unlocked (2/2)! Click OPEN or Click Here";
         btn.classList.add("ready");
       } else {
-        hint.textContent = `Join both WhatsApp options above to unlock (${count}/2)`;
+        hint.textContent = `Join both WhatsApp channels above to unlock (${count}/2)`;
       }
     }
 
@@ -589,12 +920,12 @@
       const hint = document.getElementById("hintMsg");
       if (!joined1 && !joined2) {
         window.open(resolveVault(0), "_blank", "noopener,noreferrer");
-        hint.textContent = "Step 1 opened: Join WhatsApp Channel & Group first";
+        hint.textContent = "Step 1 opened: Join both WhatsApp channels first";
         return;
       }
       if (joined1 && !joined2) {
         window.open(resolveVault(1), "_blank", "noopener,noreferrer");
-        hint.textContent = "Step 2 opened: Complete WhatsApp Group join";
+        hint.textContent = "Step 2 opened: Complete WhatsApp Channel 2 join";
         return;
       }
       if (!joined1 && joined2) {
@@ -603,8 +934,9 @@
         return;
       }
 
-      window.location.href = MEDIAFIRE_LINK;
+      window.location.href = getActiveLink();
     }
   </script>
 </body>
 </html>
+```
