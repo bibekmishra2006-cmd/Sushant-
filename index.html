@@ -1,555 +1,360 @@
- <!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ne">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sushant X Operating System</title>
-  <!-- Load Inter & JetBrains Mono fonts for clean typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <!-- Load Tailwind CSS for responsive layout utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Sushant X OS - Unlock Download</title>
+
+  <script>
+    // =========================================================================
+    // [यहाँबाट MediaFire को लिङ्क सजिलै चेन्ज गर्नुहोस्]
+    // GitHub मा अपलोड गर्दा तलको उद्धरण चिन्ह (" ") भित्रको लिङ्क मात्र फेर्नुहोस्:
+    // =========================================================================
+    const MEDIAFIRE_LINK = "https://www.mediafire.com";
+    // =========================================================================
+  </script>
 
   <style>
-    /* Reset default margins and padding */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background-color: #000000;
+    body {
+      background-color: #03140c;
+      background-image: radial-gradient(circle at center, #082e1c 0%, #020c07 100%);
       color: #ffffff;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow: hidden;
       position: relative;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Matrix coding rain canvas behind all content */
     #matrixCanvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
-      opacity: 0.34;
-      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
     }
 
-    /* Main responsive page container */
-    .page-wrapper {
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 28px 16px 36px;
-      gap: 24px;
-    }
-
-    /* Rainbow neon title animation */
-    .panel-title {
-      font-size: clamp(22px, 5.5vw, 42px);
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #ff0055, #ff9900, #00ffcc, #c77dff, #ff0055);
-      background-size: 300% 300%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowGlow 4s ease infinite;
-      filter: drop-shadow(0 0 12px rgba(0, 255, 204, 0.45));
-    }
-
-    .subtitle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      color: #00ffcc;
-      margin-top: 6px;
-      letter-spacing: 2px;
-      text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
-    }
-
-    @keyframes rainbowGlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Terminal window box */
-    .terminal-box {
-      width: 100%;
-      max-width: 500px;
-      background: rgba(12, 16, 24, 0.92);
-      border: 1.5px solid #00ffcc;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 0 24px rgba(0, 255, 204, 0.28), inset 0 0 14px rgba(255, 0, 128, 0.16);
-      backdrop-filter: blur(6px);
-    }
-
-    .terminal-header {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding-bottom: 9px;
-      margin-bottom: 12px;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 9999px;
-      display: inline-block;
-    }
-    .dot.red { background: #ff3b30; box-shadow: 0 0 6px #ff3b30; }
-    .dot.yellow { background: #ffcc00; box-shadow: 0 0 6px #ffcc00; }
-    .dot.green { background: #34c759; box-shadow: 0 0 6px #34c759; }
-
-    .terminal-title {
-      font-family: 'JetBrains Mono', monospace;
-      margin-left: auto;
-      font-size: 12px;
-      color: #ff9900;
-    }
-
-    .code-lines {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      line-height: 1.65;
-      height: 175px;
-      overflow-y: auto;
-      scroll-behavior: smooth;
-      padding-right: 4px;
-      color: #ffffff;
-    }
-
-    .code-lines::-webkit-scrollbar {
-      width: 4px;
-    }
-    .code-lines::-webkit-scrollbar-thumb {
-      background: rgba(0, 255, 204, 0.4);
-      border-radius: 9999px;
-    }
-
-    .code-line {
-      margin-bottom: 5px;
-      word-break: break-word;
-    }
-
-    /* Blinking terminal typing cursor */
-    .typing-cursor {
-      display: inline-block;
-      width: 8px;
-      height: 15px;
-      background-color: #00ffcc;
-      vertical-align: middle;
-      margin-left: 2px;
-      box-shadow: 0 0 8px #00ffcc;
-      animation: blinkCursor 0.75s step-end infinite;
-    }
-
-    @keyframes blinkCursor {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    /* Syntax highlight colors */
-    .c-pink { color: #ff2a85; }
-    .c-cyan { color: #00f0ff; }
-    .c-green { color: #39ff14; }
-    .c-orange { color: #ff9900; }
-    .c-purple { color: #c77dff; }
-
-    /* Bottom stack containing red Open button above blurry orange Click Here */
-    .bottom-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 6px;
-    }
-
-    .open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ff0000, #b30000);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 24px;
-      font-weight: 900;
-      padding: 15px 54px;
-      border-radius: 9999px;
-      border: 2px solid #ff6666;
-      box-shadow: 0 0 24px rgba(255, 0, 0, 0.85), 0 0 45px rgba(255, 0, 0, 0.35);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .open-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 32px rgba(255, 20, 20, 1), 0 0 60px rgba(255, 0, 0, 0.55);
-    }
-
-    .open-btn:active {
-      transform: scale(0.94);
-    }
-
-    /* Blurry orange Click Here text */
-    .blur-click-here {
-      font-size: clamp(32px, 10vw, 64px);
-      font-weight: 900;
-      font-family: 'Inter', sans-serif;
-      color: rgba(255, 106, 0, 0.42);
-      filter: blur(2.2px);
-      text-shadow: 0 0 18px rgba(255, 106, 0, 0.35);
-      user-select: none;
-      text-align: center;
-      letter-spacing: 2px;
-      pointer-events: none;
-    }
-
-    /* Falling flower particle */
-    .flower {
+    #flowerContainer {
       position: fixed;
-      top: -45px;
-      z-index: 20;
-      user-select: none;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      will-change: transform, opacity;
-      animation-name: fall;
-      animation-timing-function: linear;
-      animation-fill-mode: forwards;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flower {
+      position: absolute;
+      top: -50px;
+      user-select: none;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
     }
 
     @keyframes fall {
       0% {
-        transform: translate3d(0, -45px, 0) rotate(0deg);
-        opacity: 1;
+        transform: translateY(-50px) rotate(0deg) translateX(0px);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(25px);
       }
       100% {
-        transform: translate3d(0, 108vh, 0) rotate(360deg);
-        opacity: 0.85;
+        transform: translateY(110vh) rotate(360deg) translateX(-25px);
+        opacity: 0.3;
       }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(8, 18, 14, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid #00ff8866;
+      border-radius: 18px;
+      padding: 30px 22px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 255, 136, 0.25);
+    }
+
+    .header-tag {
+      font-family: monospace;
+      font-size: 13px;
+      color: #00ff88;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 8px #00ff88;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid #25d366;
+      background: rgba(37, 211, 102, 0.14);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .step-btn:hover:not(.completed) {
+      background: rgba(37, 211, 102, 0.28);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+    }
+
+    .step-btn.completed {
+      border-color: #00ff88;
+      background: rgba(0, 255, 136, 0.22);
+      color: #00ff88;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #25d366;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .step-btn.completed .status-badge {
+      background: #00ff88;
+    }
+
+    .progress-container {
+      width: 100%;
+      background: #14261e;
+      height: 9px;
+      border-radius: 10px;
+      margin: 20px 0 8px;
+      overflow: hidden;
+      border: 1px solid #00ff8833;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #25d366, #00ff88);
+      transition: width 0.4s ease;
+      box-shadow: 0 0 10px #00ff88;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 22px;
+    }
+
+    .open-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .open-btn.locked {
+      background: #111c17;
+      color: #64748b;
+      cursor: not-allowed;
+      border: 1px solid #1e332a;
+    }
+
+    .open-btn.unlocked {
+      background: linear-gradient(90deg, #00c853, #00ff88);
+      color: #02120a;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
     }
   </style>
 </head>
 <body>
-  <!-- Matrix background canvas -->
-  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
 
-  <!-- Foreground layout -->
-  <div class="page-wrapper">
-    <!-- Top rainbow header -->
-    <header class="text-center mt-1">
-      <h1 class="panel-title">Sushant X Operating System</h1>
-      <div class="subtitle">[ SYSTEM ONLINE • V19.0 ]</div>
-    </header>
+  <canvas id="matrixCanvas"></canvas>
+  <div id="flowerContainer"></div>
 
-    <!-- Middle coding terminal box -->
-    <section class="terminal-box" aria-label="Coding Terminal">
-      <div class="terminal-header">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-        <span class="terminal-title">root@sushant-os:~#</span>
-      </div>
-      <div class="code-lines" id="codeOutput"></div>
-    </section>
+  <div class="card">
+    <div class="header-tag">root@sushant-os:~# ./unlock</div>
+    <h1>फाइल अनलक गर्नुहोस्</h1>
+    <p class="subtitle">तलका दुवै WhatsApp मा Join भएपछि मात्र <b>OPEN</b> बटन थिच्न मिल्नेछ।</p>
 
-    <!-- Bottom Open button and blurry Click Here -->
-    <div class="bottom-stack">
-      <a
-        href="#"onclick="alert('Timro website banai dee sakeyako xu hai')"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="open-btn"
-      >
-        Open
-      </a>
-      <div class="blur-click-here" aria-hidden="true">Click Here</div>
+    <button id="btn1" class="step-btn" onclick="_verifyStep(1)">
+      <span>१. SUSHANT X VALI MODS Channel</span>
+      <span id="badge1" class="status-badge">JOIN</span>
+    </button>
+
+    <button id="btn2" class="step-btn" onclick="_verifyStep(2)">
+      <span>२. WhatsApp Group Join</span>
+      <span id="badge2" class="status-badge">JOIN</span>
+    </button>
+
+    <div class="progress-container">
+      <div id="progressBar" class="progress-bar"></div>
     </div>
+    <div id="progressText" class="progress-text">० / २ पूरा भयो (अहिले लक छ 🔒)</div>
+
+    <button id="openBtn" class="open-btn locked" onclick="_launchTarget()" disabled>
+      🔒 LOCKED - पहिला Join हुनुहोस्
+    </button>
   </div>
 
   <script>
-    /**
-     * Initializes and runs the colorful matrix coding rain on the canvas.
-     */
-    function initMatrixRain() {
-      try {
-        const canvas = document.getElementById('matrixCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
 
-        const fontSize = 14;
-        const chars = '01SUSHANTXOS<>/{}[]$#@*&%';
-        const colors = ['#00ffcc', '#ff007f', '#ff9900', '#39ff14', '#c77dff'];
-        let columns = 0;
-        let drops = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-        function setupMatrix() {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-          columns = Math.max(1, Math.floor(canvas.width / fontSize));
-          drops = Array(columns).fill(1);
+    const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノSUSHANTX0123456789@#$%";
+    const charArray = chars.split("");
+    const fontSize = 13;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(3, 20, 12, 0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#00ff88";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = charArray[Math.floor(Math.random() * charArray.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.965) {
+          drops[i] = 0;
         }
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 35);
 
-        setupMatrix();
-        window.addEventListener('resize', setupMatrix);
+    const flowerContainer = document.getElementById("flowerContainer");
+    const flowerTypes = ["🌸", "🌺", "🌼", "🌷", "🌹", "🌻", "💮", "🏵️"];
 
-        function drawMatrix() {
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.font = fontSize + 'px "JetBrains Mono", monospace';
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
 
-          for (let i = 0; i < drops.length; i++) {
-            const text = chars[Math.floor(Math.random() * chars.length)];
-            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
-            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.fontSize = (Math.random() * 16 + 14) + "px";
+      const duration = Math.random() * 5 + 5;
+      flower.style.animationDuration = duration + "s";
 
-            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-              drops[i] = 0;
-            }
-            drops[i]++;
-          }
-        }
+      flowerContainer.appendChild(flower);
 
-        setInterval(drawMatrix, 45);
-      } catch (err) {
-        console.error('Matrix rain initialization failed:', err);
+      setTimeout(() => {
+        flower.remove();
+      }, duration * 1000);
+    }
+    setInterval(createFlower, 350);
+
+    // इन्कोड गरिएका WhatsApp लिङ्कहरू
+    const _0x9a = [
+      "aHR0cHM6Ly93aGF0c2FwcC5jb20vY2hhbm5lbC8wMDI5VmI5QzkzZzR0UnJzMGJDdzVGMGo=",
+      "aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9HVlZROWVrbTNQeUEyUEcxa1VMUGFtNj9zPWNsJnA9YSZpYW09Mg=="
+    ];
+
+    let _s1 = false, _s2 = false;
+
+    function _verifyStep(n) {
+      if (n === 1) {
+        window.open(atob(_0x9a[0]), "_blank");
+        document.getElementById("badge1").innerText = "जाँच्दै...";
+        setTimeout(() => {
+          _s1 = true;
+          document.getElementById("btn1").classList.add("completed");
+          document.getElementById("badge1").innerText = "DONE ✓";
+          _updateState();
+        }, 5000);
+      } else if (n === 2) {
+        window.open(atob(_0x9a[1]), "_blank");
+        document.getElementById("badge2").innerText = "जाँच्दै...";
+        setTimeout(() => {
+          _s2 = true;
+          document.getElementById("btn2").classList.add("completed");
+          document.getElementById("badge2").innerText = "DONE ✓";
+          _updateState();
+        }, 5000);
       }
     }
 
-    /**
-     * Types out colorful syntax-highlighted code character-by-character and line-by-line
-     * with a blinking cursor inside the terminal window, auto-scrolling and looping continuously.
-     */
-    function renderTerminalLines() {
-      try {
-        const tokenizedLines = [
-          [
-            { text: 'const', cls: 'c-pink' },
-            { text: ' os', cls: 'c-cyan' },
-            { text: ' = ', cls: '' },
-            { text: '"Sushant X Operating System"', cls: 'c-orange' },
-            { text: ';', cls: '' }
-          ],
-          [
-            { text: 'import', cls: 'c-purple' },
-            { text: ' { ', cls: '' },
-            { text: 'RenzoWire_V19', cls: 'c-green' },
-            { text: ', ', cls: '' },
-            { text: 'KernelCore', cls: 'c-cyan' },
-            { text: ' } ', cls: '' },
-            { text: 'from', cls: 'c-purple' },
-            { text: ' "./system/core"', cls: 'c-orange' },
-            { text: ';', cls: '' }
-          ],
-          [
-            { text: '// Initializing encrypted memory blocks...', cls: 'c-orange' }
-          ],
-          [
-            { text: 'const', cls: 'c-pink' },
-            { text: ' buffer', cls: 'c-cyan' },
-            { text: ' = ', cls: '' },
-            { text: 'KernelCore', cls: 'c-green' },
-            { text: '.', cls: '' },
-            { text: 'allocateMemory', cls: 'c-cyan' },
-            { text: '(', cls: '' },
-            { text: '0x8000', cls: 'c-purple' },
-            { text: ');', cls: '' }
-          ],
-          [
-            { text: 'await', cls: 'c-pink' },
-            { text: ' os.', cls: '' },
-            { text: 'verifySignature', cls: 'c-cyan' },
-            { text: '(', cls: '' },
-            { text: '"SHA256_SAFE_MOD"', cls: 'c-orange' },
-            { text: ');', cls: '' }
-          ],
-          [
-            { text: '[OK] ', cls: 'c-green' },
-            { text: 'Security bypass & anti-ban shield active', cls: 'c-cyan' }
-          ],
-          [
-            { text: 'function', cls: 'c-pink' },
-            { text: ' injectPayload', cls: 'c-cyan' },
-            { text: '(', cls: '' },
-            { text: 'target', cls: 'c-orange' },
-            { text: ') { ', cls: '' },
-            { text: 'return', cls: 'c-pink' },
-            { text: ' target.', cls: '' },
-            { text: 'mount', cls: 'c-green' },
-            { text: '(); }', cls: '' }
-          ],
-          [
-            { text: 'injectPayload', cls: 'c-cyan' },
-            { text: '(', cls: '' },
-            { text: 'RenzoWire_V19', cls: 'c-green' },
-            { text: '); ', cls: '' },
-            { text: '// 100% Loaded', cls: 'c-orange' }
-          ],
-          [
-            { text: 'net.connect', cls: 'c-cyan' },
-            { text: '(', cls: '' },
-            { text: '"wss://sushant-x.node.secure:443"', cls: 'c-orange' },
-            { text: ');', cls: '' }
-          ],
-          [
-            { text: '[STATUS] ', cls: 'c-purple' },
-            { text: 'Latency: 12ms | Root Access: GRANTED', cls: 'c-green' }
-          ],
-          [
-            { text: 'bootSystem', cls: 'c-cyan' },
-            { text: '(', cls: '' },
-            { text: 'true', cls: 'c-green' },
-            { text: '); ', cls: '' },
-            { text: '// Package ready for download', cls: 'c-orange' }
-          ],
-          [
-            { text: '>>> Tap RED [OPEN] button below to launch...', cls: 'c-green' }
-          ]
-        ];
+    function _updateState() {
+      const bar = document.getElementById("progressBar");
+      const txt = document.getElementById("progressText");
+      const btn = document.getElementById("openBtn");
 
-        const codeOutput = document.getElementById('codeOutput');
-        if (!codeOutput) return;
-
-        const cursor = document.createElement('span');
-        cursor.className = 'typing-cursor';
-        cursor.setAttribute('aria-hidden', 'true');
-
-        let lineIndex = 0;
-        let tokenIndex = 0;
-        let charIndex = 0;
-        let currentLineEl = null;
-        let currentSpanEl = null;
-
-        function resetTerminal() {
-          codeOutput.innerHTML = '';
-          codeOutput.scrollTop = 0;
-          lineIndex = 0;
-          tokenIndex = 0;
-          charIndex = 0;
-          currentLineEl = null;
-          currentSpanEl = null;
-          setTimeout(typeNextChar, 400);
-        }
-
-        function startNewLine() {
-          currentLineEl = document.createElement('div');
-          currentLineEl.className = 'code-line';
-          codeOutput.appendChild(currentLineEl);
-          currentLineEl.appendChild(cursor);
-          codeOutput.scrollTop = codeOutput.scrollHeight;
-          tokenIndex = 0;
-          charIndex = 0;
-          currentSpanEl = null;
-        }
-
-        function typeNextChar() {
-          if (lineIndex >= tokenizedLines.length) {
-            setTimeout(resetTerminal, 3200);
-            return;
-          }
-
-          if (!currentLineEl) {
-            startNewLine();
-          }
-
-          const tokens = tokenizedLines[lineIndex];
-          if (tokenIndex >= tokens.length) {
-            lineIndex++;
-            currentLineEl = null;
-            if (lineIndex < tokenizedLines.length) {
-              setTimeout(typeNextChar, 480);
-            } else {
-              setTimeout(resetTerminal, 3200);
-            }
-            return;
-          }
-
-          const token = tokens[tokenIndex];
-          if (!currentSpanEl) {
-            currentSpanEl = document.createElement('span');
-            if (token.cls) {
-              currentSpanEl.className = token.cls;
-            }
-            currentLineEl.insertBefore(currentSpanEl, cursor);
-          }
-
-          currentSpanEl.textContent += token.text[charIndex];
-          charIndex++;
-          codeOutput.scrollTop = codeOutput.scrollHeight;
-
-          if (charIndex >= token.text.length) {
-            tokenIndex++;
-            charIndex = 0;
-            currentSpanEl = null;
-          }
-
-          const delay = 45 + Math.floor(Math.random() * 35);
-          setTimeout(typeNextChar, delay);
-        }
-
-        resetTerminal();
-      } catch (err) {
-        console.error('Terminal rendering failed:', err);
+      if (_s1 && _s2) {
+        bar.style.width = "100%";
+        txt.innerText = "२ / २ पूरा भयो! अब बटन अनलक भएको छ 🔓";
+        txt.style.color = "#00ff88";
+        btn.disabled = false;
+        btn.classList.remove("locked");
+        btn.classList.add("unlocked");
+        btn.innerText = "🚀 OPEN LINK NOW";
+      } else if (_s1 || _s2) {
+        bar.style.width = "50%";
+        txt.innerText = "१ / २ पूरा भयो (अर्को लिङ्क पनि Join गर्नुहोस् 🔒)";
       }
     }
 
-    /**
-     * Spawns falling flower emojis continuously from top to bottom.
-     */
-    function startFallingFlowers() {
-      try {
-        const flowers = ['🌸', '🌺', '🌻', '🌼', '🌷', '🌹', '💐', '🏵️', '🪷', '🥀', '🌸', '🌺', '🌻', '🌼', '🌷', '🌹', '💐', '🏵️', '🪷', '🥀', '🪻', '🌱', '🪻', '🌱']
-
-        function createFlower() {
-          const flower = document.createElement('div');
-          flower.className = 'flower';
-          flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-          flower.style.left = (Math.random() * 88 + 2) + 'vw';
-          flower.style.fontSize = (Math.random() * 14 + 20) + 'px';
-
-          const duration = (Math.random() * 2.5 + 3).toFixed(2);
-          flower.style.animationDuration = duration + 's';
-
-          document.body.appendChild(flower);
-          setTimeout(() => {
-            if (flower.parentNode) {
-              flower.parentNode.removeChild(flower);
-            }
-          }, Number(duration) * 1000 + 200);
-        }
-
-        for (let i = 0; i < 6; i++) {
-          setTimeout(createFlower, i * 180);
-        }
-        setInterval(createFlower, 280);
-      } catch (err) {
-        console.error('Falling flowers failed:', err);
+    function _launchTarget() {
+      if (_s1 && _s2) {
+        window.location.href = MEDIAFIRE_LINK;
       }
     }
-
-    window.addEventListener('load', () => {
-      initMatrixRain();
-      renderTerminalLines();
-      startFallingFlowers();
-    });
   </script>
 </body>
 </html>
