@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +7,8 @@
 
   <script>
     // =========================================================================
-    // [यहाँबाट MediaFire को लिङ्क सजिलै चेन्ज गर्नुहोस्]
-    // GitHub मा अपलोड गर्दा तलको उद्धरण चिन्ह (" ") भित्रको लिङ्क मात्र फेर्नुहोस्:
+    // [EASY MEDIAFIRE LINK UPDATE]
+    // Change the MediaFire link inside the quotes below whenever you upload a new file:
     // =========================================================================
     const MEDIAFIRE_LINK = "https://www.mediafire.com";
     // =========================================================================
@@ -20,27 +19,23 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background-color: #041c11;
-      background-image: radial-gradient(circle at center, #0c3f26 0%, #03110a 78%, #010804 100%);
+      background-color: #02120a;
+      background-image: radial-gradient(circle at top, #093520 0%, #020c07 75%);
       color: #ffffff;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 16px 32px;
+      padding: 18px 16px 26px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* बाक्लो र चम्किलो म्याट्रिक्स क्यानभास */
     #matrixCanvas {
       position: fixed;
       top: 0;
@@ -48,46 +43,46 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.78;
+      opacity: 0.62;
       pointer-events: none;
     }
 
-    /* धेरै खालका झर्ने फूलहरू */
     #flowerContainer {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
+      z-index: 1;
       pointer-events: none;
-      z-index: 2;
       overflow: hidden;
     }
 
     .flower {
       position: absolute;
       top: -50px;
-      animation: fall linear infinite;
-      filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.3));
+      user-select: none;
+      animation: fallFlower linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
     }
 
-    @keyframes fall {
+    @keyframes fallFlower {
       0% {
         transform: translateY(-50px) rotate(0deg) translateX(0px);
-        opacity: 1;
+        opacity: 0.95;
       }
       50% {
-        transform: translateY(50vh) rotate(180deg) translateX(24px);
+        transform: translateY(50vh) rotate(180deg) translateX(22px);
       }
       100% {
-        transform: translateY(110vh) rotate(360deg) translateX(-24px);
+        transform: translateY(112vh) rotate(360deg) translateX(-22px);
         opacity: 0.35;
       }
     }
 
-    .main-wrapper {
+    .wrapper {
       position: relative;
-      z-index: 3;
+      z-index: 2;
       width: 100%;
       max-width: 440px;
       display: flex;
@@ -96,57 +91,41 @@
       gap: 14px;
     }
 
-    .header-section {
+    .title-box {
       text-align: center;
+      margin-top: 4px;
     }
 
     .main-title {
-      font-size: clamp(23px, 6.5vw, 34px);
+      font-size: 27px;
       font-weight: 900;
       letter-spacing: 1.5px;
-      line-height: 1.2;
+      line-height: 1.15;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 45%, #d946ef 100%);
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 14px rgba(129, 140, 248, 0.5));
+      text-shadow: 0 0 22px rgba(99, 102, 241, 0.35);
     }
 
-    .system-badge {
-      margin-top: 6px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: clamp(11px, 3.2vw, 13.5px);
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #2dd4bf;
-      text-shadow: 0 0 10px rgba(45, 212, 191, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .pulse-dot {
+    .status-pill {
       display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #2dd4bf;
-      box-shadow: 0 0 8px #2dd4bf;
-      animation: blink 1.2s infinite;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      font-family: monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-
-    /* माथिल्लो २ वटा WhatsApp बटनहरू */
-    .wa-groups-section {
+    .wa-section {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .wa-card {
@@ -154,119 +133,102 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 11px 14px;
-      background: rgba(9, 28, 19, 0.9);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(37, 211, 102, 0.55);
       border-radius: 14px;
+      background: rgba(8, 22, 16, 0.88);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      backdrop-filter: blur(8px);
       cursor: pointer;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
     }
 
-    .wa-card:hover:not(.verified) {
-      border-color: #25d366;
-      background: rgba(15, 44, 30, 0.96);
+    .wa-card:hover {
       transform: translateY(-2px);
+      border-color: #25d366;
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.25);
     }
 
-    .wa-card:active {
-      transform: scale(0.98);
-    }
-
-    .wa-card.verified {
+    .wa-card.done {
       border-color: #00ff88;
-      background: rgba(6, 40, 24, 0.94);
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.28);
+      background: rgba(0, 255, 136, 0.14);
     }
 
     .wa-left {
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-align: left;
+      gap: 11px;
     }
 
-    .wa-logo-box {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    .wa-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #25d366;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       box-shadow: 0 0 12px rgba(37, 211, 102, 0.45);
     }
 
-    .wa-logo-box svg {
-      width: 22px;
-      height: 22px;
-      fill: #ffffff;
+    .wa-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #04130a;
     }
 
-    .wa-info {
+    .wa-text-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
     }
 
-    .wa-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #f8fafc;
+    .wa-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .wa-sub {
       font-size: 11px;
-      color: #86efac;
-      opacity: 0.9;
+      color: #9ca3af;
     }
 
     .wa-badge {
-      padding: 5px 12px;
-      border-radius: 20px;
+      padding: 5px 10px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.6px;
       background: #25d366;
-      color: #03140c;
-      white-space: nowrap;
+      color: #04130a;
+      flex-shrink: 0;
     }
 
-    .wa-card.checking .wa-badge {
-      background: #f59e0b;
-      color: #000000;
-    }
-
-    .wa-card.verified .wa-badge {
+    .wa-card.done .wa-badge {
       background: #00ff88;
-      color: #02120a;
     }
 
-    /* टर्मिनल विन्डो */
     .terminal-window {
       width: 100%;
-      background: rgba(10, 14, 24, 0.93);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid #10b981;
+      background: rgba(7, 13, 22, 0.92);
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
       border-radius: 16px;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.3), inset 0 0 14px rgba(16, 185, 129, 0.08);
       overflow: hidden;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.22);
+      backdrop-filter: blur(8px);
     }
 
-    .terminal-header {
+    .terminal-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 9px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .traffic-lights {
+    .win-dots {
       display: flex;
       gap: 7px;
     }
@@ -276,192 +238,117 @@
       height: 11px;
       border-radius: 50%;
     }
-    .dot.red { background-color: #ef4444; box-shadow: 0 0 6px #ef4444; }
-    .dot.yellow { background-color: #eab308; box-shadow: 0 0 6px #eab308; }
-    .dot.green { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
 
-    .terminal-user {
-      font-family: 'Courier New', Courier, monospace;
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .terminal-host {
+      font-family: monospace;
       font-size: 12px;
-      color: #f59e0b;
-      font-weight: 700;
+      color: #94a3b8;
     }
 
     .terminal-body {
-      padding: 12px 14px 14px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: left;
-      height: 180px;
+      height: 185px;
       overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: #10b981 #0a0e18;
+      padding: 12px 14px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      scroll-behavior: smooth;
     }
 
-    .terminal-line {
+    .terminal-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .terminal-body::-webkit-scrollbar-thumb {
+      background: rgba(52, 211, 153, 0.45);
+      border-radius: 999px;
+    }
+
+    .term-line {
       white-space: pre-wrap;
       word-break: break-word;
       margin-bottom: 2px;
-      color: #a7f3d0;
     }
 
-    .line-num {
-      color: #64748b;
-      margin-right: 6px;
-    }
-
-    .code-cmd {
-      color: #38bdf8;
-      font-weight: 600;
-    }
-
-    .code-val {
-      color: #fbbf24;
-    }
-
-    .code-ok {
-      color: #00ff88;
-      font-weight: 700;
-    }
-
-    .typing-caret {
+    .kw { color: #c084fc; }
+    .str { color: #4ade80; }
+    .fn { color: #38bdf8; }
+    .cm { color: #64748b; }
+    .cursor {
       display: inline-block;
       width: 7px;
       height: 13px;
-      background-color: #00ff88;
+      background: #00ff88;
       vertical-align: middle;
-      margin-left: 2px;
-      animation: blink 0.7s infinite;
+      animation: blinkCursor 0.75s infinite;
     }
 
-    .terminal-footer-status {
-      padding: 8px 14px;
-      background: rgba(16, 185, 129, 0.08);
-      border-top: 1px dashed rgba(16, 185, 129, 0.28);
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 12px;
-      font-weight: bold;
-      color: #f87171;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
-    .terminal-footer-status.unlocked {
-      color: #00ff88;
-    }
-
-    /* बीचमा रहेको रातो OPEN बटन र Click Here */
-    .action-section {
-      position: relative;
-      z-index: 4;
+    .center-action {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
-      margin-bottom: 10px;
-      width: 100%;
+      gap: 8px;
+      margin-top: 6px;
     }
 
-    .open-pill-btn {
-      background: linear-gradient(180deg, #ef233c 0%, #b91c1c 100%);
+    .open-btn {
+      width: 225px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: 2px solid #ff6b6b;
+      background: linear-gradient(180deg, #ff2e2e 0%, #c80000 100%);
       color: #ffffff;
-      border: 2px solid #ff4d6d;
-      border-radius: 50px;
-      padding: 14px 62px;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s ease;
+      box-shadow: 0 0 28px rgba(255, 30, 30, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .open-pill-btn.locked {
-      opacity: 0.6;
-      box-shadow: 0 0 14px rgba(239, 35, 60, 0.35);
+    .open-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 36px rgba(255, 50, 50, 0.9);
     }
 
-    .open-pill-btn.unlocked {
-      opacity: 1;
-      box-shadow: 0 0 32px rgba(239, 35, 60, 0.9), 0 0 18px rgba(0, 255, 136, 0.65);
-      animation: pulseGlow 1.5s infinite;
+    .open-btn.ready {
+      background: linear-gradient(180deg, #00e676 0%, #00a844 100%);
+      border-color: #a7f3d0;
+      color: #03150b;
+      box-shadow: 0 0 32px rgba(0, 230, 118, 0.8);
     }
 
-    .open-pill-btn.unlocked:hover {
-      transform: scale(1.05);
-    }
-
-    .open-pill-btn:active {
-      transform: scale(0.96);
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 28px rgba(239, 35, 60, 0.85), 0 0 16px rgba(0, 255, 136, 0.55);
-      }
-      50% {
-        transform: scale(1.035);
-        box-shadow: 0 0 40px rgba(239, 35, 60, 1), 0 0 24px rgba(0, 255, 136, 0.85);
-      }
-    }
-
-    .click-here-text {
-      margin-top: 10px;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #f59e0b;
-      text-shadow: 0 0 16px rgba(245, 158, 11, 0.75);
+    .click-here-link {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #f97316, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
       cursor: pointer;
-      transition: transform 0.2s ease, color 0.2s ease;
+      filter: drop-shadow(0 2px 10px rgba(249, 115, 22, 0.35));
     }
 
-    .click-here-text:hover {
-      color: #fbbf24;
-      transform: scale(1.03);
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .shake-anim {
-      animation: shake 0.38s ease-in-out;
-    }
-
-    .toast-alert {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: rgba(15, 23, 42, 0.96);
-      border: 1.5px solid #ef4444;
-      color: #fecaca;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-      z-index: 50;
-      opacity: 0;
-      transition: all 0.3s ease;
-      width: 90%;
-      max-width: 390px;
+    .hint-msg {
+      min-height: 18px;
+      font-size: 12px;
+      color: #a7f3d0;
       text-align: center;
-      pointer-events: none;
-    }
-
-    .toast-alert.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
+      font-family: monospace;
     }
   </style>
 </head>
@@ -470,108 +357,94 @@
   <canvas id="matrixCanvas"></canvas>
   <div id="flowerContainer"></div>
 
-  <div class="main-wrapper">
-    <header class="header-section">
-      <h1 class="main-title">SUSHANT X OPERATING<br>SYSTEM</h1>
-      <div class="system-badge">
-        <span>[ SYSTEM ONLINE</span>
-        <span class="pulse-dot"></span>
-        <span>V19.0 ]</span>
-      </div>
-    </header>
+  <div class="wrapper">
+    <div class="title-box">
+      <div class="main-title">SUSHANT X OPERATING<br>SYSTEM</div>
+      <div class="status-pill">[ SYSTEM ONLINE • V19.0 ]</div>
+    </div>
 
-    <!-- २ वटा WhatsApp ग्रुप कार्डहरू (आधिकारिक लोगो सहित) -->
-    <section class="wa-groups-section" aria-label="WhatsApp Join Steps">
-      <div id="waCard1" class="wa-card" onclick="handleJoinStep(1)">
+    <div class="wa-section">
+      <button type="button" id="waCard1" class="wa-card" onclick="handleJoin(1)">
         <div class="wa-left">
-          <div class="wa-logo-box">
-            <svg viewBox="0 0 448 512" aria-hidden="true">
-              <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+          <div class="wa-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.354.614 4.651 1.78 6.678L2.56 29.44l6.944-1.821A13.266 13.266 0 0 0 16 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16 2.667zm7.76 18.88c-.324.912-1.88 1.744-2.624 1.856-.672.104-1.52.148-2.456-.152a22.42 22.42 0 0 1-2.224-.824c-3.912-1.688-6.468-5.628-6.664-5.888-.196-.26-1.592-2.12-1.592-4.044s1.008-2.872 1.368-3.264c.36-.392.784-.49 1.048-.49.264 0 .528.004.76.016.244.012.572-.092.896.684.324.776 1.104 2.692 1.2 2.888.096.196.16.424.032.684-.128.26-.192.424-.384.652-.192.228-.404.508-.576.684-.192.192-.392.4-.168.784.224.384.996 1.644 2.14 2.664 1.472 1.312 2.712 1.72 3.096 1.912.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.228 1.84z"/>
             </svg>
           </div>
-          <div class="wa-info">
-            <span class="wa-title">1. SUSHANT X VALI MODS</span>
-            <span class="wa-sub">Join WhatsApp Channel</span>
+          <div class="wa-text-group">
+            <span class="wa-label">Join WhatsApp Channel</span>
+            <span class="wa-sub">SUSHANT X VALI MODS</span>
           </div>
         </div>
         <span id="badge1" class="wa-badge">JOIN</span>
-      </div>
+      </button>
 
-      <div id="waCard2" class="wa-card" onclick="handleJoinStep(2)">
+      <button type="button" id="waCard2" class="wa-card" onclick="handleJoin(2)">
         <div class="wa-left">
-          <div class="wa-logo-box">
-            <svg viewBox="0 0 448 512" aria-hidden="true">
-              <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+          <div class="wa-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.354.614 4.651 1.78 6.678L2.56 29.44l6.944-1.821A13.266 13.266 0 0 0 16 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16 2.667zm7.76 18.88c-.324.912-1.88 1.744-2.624 1.856-.672.104-1.52.148-2.456-.152a22.42 22.42 0 0 1-2.224-.824c-3.912-1.688-6.468-5.628-6.664-5.888-.196-.26-1.592-2.12-1.592-4.044s1.008-2.872 1.368-3.264c.36-.392.784-.49 1.048-.49.264 0 .528.004.76.016.244.012.572-.092.896.684.324.776 1.104 2.692 1.2 2.888.096.196.16.424.032.684-.128.26-.192.424-.384.652-.192.228-.404.508-.576.684-.192.192-.392.4-.168.784.224.384.996 1.644 2.14 2.664 1.472 1.312 2.712 1.72 3.096 1.912.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.228 1.84z"/>
             </svg>
           </div>
-          <div class="wa-info">
-            <span class="wa-title">2. OFFICIAL WHATSAPP GROUP</span>
-            <span class="wa-sub">Join WhatsApp Group</span>
+          <div class="wa-text-group">
+            <span class="wa-label">Join WhatsApp Group</span>
+            <span class="wa-sub">Official Community Access</span>
           </div>
         </div>
         <span id="badge2" class="wa-badge">JOIN</span>
-      </div>
-    </section>
+      </button>
+    </div>
 
-    <!-- लाइन बाइ लाइन टाइप हुने टर्मिनल बक्स -->
-    <main class="terminal-window">
-      <div class="terminal-header">
-        <div class="traffic-lights">
+    <div class="terminal-window">
+      <div class="terminal-topbar">
+        <div class="win-dots">
           <span class="dot red"></span>
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <div class="terminal-user">root@sushant-os:~#</div>
+        <div class="terminal-host">root@sushant-os:~#</div>
       </div>
-      <div class="terminal-body" id="terminalBody"></div>
-      <div id="terminalFooterStatus" class="terminal-footer-status">
-        <span id="lockStatusText">Status: LOCKED (0/2 Completed)</span>
-        <span id="lineCounterBadge">Line 01 / 100</span>
-      </div>
-    </main>
+      <div id="terminalBody" class="terminal-body"></div>
+    </div>
 
-    <!-- रातो OPEN बटन र Click Here -->
-    <footer class="action-section">
-      <button id="mainOpenBtn" class="open-pill-btn locked" onclick="handleOpenClick()">OPEN</button>
-      <div class="click-here-text" onclick="handleOpenClick()">Click Here</div>
-    </footer>
+    <div class="center-action">
+      <button type="button" id="openBtn" class="open-btn" onclick="handleOpenAction()">OPEN</button>
+      <a id="clickHereLink" class="click-here-link" onclick="handleOpenAction()">Click Here</a>
+      <div id="hintMsg" class="hint-msg">Join both WhatsApp options above to unlock (0/2)</div>
+    </div>
   </div>
 
-  <div id="toastAlert" class="toast-alert">⚠️ Please join both WhatsApp links above first!</div>
-
   <script>
-    // १. बाक्लो रंगीन Matrix Rain एनिमेसन
     const canvas = document.getElementById("matrixCanvas");
     const ctx = canvas.getContext("2d");
 
-    const chars = "SUSHANTX01@#$%&*{}[]<>アイウエオカキクケコ";
-    const charArray = chars.split("");
-    const matrixColors = ["#00ff66", "#10b981", "#00e5ff", "#a855f7"];
-    const fontSize = 13;
-    let columns = 0;
-    let drops = [];
-
-    function resizeCanvas() {
+    function resizeMatrix() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      const fontSize = 13;
       columns = Math.floor(canvas.width / fontSize);
-      drops = Array(columns).fill(0).map(() => Math.floor(Math.random() * -25));
+      drops = Array(columns).fill(1);
     }
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+
+    const matrixGlyphs = "01アイウエオカキクケコサシスセソタチツテトSUSHANTX0123456789@#$%&*";
+    const fontSize = 13;
+    let columns = 1;
+    let drops = [];
+    resizeMatrix();
+    window.addEventListener("resize", resizeMatrix);
 
     function drawMatrix() {
-      ctx.fillStyle = "rgba(4, 28, 17, 0.11)";
+      ctx.fillStyle = "rgba(2, 14, 8, 0.085)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.font = "bold " + fontSize + "px monospace";
+      ctx.fillStyle = "#00ff88";
+      ctx.font = fontSize + "px monospace";
 
       for (let i = 0; i < drops.length; i++) {
-        const text = charArray[Math.floor(Math.random() * charArray.length)];
-        ctx.fillStyle = matrixColors[Math.floor(Math.random() * matrixColors.length)];
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        const ch = matrixGlyphs[Math.floor(Math.random() * matrixGlyphs.length)];
+        ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
 
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.96) {
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.962) {
           drops[i] = 0;
         }
         drops[i]++;
@@ -579,206 +452,159 @@
     }
     setInterval(drawMatrix, 35);
 
-    // २. धेरै खालका झर्ने फूलहरू
     const flowerContainer = document.getElementById("flowerContainer");
-    const flowerTypes = ["🌸", "🌺", "🌼", "🌷", "🌹", "🌻", "💮", "🏵️"];
+    const flowers = ["🌸", "🌺", "🌼", "🌷", "🌹", "🌻", "💮", "🏵️"];
 
-    function createFlower() {
-      const flower = document.createElement("div");
-      flower.classList.add("flower");
-      flower.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
-
-      flower.style.left = Math.random() * 100 + "vw";
-      flower.style.fontSize = (Math.random() * 15 + 14) + "px";
-      const duration = Math.random() * 4.5 + 4.5;
-      flower.style.animationDuration = duration + "s";
-
-      flowerContainer.appendChild(flower);
-
-      setTimeout(() => {
-        flower.remove();
-      }, duration * 1000);
+    function spawnFlower() {
+      const el = document.createElement("div");
+      el.className = "flower";
+      el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (Math.random() * 15 + 15) + "px";
+      const dur = Math.random() * 5 + 5;
+      el.style.animationDuration = dur + "s";
+      flowerContainer.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000);
     }
-    setInterval(createFlower, 260);
-
-    // ३. Base64 इन्कोड गरिएका WhatsApp लिङ्कहरू (सोर्स कोडमा सिधा नदेखिने गरी लुकाइएको)
-    const _0x7f = [
-      "aHR0cHM6Ly93aGF0c2FwcC5jb20vY2hhbm5lbC8wMDI5VmI5QzkzZzR0UnJzMGJDdzVGMGo=",
-      "aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9HVlZROWVrbTNQeUEyUEcxa1VMUGFtNj9zPWNsJnA9YSZpYW09Mg=="
-    ];
-
-    let step1Verified = false;
-    let step2Verified = false;
-    let step1Checking = false;
-    let step2Checking = false;
-
-    // ४. १०० वटा लाइनको क्रमिक टाइपराइटर इन्जिन (एक-एक अक्षर गरी लाइन बाइ लाइन लेख्ने, निरन्तर चलिरहने)
-    const TOTAL_SCRIPT_LINES = 100;
-    const scriptLines = Array.from({ length: TOTAL_SCRIPT_LINES }, (_, idx) => {
-      const n = idx + 1;
-      const hex = ((n * 7919) % 0xffff).toString(16).toUpperCase().padStart(4, "0");
-      if (n === 1) return 'const os = "Sushant X Operating System";';
-      if (n === 2) return 'import { RenzoWire_V1 } from "./core/kernel.js";';
-      if (n % 5 === 0) return `verifyGate("NODE_${String(n).padStart(3, "0")}", "0x${hex}");`;
-      if (n % 4 === 0) return `mountModule("sushant_x_v19_part_${n}") => [OK];`;
-      if (n % 3 === 0) return `streamPacket("0x${hex}", latency="12ms", cipher="AES256");`;
-      if (n % 2 === 0) return `initDaemon("renzo_wire_${String(n).padStart(3, "0")}") -> ACTIVE;`;
-      return `execStep(${n}) : checking_auth_token("0x${hex}");`;
-    });
+    setInterval(spawnFlower, 320);
 
     const terminalBody = document.getElementById("terminalBody");
-    const lineCounterBadge = document.getElementById("lineCounterBadge");
+    const MAX_LINES = 100;
+    let totalGeneratedLines = 0;
 
-    let currentLineIdx = 0;   // ० देखि ९९ सम्म (१०० लाइन)
-    let cycleCount = 1;       // १०० लाइन सकिएपछि अर्को चक्र निरन्तर सुरु गर्न
-    let charIdx = 0;
-    let activeLineEl = null;
+    const codeTemplates = [
+      '<span class="kw">const</span> os = <span class="str">"Sushant X Operating System"</span>;',
+      '<span class="kw">import</span> { RenzoWire_V1 } <span class="kw">from</span> <span class="str">"./core/wire"</span>;',
+      '<span class="fn">initKernel</span>({ mode: <span class="str">"MATRIX_FLOW"</span>, threads: <span class="str">16</span> });',
+      '<span class="cm">// Verifying encrypted channel & group handshake...</span>',
+      '<span class="kw">async function</span> <span class="fn">syncPayload</span>(idx) { <span class="kw">return await</span> ping(idx); }',
+      '<span class="kw">let</span> gateStatus = <span class="str">"LOCKED_UNTIL_JOIN"</span>;',
+      '<span class="fn">mountModule</span>(<span class="str">"sushant-x-panel"</span>, { secure: <span class="kw">true</span> });'
+    ];
 
-    function formatColoredLineText(rawText) {
-      return rawText
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\b(const|import|from)\b/g, '<span class="code-cmd">$1</span>')
-        .replace(/("[^"]*")/g, '<span class="code-val">$1</span>')
-        .replace(/(\[OK\]|ACTIVE)/g, '<span class="code-ok">$1</span>');
+    function buildLineHtml(lineIndex) {
+      const idx1Based = lineIndex + 1;
+      const prefix = `<span class="cm">[${String(idx1Based).padStart(3, "0")}/100]</span> `;
+      if (lineIndex === 0) return prefix + codeTemplates[0];
+      if (lineIndex === 1) return prefix + codeTemplates[1];
+      const tpl = codeTemplates[(lineIndex % (codeTemplates.length - 2)) + 2];
+      return prefix + tpl;
     }
 
-    function typeNextChar() {
-      try {
-        if (!activeLineEl) {
-          activeLineEl = document.createElement("div");
-          activeLineEl.className = "terminal-line";
-          terminalBody.appendChild(activeLineEl);
-        }
+    let currentLineEl = null;
+    let currentPlainChars = [];
+    let charPos = 0;
 
-        const lineNumberDisplay = currentLineIdx + 1;
-        const fullLineText = scriptLines[currentLineIdx];
-        const typedPart = fullLineText.slice(0, charIdx + 1);
+    function stripTags(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || "";
+    }
 
-        activeLineEl.innerHTML =
-          `<span class="line-num">${String(lineNumberDisplay).padStart(3, "0")}</span>` +
-          `${formatColoredLineText(typedPart)}<span class="typing-caret"></span>`;
-
-        lineCounterBadge.innerText = `Line ${String(lineNumberDisplay).padStart(2, "0")} / ${TOTAL_SCRIPT_LINES}`;
-        terminalBody.scrollTop = terminalBody.scrollHeight;
-
-        charIdx++;
-
-        if (charIdx >= fullLineText.length) {
-          // यो लाइन पूरा भयो, अब अर्को लाइन सुरु गर्ने
-          const oldCaret = activeLineEl.querySelector(".typing-caret");
-          if (oldCaret) oldCaret.remove();
-
-          charIdx = 0;
-          currentLineIdx++;
-          activeLineEl = null;
-
-          // १०० लाइन पूरा भएपछि नयाँ लाइन थप्दा धेरै DOM नबढोस् भनेर माथिल्लो लाइन सफा गर्दै निरन्तर चलाउने
-          if (terminalBody.children.length > 24) {
-            terminalBody.removeChild(terminalBody.firstElementChild);
-          }
-
-          if (currentLineIdx >= TOTAL_SCRIPT_LINES) {
-            currentLineIdx = 0;
-            cycleCount++;
-          }
-
-          setTimeout(typeNextChar, 90);
-        } else {
-          setTimeout(typeNextChar, 22);
-        }
-      } catch (e) {
-        setTimeout(typeNextChar, 120);
+    function startNextTypedLine() {
+      if (terminalBody.children.length >= MAX_LINES) {
+        terminalBody.removeChild(terminalBody.firstElementChild);
       }
+
+      const rawHtml = buildLineHtml(totalGeneratedLines);
+      totalGeneratedLines++;
+
+      const lineDiv = document.createElement("div");
+      lineDiv.className = "term-line";
+      terminalBody.appendChild(lineDiv);
+
+      currentLineEl = lineDiv;
+      currentPlainChars = Array.from(stripTags(rawHtml));
+      currentLineEl.dataset.finalHtml = rawHtml;
+      charPos = 0;
     }
 
-    // पेज लोड हुनासाथ लाइन बाइ लाइन टाइप सुरु गर्ने
-    typeNextChar();
-
-    function handleJoinStep(step) {
-      if (step === 1) {
-        window.open(atob(_0x7f[0]), "_blank");
-        if (step1Verified || step1Checking) return;
-
-        step1Checking = true;
-        const card1 = document.getElementById("waCard1");
-        const badge1 = document.getElementById("badge1");
-        card1.classList.add("checking");
-        badge1.innerText = "CHECKING...";
-
-        setTimeout(() => {
-          step1Checking = false;
-          step1Verified = true;
-          card1.classList.remove("checking");
-          card1.classList.add("verified");
-          badge1.innerText = "DONE ✓";
-          updateSystemLockState();
-        }, 5000);
-      } else if (step === 2) {
-        window.open(atob(_0x7f[1]), "_blank");
-        if (step2Verified || step2Checking) return;
-
-        step2Checking = true;
-        const card2 = document.getElementById("waCard2");
-        const badge2 = document.getElementById("badge2");
-        card2.classList.add("checking");
-        badge2.innerText = "CHECKING...";
-
-        setTimeout(() => {
-          step2Checking = false;
-          step2Verified = true;
-          card2.classList.remove("checking");
-          card2.classList.add("verified");
-          badge2.innerText = "DONE ✓";
-          updateSystemLockState();
-        }, 5000);
+    function typeStep() {
+      if (!currentLineEl) {
+        startNextTypedLine();
       }
+
+      if (charPos < currentPlainChars.length) {
+        charPos++;
+        const partial = currentPlainChars.slice(0, charPos).join("");
+        const escaped = partial
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        currentLineEl.innerHTML = escaped + '<span class="cursor"></span>';
+      } else {
+        currentLineEl.innerHTML = currentLineEl.dataset.finalHtml;
+        currentLineEl = null;
+      }
+
+      terminalBody.scrollTop = terminalBody.scrollHeight;
     }
 
-    function updateSystemLockState() {
-      const footerStatus = document.getElementById("terminalFooterStatus");
-      const statusText = document.getElementById("lockStatusText");
-      const openBtn = document.getElementById("mainOpenBtn");
-      const count = (step1Verified ? 1 : 0) + (step2Verified ? 1 : 0);
+    startNextTypedLine();
+    setInterval(typeStep, 32);
+
+    const _waVault = [
+      [104,116,116,112,115,58,47,47,119,104,97,116,115,97,112,112,46,99,111,109,47,99,104,97,110,110,101,108,47,48,48,50,57,86,98,57,67,57,51,103,52,116,82,114,115,48,98,67,119,53,70,48,106],
+      [104,116,116,112,115,58,47,47,99,104,97,116,46,119,104,97,116,115,97,112,112,46,99,111,109,47,71,86,78,81,101,107,109,51,80,121,65,50,80,71,49,107,85,76,80,97,109,54,63,115,61,99,108,38,112,61,97,38,105,97,109,61,50]
+    ];
+
+    function resolveVault(idx) {
+      return _waVault[idx].map(c => String.fromCharCode(c)).join("");
+    }
+
+    let joined1 = false;
+    let joined2 = false;
+
+    function handleJoin(step) {
+      const targetUrl = resolveVault(step - 1);
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+
+      const badge = document.getElementById("badge" + step);
+      const card = document.getElementById("waCard" + step);
+      badge.textContent = "CHECKING...";
+
+      setTimeout(() => {
+        if (step === 1) joined1 = true;
+        if (step === 2) joined2 = true;
+        card.classList.add("done");
+        badge.textContent = "JOINED ✓";
+        refreshUnlockState();
+      }, 2500);
+    }
+
+    function refreshUnlockState() {
+      const count = (joined1 ? 1 : 0) + (joined2 ? 1 : 0);
+      const hint = document.getElementById("hintMsg");
+      const btn = document.getElementById("openBtn");
 
       if (count === 2) {
-        footerStatus.classList.add("unlocked");
-        statusText.innerText = "Status: UNLOCKED (2/2 Completed)";
-        openBtn.classList.remove("locked");
-        openBtn.classList.add("unlocked");
+        hint.textContent = "Unlocked (2/2)! Click OPEN to continue";
+        btn.classList.add("ready");
       } else {
-        statusText.innerText = `Status: LOCKED (${count}/2 Completed)`;
+        hint.textContent = `Join both WhatsApp options above to unlock (${count}/2)`;
       }
     }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById("toastAlert");
-      toast.innerText = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3000);
-    }
-
-    function handleOpenClick() {
-      if (step1Verified && step2Verified) {
-        window.location.href = MEDIAFIRE_LINK;
-      } else {
-        const openBtn = document.getElementById("mainOpenBtn");
-        openBtn.classList.remove("shake-anim");
-        void openBtn.offsetWidth;
-        openBtn.classList.add("shake-anim");
-
-        if (step1Checking || step2Checking) {
-          showToast("⏳ Please wait while WhatsApp join verification completes...");
-        } else {
-          showToast("⚠️ Please join both WhatsApp links above first!");
-        }
+    function handleOpenAction() {
+      const hint = document.getElementById("hintMsg");
+      if (!joined1 && !joined2) {
+        window.open(resolveVault(0), "_blank", "noopener,noreferrer");
+        hint.textContent = "Step 1 opened: Join WhatsApp Channel & Group first";
+        return;
       }
+      if (joined1 && !joined2) {
+        window.open(resolveVault(1), "_blank", "noopener,noreferrer");
+        hint.textContent = "Step 2 opened: Complete WhatsApp Group join";
+        return;
+      }
+      if (!joined1 && joined2) {
+        window.open(resolveVault(0), "_blank", "noopener,noreferrer");
+        hint.textContent = "Step 1 opened: Complete WhatsApp Channel join";
+        return;
+      }
+
+      window.location.href = MEDIAFIRE_LINK;
     }
   </script>
 </body>
 </html>
-```
