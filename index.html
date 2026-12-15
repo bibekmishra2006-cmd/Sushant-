@@ -2,44 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUSHANT X OPERATING SYSTEM</title>
-
-  <script>
-    // =========================================================================
-    // [EASY MEDIAFIRE LINK UPDATE & GLOBAL SHARED SYNC]
-    // =========================================================================
-    let MEDIAFIRE_LINK = "https://www.mediafire.com";
-
-    // Shared JSONBin endpoint & API key for cross-device read/write sync
-    const SHARED_KV_SYNC_URL = "https://api.jsonbin.io/v3/b/6b213c8475de94618d5cff5b"
-    const JSONBIN_API_KEY = "$2a$10$h80w4IWu0SNQtr8NTeMV9OB.OOEazH8nB7NrcXa/pYKK/CYru3pAy"   
-    // =========================================================================
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>SUSHANT X OPERATING PANEL SYSTEM</title>
   <style>
+    /* ==========================================================================
+       1. GLOBAL RESET & BASE THEME
+       ========================================================================== */
+    :root {
+      --primary-green: #00ff66;
+      --dark-green: #00cc52;
+      --matrix-green: #00e64d;
+      --bg-black: #000000;
+      --panel-bg: rgba(6, 12, 9, 0.90);
+      --border-glow: rgba(0, 255, 102, 0.45);
+      --locked-gray: #333c37;
+      --locked-text: #7a8a80;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Courier New', Courier, monospace;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: #02120a;
-      background-image: radial-gradient(circle at top, #093520 0%, #020c07 75%);
-      color: #ffffff;
+      background-color: var(--bg-black);
+      color: var(--primary-green);
       min-height: 100vh;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 18px 16px 26px;
-      overflow-x: hidden;
+      justify-content: center;
       position: relative;
+      padding: 24px 14px 40px 14px;
     }
 
-    /* Dense green Matrix rain canvas */
+    /* ==========================================================================
+       2. MULTI-LAYERED BACKGROUND CANVASES (MATRIX RAIN + FLOWERS + DOTS)
+       ========================================================================== */
     #matrixCanvas {
       position: fixed;
       top: 0;
@@ -47,12 +53,11 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.62;
       pointer-events: none;
+      opacity: 0.42;
     }
 
-    /* Multi-flower falling animation overlay */
-    #flowerContainer {
+    #flowerDotsCanvas {
       position: fixed;
       top: 0;
       left: 0;
@@ -60,1040 +65,968 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-      overflow: hidden;
     }
 
-    .flower {
-      position: absolute;
-      top: -50px;
-      user-select: none;
-      animation: fallFlower linear infinite;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
-    }
-
-    @keyframes fallFlower {
-      0% {
-        transform: translateY(-50px) rotate(0deg) translateX(0px);
-        opacity: 0.95;
-      }
-      50% {
-        transform: translateY(50vh) rotate(180deg) translateX(22px);
-      }
-      100% {
-        transform: translateY(112vh) rotate(360deg) translateX(-22px);
-        opacity: 0.35;
-      }
-    }
-
-    /* Top-left "+" button */
-    .top-plus-btn {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 20;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(52, 211, 153, 0.65);
-      background: rgba(8, 22, 16, 0.92);
-      color: #34d399;
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .top-plus-btn:hover {
-      transform: scale(1.06);
-      background: #10b981;
-      color: #03130b;
-    }
-
-    /* Admin modal for password verification & target URL editing */
-    .admin-modal-backdrop {
+    .bg-vignette {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
+      background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       3. TOP SYSTEM BAR & ADMIN TRIGGER
+       ========================================================================== */
+    .top-system-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+      pointer-events: none;
+    }
+
+    .system-badge {
+      pointer-events: auto;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--primary-green);
+      background: rgba(0, 255, 102, 0.08);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+      padding: 5px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.15);
+    }
+
+    .pulse-indicator {
+      width: 7px;
+      height: 7px;
+      background-color: var(--primary-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--primary-green);
+      animation: pulseGlow 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+
+    .admin-trigger {
+      pointer-events: auto;
+      background: rgba(10, 20, 14, 0.85);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      color: var(--primary-green);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-    }
-
-    .admin-modal-backdrop.active {
-      display: flex;
-    }
-
-    .admin-modal {
-      width: 100%;
-      max-width: 380px;
-      background: #091510;
-      border: 1.5px solid rgba(52, 211, 153, 0.6);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 0 32px rgba(16, 185, 129, 0.28);
-      color: #ffffff;
-    }
-
-    .admin-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .admin-modal-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #34d399;
-      font-family: monospace;
-    }
-
-    .close-modal-btn {
-      background: transparent;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #cbd5e1;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
       cursor: pointer;
+      font-size: 16px;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.2);
     }
 
-    .admin-desc {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-      line-height: 1.45;
+    .admin-trigger:hover {
+      background: rgba(0, 255, 102, 0.2);
+      transform: rotate(45deg);
+      box-shadow: 0 0 18px rgba(0, 255, 102, 0.6);
     }
 
-    .admin-input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      background: #040c08;
-      color: #ffffff;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .admin-input:focus {
-      border-color: #00ff88;
-      box-shadow: 0 0 10px rgba(0, 255, 136, 0.25);
-    }
-
-    .admin-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .admin-btn {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: none;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .admin-btn:active {
-      transform: scale(0.98);
-    }
-
-    .admin-btn.primary {
-      background: linear-gradient(90deg, #00c853, #00ff88);
-      color: #03150b;
-    }
-
-    .admin-btn.secondary {
-      background: #1e293b;
-      color: #e2e8f0;
-    }
-
-    .admin-feedback {
-      min-height: 18px;
-      margin-top: 10px;
-      font-size: 12px;
-      font-family: monospace;
-      color: #4ade80;
-    }
-
-    .admin-feedback.error {
-      color: #f87171;
-    }
-
-    /* Main centered container */
-    .wrapper {
+    /* ==========================================================================
+       4. MAIN WRAPPER & HEADER TITLE
+       ========================================================================== */
+    .main-wrapper {
       position: relative;
-      z-index: 2;
+      z-index: 10;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      margin-top: 24px;
     }
 
-    .title-box {
+    .header-title {
       text-align: center;
-      margin-top: 4px;
-    }
-
-    .main-title {
-      font-size: 27px;
+      font-size: 1.32rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      line-height: 1.15;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 22px rgba(99, 102, 241, 0.35);
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 0 0 10px var(--primary-green), 0 0 24px var(--primary-green);
+      margin-bottom: 16px;
+      line-height: 1.4;
+      user-select: none;
+      cursor: pointer;
     }
 
-    .status-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 12px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #34d399;
-      font-family: monospace;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    /* WhatsApp verification cards */
-    .wa-section {
+    /* ==========================================================================
+       5. WHATSAPP VERIFICATION CHANNELS (GATEWAY UNLOCK SYSTEM)
+       ========================================================================== */
+    .channels-container {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .wa-card {
+    .channel-card {
       width: 100%;
+      background: rgba(10, 18, 13, 0.92);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: rgba(8, 22, 16, 0.88);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      backdrop-filter: blur(8px);
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      text-align: left;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
     }
 
-    .wa-card:hover {
-      transform: translateY(-2px);
-      border-color: #25d366;
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.25);
+    .channel-card:hover {
+      border-color: var(--primary-green);
+      box-shadow: 0 0 16px rgba(0, 255, 102, 0.25);
+      transform: translateY(-1px);
     }
 
-    .wa-card.done {
-      border-color: #00ff88;
-      background: rgba(0, 255, 136, 0.14);
+    .channel-card.joined {
+      border-color: var(--primary-green);
+      background: rgba(0, 255, 102, 0.1);
     }
 
-    .wa-left {
+    .channel-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
     .wa-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #25d366;
+      background: linear-gradient(135deg, #25D366, #128C7E);
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.1rem;
+      box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
       flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(37, 211, 102, 0.45);
     }
 
-    .wa-icon svg {
-      width: 20px;
-      height: 20px;
-      fill: #04130a;
-    }
-
-    .wa-text-group {
+    .channel-info {
       display: flex;
       flex-direction: column;
     }
 
-    .wa-label {
-      font-size: 14px;
-      font-weight: 700;
+    .channel-name {
+      font-size: 0.92rem;
+      font-weight: bold;
       color: #ffffff;
+      letter-spacing: 0.5px;
     }
 
-    .wa-sub {
-      font-size: 11px;
-      color: #9ca3af;
+    .channel-sub {
+      font-size: 0.72rem;
+      color: #99ffbb;
+      opacity: 0.8;
+      margin-top: 2px;
     }
 
-    .wa-badge {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: #25d366;
-      color: #04130a;
-      flex-shrink: 0;
+    .join-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: rgba(0, 255, 102, 0.15);
+      border: 1px solid var(--primary-green);
+      color: var(--primary-green);
+      transition: all 0.25s ease;
+      white-space: nowrap;
     }
 
-    .wa-card.done .wa-badge {
-      background: #00ff88;
+    .channel-card.joined .join-pill {
+      background: var(--primary-green);
+      color: #000000;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.6);
     }
 
-    /* OS-style typewriter terminal window */
-    .terminal-window {
+    /* ==========================================================================
+       6. HACKER TERMINAL BOX (CHARACTER-BY-CHARACTER TYPING)
+       ========================================================================== */
+    .terminal-box {
       width: 100%;
-      background: rgba(7, 13, 22, 0.92);
-      border: 1.5px solid rgba(16, 185, 129, 0.65);
-      border-radius: 16px;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--primary-green);
+      border-radius: 12px;
+      box-shadow: 0 0 28px rgba(0, 255, 102, 0.2), inset 0 0 18px rgba(0, 255, 102, 0.08);
       overflow: hidden;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.22);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(5px);
     }
 
-    .terminal-topbar {
+    .terminal-header {
+      background: #0b1710;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0, 255, 102, 0.3);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 14px;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .win-dots {
+    .dots {
       display: flex;
-      gap: 7px;
+      gap: 6px;
     }
-
     .dot {
       width: 11px;
       height: 11px;
       border-radius: 50%;
     }
-
     .dot.red { background: #ff5f56; }
     .dot.yellow { background: #ffbd2e; }
     .dot.green { background: #27c93f; }
 
-    .terminal-host {
-      font-family: monospace;
-      font-size: 12px;
-      color: #94a3b8;
+    .terminal-user {
+      font-size: 0.78rem;
+      color: #88ffbb;
+      opacity: 0.9;
     }
 
     .terminal-body {
-      height: 185px;
+      padding: 15px;
+      height: 225px;
       overflow-y: auto;
-      padding: 12px 14px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: #e2e8f0;
-      scroll-behavior: smooth;
-    }
-
-    .terminal-body::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .terminal-body::-webkit-scrollbar-thumb {
-      background: rgba(52, 211, 153, 0.45);
-      border-radius: 999px;
-    }
-
-    .term-line {
+      font-size: 0.83rem;
+      line-height: 1.58;
+      color: var(--primary-green);
       white-space: pre-wrap;
       word-break: break-word;
-      margin-bottom: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-green) #050a07;
     }
-
-    .kw { color: #c084fc; }
-    .str { color: #4ade80; }
-    .fn { color: #38bdf8; }
-    .cm { color: #64748b; }
 
     .cursor {
       display: inline-block;
-      width: 7px;
-      height: 13px;
-      background: #00ff88;
+      width: 8px;
+      height: 15px;
+      background-color: var(--primary-green);
       vertical-align: middle;
-      animation: blinkCursor 0.75s infinite;
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
     }
 
-    @keyframes blinkCursor {
+    @keyframes blink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
 
-    /* Center unlock controls */
-    .center-action {
+    /* ==========================================================================
+       7. ACTION AREA: FAINT LARGE 'CLICK HERE' + OVERLAPPING 'OPEN' BUTTON
+       ========================================================================== */
+    .action-area {
+      position: relative;
+      margin-top: 32px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 6px;
+      height: 100px;
+    }
+
+    .click-here-bg {
+      position: absolute;
+      bottom: 4px;
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: rgba(255, 255, 255, 0.14);
+      text-transform: uppercase;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
+      z-index: 1;
+      transition: color 0.3s ease;
+    }
+
+    .click-here-bg.unlocked-glow {
+      color: rgba(0, 255, 102, 0.22);
     }
 
     .open-btn {
-      width: 225px;
-      padding: 15px 24px;
-      border-radius: 999px;
-      border: 2px solid #ff6b6b;
-      background: linear-gradient(180deg, #ff2e2e 0%, #c80000 100%);
-      color: #ffffff;
-      font-size: 20px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 20px;
+      padding: 14px 52px;
+      font-size: 1.22rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 2.5px;
+      border-radius: 50px;
       text-transform: uppercase;
+      transition: all 0.35s ease;
+
+      /* Locked State Styles */
+      color: var(--locked-text);
+      background: linear-gradient(135deg, #1c221f, #2a332e);
+      border: 2px solid #44524a;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .open-btn.unlocked {
+      color: #000000;
+      background: linear-gradient(135deg, #00ff66, #00cc52);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.85);
       cursor: pointer;
-      box-shadow: 0 0 28px rgba(255, 30, 30, 0.65);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      opacity: 1;
     }
 
-    .open-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 36px rgba(255, 50, 50, 0.9);
+    .open-btn.unlocked:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 36px rgba(0, 255, 102, 1);
     }
 
-    .open-btn.ready {
-      background: linear-gradient(180deg, #00e676 0%, #00a844 100%);
-      border-color: #a7f3d0;
-      color: #03150b;
-      box-shadow: 0 0 32px rgba(0, 230, 118, 0.8);
+    .open-btn.unlocked:active {
+      transform: scale(0.97);
     }
 
-    .click-here-link {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #f97316, #ea580c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-decoration: none;
-      cursor: pointer;
-      filter: drop-shadow(0 2px 10px rgba(249, 115, 22, 0.35));
+    @keyframes shakeLocked {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
     }
 
-    .hint-msg {
-      min-height: 18px;
-      font-size: 12px;
-      color: #a7f3d0;
+    .shake {
+      animation: shakeLocked 0.35s ease;
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #a3ffcb;
       text-align: center;
-      font-family: monospace;
+      min-height: 22px;
+      padding: 0 10px;
+    }
+
+    /* ==========================================================================
+       8. ADMIN MODALS (PASSWORD & LIVE LINK UPDATER)
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.90);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #08100c;
+      border: 1.5px solid var(--primary-green);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 0 35px rgba(0, 255, 102, 0.35);
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: 1.5px;
+    }
+
+    .modal-desc {
+      font-size: 0.78rem;
+      color: #a8c7b5;
+      text-align: center;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #000000;
+      border: 1px solid var(--primary-green);
+      border-radius: 8px;
+      color: var(--primary-green);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-save, .btn-cancel {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      transition: 0.2s;
+    }
+
+    .btn-save {
+      background: var(--primary-green);
+      color: #000000;
+    }
+
+    .btn-save:hover {
+      background: #33ff85;
+    }
+
+    .btn-cancel {
+      background: #1a1f1c;
+      color: #ffffff;
+      border: 1px solid #3a4740;
+    }
+
+    .modal-msg {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #ffcc00;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Layer 1: Matrix Green Hacker Rain -->
   <canvas id="matrixCanvas"></canvas>
-  <div id="flowerContainer"></div>
 
-  <!-- Top-left "+" button for admin password & link update -->
-  <button type="button" id="topPlusBtn" class="top-plus-btn" title="Edit Target Link" onclick="openAdminModal()">+</button>
+  <!-- Layer 2: Falling Flowers & White/Black Speckled Dots -->
+  <canvas id="flowerDotsCanvas"></canvas>
 
-  <!-- Admin modal -->
-  <div id="adminModalBackdrop" class="admin-modal-backdrop" onclick="handleBackdropClick(event)">
-    <div class="admin-modal" onclick="event.stopPropagation()">
-      <div class="admin-modal-header">
-        <span id="adminModalTitle" class="admin-modal-title">ADMIN ACCESS</span>
-        <button type="button" class="close-modal-btn" onclick="closeAdminModal()">✕</button>
-      </div>
+  <!-- Layer 3: Dark Radial Vignette -->
+  <div class="bg-vignette"></div>
 
-      <div id="authStep">
-        <p class="admin-desc">Enter password to view and change the target link:</p>
-        <input
-          type="password"
-          id="adminPassInput"
-          class="admin-input"
-          placeholder="Password"
-          autocomplete="off"
-          onkeydown="if (event.key === 'Enter') verifyAdminPass()"
-        />
-        <div class="admin-actions">
-          <button type="button" class="admin-btn primary" onclick="verifyAdminPass()">Unlock</button>
-          <button type="button" class="admin-btn secondary" onclick="closeAdminModal()">Cancel</button>
-        </div>
-      </div>
-
-      <div id="linkUpdateStep" style="display: none;">
-        <p class="admin-desc">Current target link is shown below. Replace it with your new link and press Update:</p>
-        <input
-          type="url"
-          id="newTargetLinkInput"
-          class="admin-input"
-          onkeydown="if (event.key === 'Enter') saveNewTargetLink()"
-        />
-        <div class="admin-actions">
-          <button type="button" class="admin-btn primary" onclick="saveNewTargetLink()">Update</button>
-          <button type="button" class="admin-btn secondary" onclick="resetSavedTargetLink()">Reset</button>
-        </div>
-      </div>
-
-      <div id="adminFeedback" class="admin-feedback"></div>
+  <!-- Top System Bar -->
+  <div class="top-system-bar">
+    <div class="system-badge">
+      <span class="pulse-indicator"></span>
+      <span>SYS ONLINE • V19.5</span>
     </div>
+    <button class="admin-trigger" id="adminBtn" title="Admin Link Control">⚙️</button>
   </div>
 
-  <div class="wrapper">
-    <div class="title-box">
-      <div class="main-title">SUSHANT X OPERATING<br>SYSTEM</div>
-      <div class="status-pill">[ SYSTEM ONLINE • V19.0 ]</div>
-    </div>
+  <!-- Main Content Container -->
+  <div class="main-wrapper">
+    <!-- Title Above Terminal Box -->
+    <h1 class="header-title" id="headerTitle">SUSHANT X OPERATING PANEL SYSTEM</h1>
 
-    <div class="wa-section">
-      <button type="button" id="waCard1" class="wa-card" onclick="handleJoin(1)">
-        <div class="wa-left">
-          <div class="wa-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32">
-              <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.354.614 4.651 1.78 6.678L2.56 29.44l6.944-1.821A13.266 13.266 0 0 0 16 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16 2.667zm7.76 18.88c-.324.912-1.88 1.744-2.624 1.856-.672.104-1.52.148-2.456-.152a22.42 22.42 0 0 1-2.224-.824c-3.912-1.688-6.468-5.628-6.664-5.888-.196-.26-1.592-2.12-1.592-4.044s1.008-2.872 1.368-3.264c.36-.392.784-.49 1.048-.49.264 0 .528.004.76.016.244.012.572-.092.896.684.324.776 1.104 2.692 1.2 2.888.096.196.16.424.032.684-.128.26-.192.424-.384.652-.192.228-.404.508-.576.684-.192.192-.392.4-.168.784.224.384.996 1.644 2.14 2.664 1.472 1.312 2.712 1.72 3.096 1.912.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.228 1.84z"/>
-            </svg>
-          </div>
-          <div class="wa-text-group">
-            <span class="wa-label">Join WhatsApp Channel</span>
-            <span class="wa-sub">SUSHANT X VALI MODS</span>
+    <!-- 2 Mandatory WhatsApp Channel Join Cards -->
+    <div class="channels-container">
+      <div class="channel-card" id="waCard1">
+        <div class="channel-left">
+          <div class="wa-icon">W</div>
+          <div class="channel-info">
+            <span class="channel-name">Join WhatsApp Channel 1</span>
+            <span class="channel-sub">SUSHANT X OFFICIAL UPDATES</span>
           </div>
         </div>
-        <span id="badge1" class="wa-badge">JOIN</span>
-      </button>
+        <div class="join-pill" id="waBadge1">JOIN</div>
+      </div>
 
-      <button type="button" id="waCard2" class="wa-card" onclick="handleJoin(2)">
-        <div class="wa-left">
-          <div class="wa-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32">
-              <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.354.614 4.651 1.78 6.678L2.56 29.44l6.944-1.821A13.266 13.266 0 0 0 16 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16 2.667zm7.76 18.88c-.324.912-1.88 1.744-2.624 1.856-.672.104-1.52.148-2.456-.152a22.42 22.42 0 0 1-2.224-.824c-3.912-1.688-6.468-5.628-6.664-5.888-.196-.26-1.592-2.12-1.592-4.044s1.008-2.872 1.368-3.264c.36-.392.784-.49 1.048-.49.264 0 .528.004.76.016.244.012.572-.092.896.684.324.776 1.104 2.692 1.2 2.888.096.196.16.424.032.684-.128.26-.192.424-.384.652-.192.228-.404.508-.576.684-.192.192-.392.4-.168.784.224.384.996 1.644 2.14 2.664 1.472 1.312 2.712 1.72 3.096 1.912.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.228 1.84z"/>
-            </svg>
-          </div>
-          <div class="wa-text-group">
-            <span class="wa-label">Join WhatsApp Channel 2</span>
-            <span class="wa-sub">Official Updates Channel</span>
+      <div class="channel-card" id="waCard2">
+        <div class="channel-left">
+          <div class="wa-icon">W</div>
+          <div class="channel-info">
+            <span class="channel-name">Join WhatsApp Channel 2</span>
+            <span class="channel-sub">BACKUP & VIP PANEL GROUP</span>
           </div>
         </div>
-        <span id="badge2" class="wa-badge">JOIN</span>
-      </button>
+        <div class="join-pill" id="waBadge2">JOIN</div>
+      </div>
     </div>
 
-    <div class="terminal-window">
-      <div class="terminal-topbar">
-        <div class="win-dots">
+    <!-- Hacker Terminal Box -->
+    <div class="terminal-box">
+      <div class="terminal-header">
+        <div class="dots">
           <span class="dot red"></span>
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <div class="terminal-host">root@sushant-os:~#</div>
+        <span class="terminal-user">root@sushant-x:~#</span>
       </div>
-      <div id="terminalBody" class="terminal-body"></div>
+      <div class="terminal-body" id="terminalBody"><span id="typedText"></span><span class="cursor"></span></div>
     </div>
 
-    <div class="center-action">
-      <button type="button" id="openBtn" class="open-btn" onclick="handleOpenAction()">OPEN</button>
-      <a id="clickHereLink" class="click-here-link" onclick="handleOpenAction()">Click Here</a>
-      <div id="hintMsg" class="hint-msg">Join both WhatsApp channels above to unlock (0/2)</div>
+    <!-- Action Area: OPEN Button Slightly Overlapping Large Faint CLICK HERE -->
+    <div class="action-area">
+      <button class="open-btn" id="openBtn" aria-disabled="true">LOCKED 🔒</button>
+      <div class="click-here-bg" id="clickHereBg">CLICK HERE</div>
+    </div>
+
+    <!-- Live Sync Status Message -->
+    <div class="status-text" id="statusText">Join both WhatsApp channels above to unlock OPEN button.</div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div class="modal-overlay" id="passModal">
+    <div class="modal-box">
+      <div class="modal-title">ADMIN ACCESS</div>
+      <div class="modal-desc">Enter password to view or update the live destination URL.</div>
+      <input type="password" id="adminPassInput" class="modal-input" placeholder="Enter Password (PANEL123)" />
+      <div class="modal-btns">
+        <button class="btn-save" id="unlockBtn">UNLOCK</button>
+        <button class="btn-cancel" id="closePassModal">CANCEL</button>
+      </div>
+      <div class="modal-msg" id="passMsg"></div>
+    </div>
+  </div>
+
+  <!-- Admin Link Update Modal -->
+  <div class="modal-overlay" id="linkModal">
+    <div class="modal-box">
+      <div class="modal-title">TARGET LINK</div>
+      <div class="modal-desc">Current live link is shown below. Paste a new link and press UPDATE to sync across all devices.</div>
+      <input type="url" id="targetLinkInput" class="modal-input" placeholder="https://..." />
+      <div class="modal-btns">
+        <button class="btn-save" id="updateLinkBtn">UPDATE</button>
+        <button class="btn-cancel" id="closeLinkModal">CLOSE</button>
+      </div>
+      <div class="modal-msg" id="linkMsg"></div>
     </div>
   </div>
 
   <script>
-    // -------------------------------------------------------------------------
-    // Live JSONBin sync + local fallback for MEDIAFIRE_LINK
-    // -------------------------------------------------------------------------
-    const STORAGE_KEY_LINK = "SUSHANT_X_MEDIAFIRE_LINK";
-    const DEFAULT_MEDIAFIRE_LINK = MEDIAFIRE_LINK;
-    let isGlobalCloudActive = false;
-    let liveSyncInFlight = null;
+    /* ==========================================================================
+       CONFIGURATION: JSONBIN CREDENTIALS & YOUR WHATSAPP CHANNELS
+       ========================================================================== */
+    const JSONBIN_API_KEY = "$2a$10$fDzubSiNDvwu833STJhhw.zqIzkwLMWjaYxOH2YOKMjL4F4ojLVkm";
+    const JSONBIN_URL     = "https://api.jsonbin.io/v3/b/6b213c8475de94618d5cff5b";
+    const ADMIN_PASSWORD  = "PANEL123";
 
-    function normalizeHttpUrl(raw) {
-      const trimmed = (raw || "").trim();
-      if (!trimmed) return "";
-      return /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
-    }
+    const WHATSAPP_LINK_1 = "https://whatsapp.com/channel/0029Vb9C93g4tRrs0bCw5F0j";
+    const WHATSAPP_LINK_2 = "https://whatsapp.com/channel/0029VbEFycrD38CN4ItLRS1q";
 
-    function readLocalSavedLink() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_LINK);
-        return saved && saved.trim() ? normalizeHttpUrl(saved) : "";
-      } catch (err) {
-        return "";
-      }
-    }
+    let liveTargetUrl = "";
+    let joinedChannel1 = false;
+    let joinedChannel2 = false;
 
-    function writeLocalSavedLink(url) {
-      try {
-        if (url) {
-          localStorage.setItem(STORAGE_KEY_LINK, url);
-        } else {
-          localStorage.removeItem(STORAGE_KEY_LINK);
-        }
-      } catch (err) {
-        // Ignore restricted storage errors
-      }
-    }
-
-    function getJsonBinHeaders() {
-      const headers = { "Content-Type": "application/json" };
-      const key = (JSONBIN_API_KEY || "").trim();
-      if (key) {
-        headers["X-Master-Key"] = key;
-        headers["X-Access-Key"] = key;
-      }
-      return headers;
-    }
-
-    function getJsonBinReadUrl(endpoint) {
-      if (/api\.jsonbin\.io\/v3\/b\/[^/?#]+$/i.test(endpoint)) {
-        return endpoint + "/latest";
-      }
-      return endpoint;
-    }
-
-    function extractUrlFromPayload(payload) {
-      if (!payload || typeof payload !== "object") return "";
-      const record = payload.record && typeof payload.record === "object" ? payload.record : payload;
-      const candidate =
-        typeof record.url === "string"
-          ? record.url
-          : typeof record.value === "string"
-          ? record.value
-          : typeof record.link === "string"
-          ? record.link
-          : record.data && typeof record.data.url === "string"
-          ? record.data.url
-          : "";
-      return normalizeHttpUrl(candidate);
-    }
-
-    async function fetchGlobalLinkFromStore(forceFresh) {
-      const endpoint = (SHARED_KV_SYNC_URL || "").trim();
-      if (!endpoint) {
-        isGlobalCloudActive = false;
-        return "";
-      }
-
-      if (liveSyncInFlight && !forceFresh) {
-        return liveSyncInFlight;
-      }
-
-      liveSyncInFlight = (async () => {
-        try {
-          const readUrl = getJsonBinReadUrl(endpoint);
-          const cacheBuster = (readUrl.includes("?") ? "&" : "?") + "_t=" + Date.now();
-          const res = await fetch(readUrl + cacheBuster, {
-            method: "GET",
-            cache: "no-store",
-            headers: getJsonBinHeaders()
-          });
-
-          if (!res.ok) {
-            isGlobalCloudActive = false;
-            return "";
-          }
-
-          const data = await res.json();
-          const remoteUrl = extractUrlFromPayload(data);
-          isGlobalCloudActive = true;
-
-          if (remoteUrl) {
-            MEDIAFIRE_LINK = remoteUrl;
-            writeLocalSavedLink(remoteUrl);
-            const inputEl = document.getElementById("newTargetLinkInput");
-            if (inputEl && document.activeElement !== inputEl) {
-              inputEl.value = MEDIAFIRE_LINK;
-            }
-            return remoteUrl;
-          }
-          return "";
-        } catch (err) {
-          isGlobalCloudActive = false;
-          return "";
-        } finally {
-          liveSyncInFlight = null;
-        }
-      })();
-
-      return liveSyncInFlight;
-    }
-
-    async function pushGlobalLinkToStore(targetUrl) {
-      const endpoint = (SHARED_KV_SYNC_URL || "").trim();
-      if (!endpoint) {
-        isGlobalCloudActive = false;
-        return false;
-      }
-
-      const bodyPayload = JSON.stringify({
-        key: "mediafire_link",
-        url: targetUrl,
-        updatedAt: Date.now()
-      });
-
-      try {
-        const res = await fetch(endpoint, {
-          method: "PUT",
-          cache: "no-store",
-          headers: getJsonBinHeaders(),
-          body: bodyPayload
-        });
-        if (res.ok) {
-          isGlobalCloudActive = true;
-          return true;
-        }
-      } catch (err) {
-        // Ignore network failure and return false
-      }
-
-      isGlobalCloudActive = false;
-      return false;
-    }
-
-    function getActiveLink() {
-      const localSaved = readLocalSavedLink();
-      if (localSaved) {
-        MEDIAFIRE_LINK = localSaved;
-      }
-      return MEDIAFIRE_LINK;
-    }
-
-    // Immediate live fetch on page load with automatic local fallback
-    getActiveLink();
-    fetchGlobalLinkFromStore(true);
-
-    function openAdminModal() {
-      const backdrop = document.getElementById("adminModalBackdrop");
-      const authStep = document.getElementById("authStep");
-      const linkStep = document.getElementById("linkUpdateStep");
-      const passInput = document.getElementById("adminPassInput");
-      const feedback = document.getElementById("adminFeedback");
-      const title = document.getElementById("adminModalTitle");
-
-      title.textContent = "ADMIN ACCESS";
-      authStep.style.display = "block";
-      linkStep.style.display = "none";
-      passInput.value = "";
-      feedback.textContent = "";
-      feedback.classList.remove("error");
-
-      backdrop.classList.add("active");
-      setTimeout(() => passInput.focus(), 60);
-    }
-
-    function closeAdminModal() {
-      document.getElementById("adminModalBackdrop").classList.remove("active");
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === "adminModalBackdrop") {
-        closeAdminModal();
-      }
-    }
-
-    async function verifyAdminPass() {
-      const passInput = document.getElementById("adminPassInput");
-      const feedback = document.getElementById("adminFeedback");
-      const authStep = document.getElementById("authStep");
-      const linkStep = document.getElementById("linkUpdateStep");
-      const linkInput = document.getElementById("newTargetLinkInput");
-      const title = document.getElementById("adminModalTitle");
-
-      if (passInput.value === "PANEL123") {
-        title.textContent = "TARGET LINK";
-        authStep.style.display = "none";
-        linkStep.style.display = "block";
-        linkInput.value = getActiveLink();
-        feedback.classList.remove("error");
-        feedback.textContent = "Checking live JSONBin store...";
-
-        const remoteLink = await fetchGlobalLinkFromStore(true);
-        if (remoteLink) {
-          linkInput.value = remoteLink;
-          feedback.textContent = "Live JSONBin link synced across devices.";
-        } else if ((SHARED_KV_SYNC_URL || "").trim()) {
-          feedback.textContent = "JSONBin unreachable; showing local/default link.";
-        } else {
-          feedback.textContent = "Local fallback active.";
-        }
-
-        setTimeout(() => {
-          linkInput.focus();
-          linkInput.select();
-        }, 60);
-      } else {
-        feedback.classList.add("error");
-        feedback.textContent = "Wrong password!";
-      }
-    }
-
-    async function saveNewTargetLink() {
-      const linkInput = document.getElementById("newTargetLinkInput");
-      const feedback = document.getElementById("adminFeedback");
-      const val = normalizeHttpUrl(linkInput.value);
-
-      if (!val) {
-        feedback.classList.add("error");
-        feedback.textContent = "Link cannot be empty.";
-        return;
-      }
-
-      linkInput.value = val;
-      MEDIAFIRE_LINK = val;
-      writeLocalSavedLink(val);
-
-      feedback.classList.remove("error");
-      feedback.textContent = "Syncing to JSONBin...";
-
-      const synced = await pushGlobalLinkToStore(val);
-      if (synced) {
-        feedback.textContent = "Updated globally in JSONBin!";
-      } else {
-        feedback.textContent = "Saved locally (check JSONBin key/bin status).";
-      }
-
-      document.getElementById("hintMsg").textContent =
-        "Target link updated. Join both channels to open (" +
-        ((joined1 ? 1 : 0) + (joined2 ? 1 : 0)) + "/2)";
-    }
-
-    async function resetSavedTargetLink() {
-      writeLocalSavedLink("");
-      MEDIAFIRE_LINK = DEFAULT_MEDIAFIRE_LINK;
-      const linkInput = document.getElementById("newTargetLinkInput");
-      const feedback = document.getElementById("adminFeedback");
-      linkInput.value = MEDIAFIRE_LINK;
-
-      const synced = await pushGlobalLinkToStore(DEFAULT_MEDIAFIRE_LINK);
-      feedback.classList.remove("error");
-      feedback.textContent = synced
-        ? "Reset globally to https://www.mediafire.com"
-        : "Reset locally to https://www.mediafire.com";
-    }
-
-    // -------------------------------------------------------------------------
-    // Dense green Matrix rain canvas animation
-    // -------------------------------------------------------------------------
-    const canvas = document.getElementById("matrixCanvas");
-    const ctx = canvas.getContext("2d");
-    const matrixGlyphs = "01アイウエオカキクケコサシスセソタチツテトSUSHANTX0123456789@#$%&*";
-    const fontSize = 13;
-    let columns = 1;
-    let drops = [];
+    /* ==========================================================================
+       MODULE 1: MATRIX GREEN HACKER CODE RAIN (BACKGROUND LAYER 1)
+       ========================================================================== */
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
 
     function resizeMatrix() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      columns = Math.max(1, Math.floor(canvas.width / fontSize));
-      drops = Array(columns).fill(1);
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
     }
-
-    resizeMatrix();
     window.addEventListener("resize", resizeMatrix);
+    resizeMatrix();
 
-    function drawMatrix() {
-      ctx.fillStyle = "rgba(2, 14, 8, 0.085)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノSUSHANTXPANEL<>/{}[]$#@";
+    const fontSize = 14;
+    let columns = Math.floor(matrixCanvas.width / fontSize);
+    let drops = [];
 
-      ctx.fillStyle = "#00ff88";
-      ctx.font = fontSize + "px monospace";
+    function initMatrixDrops() {
+      columns = Math.floor(matrixCanvas.width / fontSize);
+      drops = [];
+      for (let x = 0; x < columns; x++) {
+        drops[x] = Math.random() * -50;
+      }
+    }
+    initMatrixDrops();
+    window.addEventListener("resize", initMatrixDrops);
+
+    function drawMatrixRain() {
+      mCtx.fillStyle = "rgba(0, 0, 0, 0.06)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+      mCtx.fillStyle = "#00ff66";
+      mCtx.font = fontSize + "px monospace";
 
       for (let i = 0; i < drops.length; i++) {
-        const ch = matrixGlyphs[Math.floor(Math.random() * matrixGlyphs.length)];
-        ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+        const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+        const xPos = i * fontSize;
+        const yPos = drops[i] * fontSize;
 
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.962) {
+        if (Math.random() > 0.94) {
+          mCtx.fillStyle = "#b3ffd1";
+        } else {
+          mCtx.fillStyle = "#00e64d";
+        }
+
+        mCtx.fillText(text, xPos, yPos);
+
+        if (yPos > matrixCanvas.height && Math.random() > 0.975) {
           drops[i] = 0;
         }
         drops[i]++;
       }
     }
-    setInterval(drawMatrix, 35);
+    setInterval(drawMatrixRain, 45);
 
-    // -------------------------------------------------------------------------
-    // Multi-flower falling animation
-    // -------------------------------------------------------------------------
-    const flowerContainer = document.getElementById("flowerContainer");
-    const flowers = ["🌸", "🌺", "🌼", "🌷", "🌹", "🌻", "💮", "🏵️"];
+    /* ==========================================================================
+       MODULE 2: FALLING FLOWERS & WHITE/BLACK SPECKLED DOTS (BACKGROUND LAYER 2)
+       ========================================================================== */
+    const fdCanvas = document.getElementById("flowerDotsCanvas");
+    const fdCtx = fdCanvas.getContext("2d");
 
-    function spawnFlower() {
-      const el = document.createElement("div");
-      el.className = "flower";
-      el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (Math.random() * 15 + 15) + "px";
-      const dur = Math.random() * 5 + 5;
-      el.style.animationDuration = dur + "s";
-      flowerContainer.appendChild(el);
-      setTimeout(() => el.remove(), dur * 1000);
+    function resizeFDCanvas() {
+      fdCanvas.width = window.innerWidth;
+      fdCanvas.height = window.innerHeight;
     }
-    setInterval(spawnFlower, 320);
+    window.addEventListener("resize", resizeFDCanvas);
+    resizeFDCanvas();
 
-    // -------------------------------------------------------------------------
-    // Continuous character-by-character typewriter terminal (up to 100 lines)
-    // -------------------------------------------------------------------------
-    const terminalBody = document.getElementById("terminalBody");
-    const MAX_LINES = 100;
-    let totalGeneratedLines = 0;
+    const flowerEmojis = ["🌸", "🌺", "🌼", "🌷", "💮", "🌹"];
+    const particles = [];
+    const totalParticles = 85;
 
-    const codeTemplates = [
-      '<span class="kw">const</span> os = <span class="str">"Sushant X Operating System"</span>;',
-      '<span class="kw">import</span> { RenzoWire_V1 } <span class="kw">from</span> <span class="str">"./core/wire"</span>;',
-      '<span class="fn">initKernel</span>({ mode: <span class="str">"MATRIX_FLOW"</span>, threads: <span class="str">16</span> });',
-      '<span class="cm">// Verifying encrypted channel handshakes...</span>',
-      '<span class="kw">async function</span> <span class="fn">syncPayload</span>(idx) { <span class="kw">return await</span> ping(idx); }',
-      '<span class="kw">let</span> gateStatus = <span class="str">"LOCKED_UNTIL_JOIN"</span>;',
-      '<span class="fn">mountModule</span>(<span class="str">"sushant-x-panel"</span>, { secure: <span class="kw">true</span> });'
+    for (let i = 0; i < totalParticles; i++) {
+      const isFlower = i % 2 === 0;
+      particles.push({
+        x: Math.random() * fdCanvas.width,
+        y: Math.random() * fdCanvas.height,
+        size: isFlower ? (15 + Math.random() * 14) : (2.5 + Math.random() * 4.2),
+        speedY: 1.1 + Math.random() * 2.3,
+        speedX: (Math.random() - 0.5) * 1.2,
+        rotation: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 2.2,
+        isFlower: isFlower,
+        emoji: flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)],
+        dotType: Math.random() > 0.35 ? "white" : "black"
+      });
+    }
+
+    function animateFlowersAndDots() {
+      fdCtx.clearRect(0, 0, fdCanvas.width, fdCanvas.height);
+
+      for (let p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotSpeed;
+
+        if (p.y > fdCanvas.height + 25) {
+          p.y = -25;
+          p.x = Math.random() * fdCanvas.width;
+        }
+        if (p.x > fdCanvas.width + 25) p.x = -25;
+        if (p.x < -25) p.x = fdCanvas.width + 25;
+
+        if (p.isFlower) {
+          fdCtx.save();
+          fdCtx.translate(p.x, p.y);
+          fdCtx.rotate((p.rotation * Math.PI) / 180);
+          fdCtx.font = `${p.size}px serif`;
+          fdCtx.textAlign = "center";
+          fdCtx.textBaseline = "middle";
+          fdCtx.fillText(p.emoji, 0, 0);
+          fdCtx.restore();
+        } else {
+          fdCtx.beginPath();
+          fdCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          if (p.dotType === "white") {
+            fdCtx.fillStyle = "rgba(255, 255, 255, 0.88)";
+            fdCtx.fill();
+          } else {
+            fdCtx.fillStyle = "#080808";
+            fdCtx.fill();
+            fdCtx.lineWidth = 1.3;
+            fdCtx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+            fdCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateFlowersAndDots);
+    }
+    animateFlowersAndDots();
+
+    /* ==========================================================================
+       MODULE 3: TERMINAL CHARACTER-BY-CHARACTER CODE WRITER
+       ========================================================================== */
+    const codeLines = [
+      "[001/100] Booting SUSHANT X OPERATING PANEL SYSTEM...",
+      "[002/100] initKernel({ mode: 'MATRIX_FLOWER_RAIN', threads: 16 });",
+      "[003/100] Verifying encrypted JSONBin cloud handshake...",
+      "async function syncLiveGateway() {",
+      "  const endpoint = `${JSONBIN_URL}/latest?nocache=${Date.now()}`;",
+      "  const res = await fetch(endpoint, { headers: AUTH_HEADERS });",
+      "  const payload = await res.json();",
+      "  return payload.url;",
+      "}",
+      "[004/100] Checking WhatsApp Channel verification status...",
+      "[005/100] let gateStatus = 'LOCKED_UNTIL_BOTH_CHANNELS_JOINED';",
+      "[006/100] Complete both WhatsApp joins to activate OPEN button."
     ];
 
-    function buildLineHtml(lineIndex) {
-      const idx1Based = lineIndex + 1;
-      const prefix = `<span class="cm">[${String(idx1Based).padStart(3, "0")}/100]</span> `;
-      if (lineIndex === 0) return prefix + codeTemplates[0];
-      if (lineIndex === 1) return prefix + codeTemplates[1];
-      const tpl = codeTemplates[(lineIndex % (codeTemplates.length - 2)) + 2];
-      return prefix + tpl;
-    }
+    const fullTerminalText = codeLines.join("\n");
+    const typedTextEl = document.getElementById("typedText");
+    const terminalBody = document.getElementById("terminalBody");
+    let charIdx = 0;
 
-    let currentLineEl = null;
-    let currentPlainChars = [];
-    let charPos = 0;
-
-    function stripTags(html) {
-      const tmp = document.createElement("div");
-      tmp.innerHTML = html;
-      return tmp.textContent || "";
-    }
-
-    function startNextTypedLine() {
-      if (terminalBody.children.length >= MAX_LINES) {
-        terminalBody.removeChild(terminalBody.firstElementChild);
+    function typeNextCharacter() {
+      if (charIdx < fullTerminalText.length) {
+        typedTextEl.textContent += fullTerminalText.charAt(charIdx);
+        charIdx++;
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+        setTimeout(typeNextCharacter, 24);
       }
-
-      const rawHtml = buildLineHtml(totalGeneratedLines);
-      totalGeneratedLines++;
-
-      const lineDiv = document.createElement("div");
-      lineDiv.className = "term-line";
-      terminalBody.appendChild(lineDiv);
-
-      currentLineEl = lineDiv;
-      currentPlainChars = Array.from(stripTags(rawHtml));
-      currentLineEl.dataset.finalHtml = rawHtml;
-      charPos = 0;
     }
+    typeNextCharacter();
 
-    function typeStep() {
-      if (!currentLineEl) {
-        startNextTypedLine();
-      }
-
-      if (charPos < currentPlainChars.length) {
-        charPos++;
-        const partial = currentPlainChars.slice(0, charPos).join("");
-        const escaped = partial
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-        currentLineEl.innerHTML = escaped + '<span class="cursor"></span>';
-      } else {
-        currentLineEl.innerHTML = currentLineEl.dataset.finalHtml;
-        currentLineEl = null;
-      }
-
+    function appendTerminalLog(msg) {
+      typedTextEl.textContent += "\n" + msg;
       terminalBody.scrollTop = terminalBody.scrollHeight;
     }
 
-    startNextTypedLine();
-    setInterval(typeStep, 32);
+    /* ==========================================================================
+       MODULE 4: WHATSAPP CHANNEL GATEWAY UNLOCK LOGIC
+       ========================================================================== */
+    const waCard1 = document.getElementById("waCard1");
+    const waCard2 = document.getElementById("waCard2");
+    const waBadge1 = document.getElementById("waBadge1");
+    const waBadge2 = document.getElementById("waBadge2");
+    const openBtn = document.getElementById("openBtn");
+    const clickHereBg = document.getElementById("clickHereBg");
+    const statusText = document.getElementById("statusText");
 
-    // -------------------------------------------------------------------------
-    // Encoded WhatsApp channel URLs & two-step unlock verification
-    // -------------------------------------------------------------------------
-    const _waVault = [
-      [104,116,116,112,115,58,47,47,119,104,97,116,115,97,112,112,46,99,111,109,47,99,104,97,110,110,101,108,47,48,48,50,57,86,98,57,67,57,51,103,52,116,82,114,115,48,98,67,119,53,70,48,106],
-      [104,116,116,112,115,58,47,47,119,104,97,116,115,97,112,112,46,99,111,109,47,99,104,97,110,110,101,108,47,48,48,50,57,86,98,69,70,121,99,114,68,51,56,67,78,52,73,116,76,82,83,49,113]
-    ];
-
-    function resolveVault(idx) {
-      return _waVault[idx].map(c => String.fromCharCode(c)).join("");
-    }
-
-    let joined1 = false;
-    let joined2 = false;
-
-    function handleJoin(step) {
-      const targetUrl = resolveVault(step - 1);
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-
-      const badge = document.getElementById("badge" + step);
-      const card = document.getElementById("waCard" + step);
-      badge.textContent = "CHECKING...";
-
-      setTimeout(() => {
-        if (step === 1) joined1 = true;
-        if (step === 2) joined2 = true;
-        card.classList.add("done");
-        badge.textContent = "JOINED ✓";
-        refreshUnlockState();
-      }, 2500);
-    }
-
-    function refreshUnlockState() {
-      const count = (joined1 ? 1 : 0) + (joined2 ? 1 : 0);
-      const hint = document.getElementById("hintMsg");
-      const btn = document.getElementById("openBtn");
-
-      if (count === 2) {
-        hint.textContent = "Unlocked (2/2)! Click OPEN or Click Here";
-        btn.classList.add("ready");
+    function checkUnlockState() {
+      if (joinedChannel1 && joinedChannel2) {
+        openBtn.classList.add("unlocked");
+        openBtn.textContent = "OPEN";
+        openBtn.setAttribute("aria-disabled", "false");
+        clickHereBg.classList.add("unlocked-glow");
+        statusText.style.color = "#00ff66";
+        statusText.textContent = "Both channels verified! Press OPEN to launch.";
+        appendTerminalLog("[UNLOCKED] Both WhatsApp channels verified. OPEN button active.");
       } else {
-        hint.textContent = `Join both WhatsApp channels above to unlock (${count}/2)`;
+        const remaining = (!joinedChannel1 && !joinedChannel2) ? "2" : "1";
+        statusText.textContent = `Join remaining ${remaining} WhatsApp channel(s) to unlock OPEN.`;
       }
     }
 
-    async function handleOpenAction() {
-      const hint = document.getElementById("hintMsg");
-      if (!joined1 && !joined2) {
-        window.open(resolveVault(0), "_blank", "noopener,noreferrer");
-        hint.textContent = "Step 1 opened: Join both WhatsApp channels first";
-        return;
+    waCard1.addEventListener("click", () => {
+      window.open(WHATSAPP_LINK_1, "_blank");
+      if (!joinedChannel1) {
+        joinedChannel1 = true;
+        waCard1.classList.add("joined");
+        waBadge1.textContent = "JOINED ✓";
+        appendTerminalLog("[VERIFY] WhatsApp Channel 1 -> JOINED");
+        checkUnlockState();
       }
-      if (joined1 && !joined2) {
-        window.open(resolveVault(1), "_blank", "noopener,noreferrer");
-        hint.textContent = "Step 2 opened: Complete WhatsApp Channel 2 join";
-        return;
+    });
+
+    waCard2.addEventListener("click", () => {
+      window.open(WHATSAPP_LINK_2, "_blank");
+      if (!joinedChannel2) {
+        joinedChannel2 = true;
+        waCard2.classList.add("joined");
+        waBadge2.textContent = "JOINED ✓";
+        appendTerminalLog("[VERIFY] WhatsApp Channel 2 -> JOINED");
+        checkUnlockState();
       }
-      if (!joined1 && joined2) {
-        window.open(resolveVault(0), "_blank", "noopener,noreferrer");
-        hint.textContent = "Step 1 opened: Complete WhatsApp Channel join";
+    });
+
+    /* ==========================================================================
+       MODULE 5: JSONBIN REAL-TIME LINK SYNC (ANTI-CACHE FOR ALL DEVICES)
+       ========================================================================== */
+    async function fetchLatestLink(shouldRedirect = false) {
+      if (shouldRedirect) {
+        statusText.textContent = "Fetching latest link from JSONBin...";
+        appendTerminalLog("[SYNC] Requesting live target URL from JSONBin...");
+      }
+
+      try {
+        const freshUrl = `${JSONBIN_URL}/latest?t=${Date.now()}`;
+        const response = await fetch(freshUrl, {
+          method: "GET",
+          cache: "no-store",
+          headers: {
+            "X-Master-Key": JSONBIN_API_KEY,
+            "X-Bin-Meta": "false",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP Status " + response.status);
+        }
+
+        const data = await response.json();
+        const extractedUrl =
+          data.url ||
+          data.link ||
+          (data.record && (data.record.url || data.record.link));
+
+        if (extractedUrl && extractedUrl.startsWith("http")) {
+          liveTargetUrl = extractedUrl.trim();
+          if (shouldRedirect) {
+            statusText.textContent = "Redirecting to destination...";
+            appendTerminalLog("[SUCCESS] Launching: " + liveTargetUrl);
+            window.location.href = liveTargetUrl;
+          }
+        } else {
+          if (shouldRedirect) {
+            statusText.style.color = "#ffcc00";
+            statusText.textContent = "No target URL saved in JSONBin yet. Set via Admin (⚙️).";
+          }
+        }
+      } catch (err) {
+        console.error("JSONBin Fetch Error:", err);
+        if (shouldRedirect) {
+          statusText.style.color = "#ff5f56";
+          statusText.textContent = "Connection error while fetching JSONBin link.";
+          appendTerminalLog("[ERROR] Failed to sync JSONBin.");
+        }
+      }
+    }
+
+    fetchLatestLink(false);
+
+    openBtn.addEventListener("click", async () => {
+      if (!joinedChannel1 || !joinedChannel2) {
+        openBtn.classList.remove("shake");
+        void openBtn.offsetWidth;
+        openBtn.classList.add("shake");
+        statusText.style.color = "#ffcc00";
+        statusText.textContent = "Please join BOTH WhatsApp channels first!";
         return;
       }
 
-      hint.textContent = "Fetching latest link from JSONBin...";
-      await fetchGlobalLinkFromStore(true);
-      window.location.href = getActiveLink();
+      await fetchLatestLink(true);
+    });
+
+    /* ==========================================================================
+       MODULE 6: ADMIN PANEL (PASSWORD PROTECTED LIVE LINK UPDATER)
+       ========================================================================== */
+    const passModal = document.getElementById("passModal");
+    const linkModal = document.getElementById("linkModal");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const targetLinkInput = document.getElementById("targetLinkInput");
+    const passMsg = document.getElementById("passMsg");
+    const linkMsg = document.getElementById("linkMsg");
+
+    function openAdminModal() {
+      passMsg.textContent = "";
+      adminPassInput.value = "";
+      passModal.style.display = "flex";
     }
+
+    document.getElementById("adminBtn").addEventListener("click", openAdminModal);
+
+    let headerTapCount = 0;
+    document.getElementById("headerTitle").addEventListener("click", () => {
+      headerTapCount++;
+      setTimeout(() => { headerTapCount = 0; }, 800);
+      if (headerTapCount >= 3) {
+        headerTapCount = 0;
+        openAdminModal();
+      }
+    });
+
+    document.getElementById("closePassModal").addEventListener("click", () => {
+      passModal.style.display = "none";
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", async () => {
+      if (adminPassInput.value.trim() === ADMIN_PASSWORD) {
+        passModal.style.display = "none";
+        linkMsg.style.color = "#ffcc00";
+        linkMsg.textContent = "Loading current live link from JSONBin...";
+        linkModal.style.display = "flex";
+
+        await fetchLatestLink(false);
+        targetLinkInput.value = liveTargetUrl || "";
+        linkMsg.textContent = "";
+      } else {
+        passMsg.style.color = "#ff5f56";
+        passMsg.textContent = "Access Denied: Incorrect Password!";
+      }
+    });
+
+    document.getElementById("closeLinkModal").addEventListener("click", () => {
+      linkModal.style.display = "none";
+    });
+
+    document.getElementById("updateLinkBtn").addEventListener("click", async () => {
+      const newUrl = targetLinkInput.value.trim();
+      if (!newUrl.startsWith("http://") && !newUrl.startsWith("https://")) {
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = "Invalid URL! Must start with http:// or https://";
+        return;
+      }
+
+      linkMsg.style.color = "#ffcc00";
+      linkMsg.textContent = "Syncing new link to JSONBin cloud...";
+
+      try {
+        const res = await fetch(JSONBIN_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": JSONBIN_API_KEY
+          },
+          body: JSON.stringify({
+            url: newUrl,
+            updatedAt: new Date().toISOString()
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+
+        liveTargetUrl = newUrl;
+        linkMsg.style.color = "#00ff66";
+        linkMsg.textContent = "Target link updated globally across all devices!";
+        appendTerminalLog("[ADMIN] Target URL updated globally -> " + newUrl);
+
+        setTimeout(() => {
+          linkModal.style.display = "none";
+        }, 1200);
+      } catch (err) {
+        console.error("Update Error:", err);
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = "Failed to update JSONBin. Check API Key or Internet.";
+      }
+    });
   </script>
 </body>
 </html>
