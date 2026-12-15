@@ -25,7 +25,49 @@
       padding: 20px 14px 50px;
     }
 
-    /* Falling petals / flowers animation layer */
+    /* Background running / falling lines layer */
+    #lines-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-line {
+      position: absolute;
+      top: -140px;
+      width: 2px;
+      height: 110px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(74, 222, 128, 0.28),
+        rgba(56, 189, 248, 0.45),
+        transparent
+      );
+      animation: runLine linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes runLine {
+      0% {
+        transform: translateY(-160px);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* Falling flowers / petals animation layer */
     #petal-layer {
       position: fixed;
       inset: 0;
@@ -180,10 +222,6 @@
       cursor: pointer;
       text-decoration: none;
       flex-shrink: 0;
-    }
-
-    .join-btn.joined {
-      background: #0f766e;
     }
 
     .terminal-box {
@@ -347,6 +385,7 @@
   </style>
 </head>
 <body>
+  <div id="lines-layer" aria-hidden="true"></div>
   <div id="petal-layer" aria-hidden="true"></div>
 
   <div class="container">
@@ -367,7 +406,7 @@
           <div class="wa-sub">SUSHANT X VALI MODS</div>
         </div>
       </div>
-      <a class="join-btn" id="waBtn1" href="[https://whatsapp.com/channel/0029VbA0X7t96H4M6g8n9u1K](https://whatsapp.com/channel/0029VbA0X7t96H4M6g8n9u1K)" target="_blank" rel="noopener noreferrer">JOIN</a>
+      <a class="join-btn" id="waBtn1" href="https://whatsapp.com/channel/0029VbA0X7t96H4M6g8n9u1K" target="_blank" rel="noopener noreferrer">JOIN</a>
     </div>
 
     <div class="card">
@@ -378,7 +417,7 @@
           <div class="wa-sub">Official Updates Channel</div>
         </div>
       </div>
-      <a class="join-btn" id="waBtn2" href="[https://whatsapp.com/channel/0029VbA0X7t96H4M6g8n9u1K](https://whatsapp.com/channel/0029VbA0X7t96H4M6g8n9u1K)" target="_blank" rel="noopener noreferrer">JOIN</a>
+      <a class="join-btn" id="waBtn2" href="https://whatsapp.com/channel/0029VbA0X7t96H4M6g8n9u1K" target="_blank" rel="noopener noreferrer">JOIN</a>
     </div>
 
     <div class="terminal-box">
@@ -415,12 +454,31 @@
   </div>
 
   <script>
-    // Shared JSONBin endpoint (replace bin ID if using your own bin)
-    const SHARED_KV_SYNC_URL = "[https://api.jsonbin.io/v3/b/693b8971ae596e708f966e56](https://api.jsonbin.io/v3/b/693b8971ae596e708f966e56)";
-    const FALLBACK_URL = "[https://www.instagram.com/share/G5kOfEfb](https://www.instagram.com/share/G5kOfEfb)";
+    // Shared JSONBin endpoint
+    const SHARED_KV_SYNC_URL = "https://api.jsonbin.io/v3/b/693b8971ae596e708f966e56";
+    const FALLBACK_URL = "https://www.instagram.com/share/G5kOfEfb";
     const LOCAL_CACHE_KEY = "sushant_x_cached_target_url";
 
     let currentTargetUrl = localStorage.getItem(LOCAL_CACHE_KEY) || FALLBACK_URL;
+
+    // 0. Background running / falling lines
+    const linesLayer = document.getElementById("lines-layer");
+    function initBackgroundLines(count = 24) {
+      if (!linesLayer) return;
+      linesLayer.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const line = document.createElement("div");
+        line.className = "bg-line";
+        line.style.left = (Math.random() * 100) + "vw";
+        line.style.height = (70 + Math.random() * 110) + "px";
+        const duration = 2.2 + Math.random() * 3.5;
+        const delay = Math.random() * 4;
+        line.style.animationDuration = duration + "s";
+        line.style.animationDelay = "-" + delay + "s";
+        linesLayer.appendChild(line);
+      }
+    }
+    initBackgroundLines(24);
 
     // 1. Falling flowers / petals animation
     const petalSymbols = ["🌸", "🌼", "🌺", "🍃", "✨"];
@@ -447,7 +505,6 @@
       }, duration * 1000 + 200);
     }
 
-    // Initial burst + continuous spawn
     for (let i = 0; i < 10; i++) {
       setTimeout(spawnPetal, i * 250);
     }
@@ -516,7 +573,6 @@
     // 4. OPEN button action
     const mainOpenBtn = document.getElementById("mainOpenBtn");
     mainOpenBtn.addEventListener("click", async () => {
-      // Try latest sync right before opening if possible, with fast fallback
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 1200);
@@ -533,9 +589,7 @@
             localStorage.setItem(LOCAL_CACHE_KEY, currentTargetUrl);
           }
         }
-      } catch (_) {
-        // Proceed with cached / fallback URL
-      }
+      } catch (_) {}
 
       window.open(currentTargetUrl, "_blank", "noopener,noreferrer");
     });
