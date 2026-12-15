@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,11 +8,125 @@
 
   <script>
     // =========================================================================
-    // [EASY MEDIAFIRE LINK UPDATE]
-    // Change the MediaFire link inside the quotes below whenever you upload a new file:
+    // [EASY MEDIAFIRE LINK UPDATE & GLOBAL SHARED SYNC]
+    // 1. Default fallback link if nothing is saved remotely yet:
+    // 2. For cross-device global sync across all phones/browsers, paste your
+    //    Firebase config below (Firestore collection: artifacts/{appId}/public/data/link_config/global)
+    //    OR provide a shared JSON read/write endpoint URL.
     // =========================================================================
     let MEDIAFIRE_LINK = "https://www.mediafire.com";
+
+    // Optional Firebase config for true multi-device live sync across all phones:
+    const GLOBAL_FIREBASE_CONFIG = typeof __firebase_config !== "undefined"
+      ? JSON.parse(__firebase_config)
+      : null;
+
+    const GLOBAL_APP_ID = typeof __app_id !== "undefined"
+      ? __app_id
+      : "sushant-x-os-global";
+
+    // Optional custom REST endpoint fallback if you host your own tiny backend/JSON bin:
+    // Expects GET -> { "url": "https://..." } and POST/PUT -> { "url": "https://..." }
+    const SHARED_ENDPOINT_URL = "";
     // =========================================================================
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const REMOTE_DOC_PATH = ["artifacts", GLOBAL_APP_ID, "public", "data", "link_config", "global"];
+    let fsDb = null;
+    let fsDocRef = null;
+    let remoteReady = false;
+
+    async function initGlobalLinkStore() {
+      try {
+        if (GLOBAL_FIREBASE_CONFIG && GLOBAL_FIREBASE_CONFIG.apiKey) {
+          const app = initializeApp(GLOBAL_FIREBASE_CONFIG);
+          const auth = getAuth(app);
+          fsDb = getFirestore(app);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          fsDocRef = doc(fsDb, ...REMOTE_DOC_PATH);
+          remoteReady = true;
+
+          const snap = await getDoc(fsDocRef);
+          if (snap.exists() && snap.data() && typeof snap.data().url === "string" && snap.data().url.trim()) {
+            window.__applyRemoteLink(snap.data().url.trim(), "global");
+          }
+
+          onSnapshot(
+            fsDocRef,
+            (docSnap) => {
+              if (docSnap.exists() && docSnap.data() && typeof docSnap.data().url === "string" && docSnap.data().url.trim()) {
+                window.__applyRemoteLink(docSnap.data().url.trim(), "global");
+              }
+            },
+            (err) => {
+              console.warn("Global link listener error:", err);
+            }
+          );
+          return;
+        }
+
+        if (SHARED_ENDPOINT_URL && SHARED_ENDPOINT_URL.trim()) {
+          const res = await fetch(SHARED_ENDPOINT_URL.trim(), { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data.url === "string" && data.url.trim()) {
+              window.__applyRemoteLink(data.url.trim(), "global");
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Global link store fallback active:", err);
+      }
+    }
+
+    window.__publishGlobalLink = async function (newUrl) {
+      let publishedGlobally = false;
+
+      if (remoteReady && fsDocRef) {
+        await setDoc(fsDocRef, { url: newUrl, updatedAt: Date.now() }, { merge: true });
+        publishedGlobally = true;
+      } else if (SHARED_ENDPOINT_URL && SHARED_ENDPOINT_URL.trim()) {
+        const res = await fetch(SHARED_ENDPOINT_URL.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: newUrl, updatedAt: Date.now() })
+        });
+        if (res.ok) {
+          publishedGlobally = true;
+        }
+      }
+
+      return publishedGlobally;
+    };
+
+    window.__resetGlobalLink = async function (defaultUrl) {
+      if (remoteReady && fsDocRef) {
+        await setDoc(fsDocRef, { url: defaultUrl, updatedAt: Date.now() }, { merge: true });
+        return true;
+      }
+      if (SHARED_ENDPOINT_URL && SHARED_ENDPOINT_URL.trim()) {
+        const res = await fetch(SHARED_ENDPOINT_URL.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: defaultUrl, updatedAt: Date.now() })
+        });
+        return res.ok;
+      }
+      return false;
+    };
+
+    initGlobalLinkStore();
   </script>
 
   <style>
@@ -617,10 +732,33 @@
 
   <script>
     // -------------------------------------------------------------------------
-    // Link persistence helpers synced with top-level MEDIAFIRE_LINK
+    // Link persistence helpers synced with top-level MEDIAFIRE_LINK + global store
     // -------------------------------------------------------------------------
     const STORAGE_KEY_LINK = "SUSHANT_X_MEDIAFIRE_LINK";
     const DEFAULT_MEDIAFIRE_LINK = MEDIAFIRE_LINK;
+    let isGlobalSyncActive = false;
+
+    function normalizeHttpUrl(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return "";
+      return /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+    }
+
+    window.__applyRemoteLink = function (remoteUrl, sourceLabel) {
+      const normalized = normalizeHttpUrl(remoteUrl);
+      if (!normalized) return;
+      MEDIAFIRE_LINK = normalized;
+      isGlobalSyncActive = sourceLabel === "global";
+      try {
+        localStorage.setItem(STORAGE_KEY_LINK, normalized);
+      } catch (err) {
+        // Ignore storage write errors
+      }
+      const inputEl = document.getElementById("newTargetLinkInput");
+      if (inputEl && document.activeElement !== inputEl) {
+        inputEl.value = MEDIAFIRE_LINK;
+      }
+    };
 
     function getActiveLink() {
       try {
@@ -679,7 +817,9 @@
         linkStep.style.display = "block";
         linkInput.value = getActiveLink();
         feedback.classList.remove("error");
-        feedback.textContent = "Loaded current MediaFire link.";
+        feedback.textContent = isGlobalSyncActive
+          ? "Global sync active (all phones)."
+          : "Local mode active. Add Firebase/endpoint for all phones.";
         setTimeout(() => {
           linkInput.focus();
           linkInput.select();
@@ -690,10 +830,10 @@
       }
     }
 
-    function saveNewTargetLink() {
+    async function saveNewTargetLink() {
       const linkInput = document.getElementById("newTargetLinkInput");
       const feedback = document.getElementById("adminFeedback");
-      let val = linkInput.value.trim();
+      const val = normalizeHttpUrl(linkInput.value);
 
       if (!val) {
         feedback.classList.add("error");
@@ -701,11 +841,7 @@
         return;
       }
 
-      if (!/^https?:\/\//i.test(val)) {
-        val = "https://" + val;
-        linkInput.value = val;
-      }
-
+      linkInput.value = val;
       MEDIAFIRE_LINK = val;
       try {
         localStorage.setItem(STORAGE_KEY_LINK, val);
@@ -714,13 +850,30 @@
       }
 
       feedback.classList.remove("error");
-      feedback.textContent = "Saved! OPEN / Click Here will now open this link.";
+      feedback.textContent = "Updating link...";
+
+      let syncedGlobally = false;
+      if (typeof window.__publishGlobalLink === "function") {
+        try {
+          syncedGlobally = await window.__publishGlobalLink(val);
+        } catch (err) {
+          syncedGlobally = false;
+        }
+      }
+
+      if (syncedGlobally) {
+        isGlobalSyncActive = true;
+        feedback.textContent = "Updated globally for all devices!";
+      } else {
+        feedback.textContent = "Saved on this device (configure Firebase/endpoint for all phones).";
+      }
+
       document.getElementById("hintMsg").textContent =
         "Target link updated. Join both channels to open (" +
         ((joined1 ? 1 : 0) + (joined2 ? 1 : 0)) + "/2)";
     }
 
-    function resetSavedTargetLink() {
+    async function resetSavedTargetLink() {
       try {
         localStorage.removeItem(STORAGE_KEY_LINK);
       } catch (err) {
@@ -730,6 +883,15 @@
       const linkInput = document.getElementById("newTargetLinkInput");
       const feedback = document.getElementById("adminFeedback");
       linkInput.value = MEDIAFIRE_LINK;
+
+      if (typeof window.__resetGlobalLink === "function") {
+        try {
+          await window.__resetGlobalLink(DEFAULT_MEDIAFIRE_LINK);
+        } catch (err) {
+          // Ignore remote reset errors
+        }
+      }
+
       feedback.classList.remove("error");
       feedback.textContent = "Reset to https://www.mediafire.com";
     }
