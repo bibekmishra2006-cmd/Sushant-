@@ -9,9 +9,6 @@
   <title>SUSHANT X OPERATING PANEL SYSTEM</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    /* ==========================================================================
-       1. GLOBAL RESET & BASE THEME
-       ========================================================================== */
     :root {
       --primary-green: #00ff66;
       --dark-green: #00cc52;
@@ -44,9 +41,6 @@
       padding: 24px 14px 48px 14px;
     }
 
-    /* ==========================================================================
-       2. MULTI-LAYERED BACKGROUND CANVASES (MATRIX RAIN + FLOWERS + DOTS)
-       ========================================================================== */
     #matrixCanvas {
       position: fixed;
       top: 0;
@@ -76,9 +70,6 @@
       pointer-events: none;
     }
 
-    /* ==========================================================================
-       3. TOP SYSTEM BAR & ADMIN TRIGGER
-       ========================================================================== */
     .top-system-bar {
       position: fixed;
       top: 0;
@@ -146,9 +137,6 @@
       box-shadow: 0 0 18px rgba(0, 255, 102, 0.6);
     }
 
-    /* ==========================================================================
-       4. MAIN WRAPPER & HEADER TITLE
-       ========================================================================== */
     .main-wrapper {
       position: relative;
       z-index: 10;
@@ -173,9 +161,6 @@
       cursor: pointer;
     }
 
-    /* ==========================================================================
-       5. WHATSAPP VERIFICATION CHANNELS (4 GATEWAY CARDS)
-       ========================================================================== */
     .channels-container {
       width: 100%;
       display: flex;
@@ -278,9 +263,6 @@
       box-shadow: 0 0 12px rgba(0, 255, 102, 0.6);
     }
 
-    /* ==========================================================================
-       6. HACKER TERMINAL BOX (CHARACTER-BY-CHARACTER TYPING)
-       ========================================================================== */
     .terminal-box {
       width: 100%;
       background: var(--panel-bg);
@@ -347,9 +329,6 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* ==========================================================================
-       7. LOCK / UNLOCK BUTTON AREA
-       ========================================================================== */
     .action-area {
       position: relative;
       margin-top: 22px;
@@ -413,9 +392,6 @@
       padding: 0 10px;
     }
 
-    /* ==========================================================================
-       8. LEFT BOX (UNLOCKED APPS & ICONS) + RIGHT BOX ('+' ADMIN TRIGGER)
-       ========================================================================== */
     .dual-box-section {
       width: 100%;
       margin-top: 14px;
@@ -570,9 +546,6 @@
       line-height: 1.25;
     }
 
-    /* ==========================================================================
-       9. ADMIN MODALS (PASSWORD, GALLERY ICON + NAME + LINK, MAX 7 & DELETE)
-       ========================================================================== */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -767,22 +740,17 @@
       font-size: 0.78rem;
       text-align: center;
       color: #ffcc00;
-      min-height: 18px;
+      min-height: 20px;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
 
-  <!-- Layer 1: Matrix Green Hacker Rain -->
   <canvas id="matrixCanvas"></canvas>
-
-  <!-- Layer 2: Falling Flowers & White/Black Speckled Dots -->
   <canvas id="flowerDotsCanvas"></canvas>
-
-  <!-- Layer 3: Dark Radial Vignette -->
   <div class="bg-vignette"></div>
 
-  <!-- Top System Bar -->
   <div class="top-system-bar">
     <div class="system-badge">
       <span class="pulse-indicator"></span>
@@ -791,11 +759,9 @@
     <button class="admin-trigger" id="adminBtn" title="Admin App Control">⚙️</button>
   </div>
 
-  <!-- Main Content Container -->
   <div class="main-wrapper">
     <h1 class="header-title" id="headerTitle">SUSHANT X OPERATING PANEL SYSTEM</h1>
 
-    <!-- 4 Mandatory WhatsApp Channel/Group Join Cards -->
     <div class="channels-container">
       <div class="channel-card" id="waCard1">
         <div class="channel-left">
@@ -842,7 +808,6 @@
       </div>
     </div>
 
-    <!-- Hacker Terminal Box -->
     <div class="terminal-box">
       <div class="terminal-header">
         <div class="dots">
@@ -855,15 +820,12 @@
       <div class="terminal-body" id="terminalBody"><span id="typedText"></span><span class="cursor"></span></div>
     </div>
 
-    <!-- Lock / Unlocked Button Area -->
     <div class="action-area">
       <button class="gate-btn" id="gateBtn" aria-disabled="true">LOCKED 🔒</button>
     </div>
 
-    <!-- Live Status Message -->
     <div class="status-text" id="statusText">Join all 4 WhatsApp channels/groups above to unlock apps.</div>
 
-    <!-- Left Box (App Name + Gallery Icon + Link) + Right Box ('+' Admin Trigger) -->
     <div class="dual-box-section">
       <div class="left-links-box is-locked" id="leftLinksBox">
         <div class="box-top-label">
@@ -881,7 +843,6 @@
     </div>
   </div>
 
-  <!-- Admin Password Modal -->
   <div class="modal-overlay" id="passModal">
     <div class="modal-box">
       <div class="modal-title">ADMIN ACCESS</div>
@@ -895,16 +856,14 @@
     </div>
   </div>
 
-  <!-- Admin App Name + Link + Gallery Icon Modal -->
   <div class="modal-overlay" id="linkModal">
     <div class="modal-box">
-      <div class="modal-title">ADMIN PANEL // MAX 7 ITEMS</div>
-      <div class="modal-desc">Enter App/Video Name, Link (e.g. Insta/File link), and pick Icon from Gallery.</div>
+      <div class="modal-title">ADMIN PANEL // MAX 7 APPS</div>
+      <div class="modal-desc">Enter App Name, File Link, and pick Icon directly from your Gallery.</div>
 
-      <input type="text" id="slotNameInput" class="modal-input" placeholder="Name (e.g. Insta Reel / FF App)" />
-      <input type="url" id="slotUrlInput" class="modal-input" placeholder="Link (https://...)" />
+      <input type="text" id="slotNameInput" class="modal-input" placeholder="App Name (e.g. FF VIP Panel)" />
+      <input type="text" id="slotUrlInput" class="modal-input" placeholder="File Link (https://...)" />
 
-      <!-- Gallery File Picker -->
       <div class="gallery-picker-box">
         <div class="gallery-preview-wrap">
           <img id="galleryPreviewImg" class="gallery-preview-img" alt="Icon Preview" />
@@ -917,22 +876,19 @@
       </div>
 
       <div class="modal-btns">
-        <button class="btn-save" id="addSlotBtn">+ ADD &amp; SYNC (MAX 7)</button>
+        <button class="btn-save" id="addSlotBtn">+ ADD APP &amp; SYNC (MAX 7)</button>
         <button class="btn-cancel" id="closeLinkModal">CLOSE</button>
       </div>
       <div class="modal-msg" id="linkMsg"></div>
 
       <div class="saved-slots-wrap">
-        <div style="font-size:0.74rem;color:#00ff66;margin-bottom:8px;">SAVED ITEMS (<span id="modalSlotCount">0</span>/7):</div>
+        <div style="font-size:0.74rem;color:#00ff66;margin-bottom:8px;">SAVED APPS (<span id="modalSlotCount">0</span>/7):</div>
         <div id="adminSlotsList"></div>
       </div>
     </div>
   </div>
 
   <script>
-    /* ==========================================================================
-       CONFIGURATION: JSONBIN CREDENTIALS, ADMIN PASS & 4 WHATSAPP LINKS
-       ========================================================================== */
     const JSONBIN_API_KEY = "$2a$10$FlrFQaJ4obtPvWRGu9CtLOQ6Aq2zQvXrAkeT6BIbMU2sl3MHe7JWy";
     const JSONBIN_URL     = "https://api.jsonbin.io/v3/b/6b227ee91b791d55a1f7e495";
     const ADMIN_PASSWORD  = "PANEL123";
@@ -949,6 +905,13 @@
     let selectedGalleryIconDataUrl = "";
     const joinedChannels = [false, false, false, false];
     let leftBoxUnlocked = false;
+
+    function normalizeUrl(raw) {
+      const trimmed = String(raw || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "https://" + trimmed;
+    }
 
     function isSafeUrl(url) {
       try {
@@ -969,7 +932,7 @@
       }[tag]));
     }
 
-    function compressImageToIconDataUrl(file, maxSize = 96, quality = 0.72) {
+    function compressImageToIconDataUrl(file, maxSize = 64, quality = 0.55) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -990,9 +953,6 @@
       });
     }
 
-    /* ==========================================================================
-       MODULE 1: MATRIX GREEN HACKER CODE RAIN (BACKGROUND LAYER 1)
-       ========================================================================== */
     const matrixCanvas = document.getElementById("matrixCanvas");
     const mCtx = matrixCanvas.getContext("2d");
 
@@ -1021,7 +981,6 @@
     function drawMatrixRain() {
       mCtx.fillStyle = "rgba(0, 0, 0, 0.06)";
       mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-
       mCtx.font = fontSize + "px monospace";
 
       for (let i = 0; i < drops.length; i++) {
@@ -1040,9 +999,6 @@
     }
     setInterval(drawMatrixRain, 45);
 
-    /* ==========================================================================
-       MODULE 2: FALLING FLOWERS & WHITE/BLACK SPECKLED DOTS (BACKGROUND LAYER 2)
-       ========================================================================== */
     const fdCanvas = document.getElementById("flowerDotsCanvas");
     const fdCtx = fdCanvas.getContext("2d");
 
@@ -1116,9 +1072,6 @@
     }
     animateFlowersAndDots();
 
-    /* ==========================================================================
-       MODULE 3: TERMINAL CHARACTER-BY-CHARACTER CODE WRITER
-       ========================================================================== */
     const codeLines = [
       "[001/100] Booting SUSHANT X OPERATING PANEL SYSTEM...",
       "[002/100] initKernel({ mode: 'MATRIX_FLOWER_RAIN', slots: 7 });",
@@ -1154,9 +1107,6 @@
       terminalBody.scrollTop = terminalBody.scrollHeight;
     }
 
-    /* ==========================================================================
-       MODULE 4: 4 WHATSAPP CHANNEL/GROUP GATEWAY -> LOCKED / UNLOCKED BUTTON
-       ========================================================================== */
     const gateBtn = document.getElementById("gateBtn");
     const statusText = document.getElementById("statusText");
     const leftLinksBox = document.getElementById("leftLinksBox");
@@ -1216,9 +1166,6 @@
       await fetchLatestSlots();
     });
 
-    /* ==========================================================================
-       MODULE 5: JSONBIN REAL-TIME APP SLOTS (NAME + GALLERY ICON + LINK)
-       ========================================================================== */
     function renderLeftBoxSlots() {
       const grid = document.getElementById("leftLinksGrid");
       const badge = document.getElementById("slotCounterBadge");
@@ -1257,7 +1204,7 @@
       if (adminList) {
         adminList.innerHTML = "";
         if (linkSlots.length === 0) {
-          adminList.innerHTML = `<div style="font-size:0.72rem;color:#7ea88e;">No items saved yet.</div>`;
+          adminList.innerHTML = `<div style="font-size:0.72rem;color:#7ea88e;">No apps saved yet.</div>`;
         } else {
           linkSlots.forEach((item, idx) => {
             const thumbHtml = isSafeImageDataUrl(item.iconDataUrl)
@@ -1332,9 +1279,6 @@
 
     fetchLatestSlots();
 
-    /* ==========================================================================
-       MODULE 6: ADMIN PANEL (PASSWORD + GALLERY ICON + MAX 7 + DELETE)
-       ========================================================================== */
     const passModal = document.getElementById("passModal");
     const linkModal = document.getElementById("linkModal");
     const adminPassInput = document.getElementById("adminPassInput");
@@ -1366,6 +1310,7 @@
         galleryPreviewImg.src = compressedDataUrl;
         galleryPreviewImg.style.display = "block";
         galleryStatusLabel.textContent = file.name.slice(0, 18);
+        linkMsg.textContent = "";
       } catch (err) {
         resetGalleryPicker();
         linkMsg.style.color = "#ff5f56";
@@ -1400,7 +1345,7 @@
       if (adminPassInput.value.trim() === ADMIN_PASSWORD) {
         passModal.style.display = "none";
         linkMsg.style.color = "#ffcc00";
-        linkMsg.textContent = "Loading current items from JSONBin...";
+        linkMsg.textContent = "Loading current apps from JSONBin...";
         linkModal.style.display = "flex";
 
         await fetchLatestSlots();
@@ -1416,16 +1361,16 @@
     document.getElementById("addSlotBtn").addEventListener("click", async () => {
       if (linkSlots.length >= MAX_SLOTS) {
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = `Maximum ${MAX_SLOTS} items reached! Delete an old item first.`;
+        linkMsg.textContent = `Maximum ${MAX_SLOTS} apps reached! Delete an old one first.`;
         return;
       }
 
       const name = document.getElementById("slotNameInput").value.trim();
-      const url = document.getElementById("slotUrlInput").value.trim();
+      const normalizedUrl = normalizeUrl(document.getElementById("slotUrlInput").value);
 
-      if (!name || !isSafeUrl(url)) {
+      if (!name || !isSafeUrl(normalizedUrl)) {
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = "Enter valid Name and http:// or https:// Link!";
+        linkMsg.textContent = "Enter valid App Name and File Link!";
         return;
       }
 
@@ -1435,13 +1380,16 @@
         return;
       }
 
+      const addBtn = document.getElementById("addSlotBtn");
+      addBtn.disabled = true;
+      addBtn.textContent = "SYNCING...";
       linkMsg.style.color = "#ffcc00";
-      linkMsg.textContent = "Adding item & syncing to JSONBin...";
+      linkMsg.textContent = "Adding app & syncing to JSONBin...";
 
       linkSlots.push({
         id: String(Date.now()),
         name,
-        link: url,
+        link: normalizedUrl,
         iconDataUrl: selectedGalleryIconDataUrl
       });
 
@@ -1453,17 +1401,20 @@
         renderLeftBoxSlots();
         linkMsg.style.color = "#00ff66";
         linkMsg.textContent = `Added "${name}" (${linkSlots.length}/${MAX_SLOTS})!`;
-        appendTerminalLog(`[ADMIN] Added "${name}" with gallery icon -> ${url}`);
+        appendTerminalLog(`[ADMIN] Added "${name}" with gallery icon -> ${normalizedUrl}`);
       } catch (err) {
         linkSlots.pop();
         renderLeftBoxSlots();
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = err.message || "Failed to save item.";
+        linkMsg.textContent = "Error: " + (err.message || "Failed to save app.");
+      } finally {
+        addBtn.disabled = false;
+        addBtn.textContent = "+ ADD APP & SYNC (MAX 7)";
       }
     });
 
     window.deleteSlotItem = async function(index) {
-      if (!confirm("Delete this old item?")) return;
+      if (!confirm("Delete this old app?")) return;
       const removed = linkSlots.splice(index, 1);
       linkMsg.style.color = "#ffcc00";
       linkMsg.textContent = "Deleting & syncing...";
@@ -1471,18 +1422,19 @@
         await persistJsonBinState();
         renderLeftBoxSlots();
         linkMsg.style.color = "#00ff66";
-        linkMsg.textContent = "Old item deleted.";
+        linkMsg.textContent = "Old app deleted.";
         appendTerminalLog(`[ADMIN] Deleted slot index ${index}`);
       } catch (err) {
         linkSlots.splice(index, 0, ...removed);
         renderLeftBoxSlots();
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = err.message || "Failed to delete item.";
+        linkMsg.textContent = "Error: " + (err.message || "Failed to delete app.");
       }
     };
 
     document.getElementById("closeLinkModal").addEventListener("click", () => {
       linkModal.style.display = "none";
+      renderLeftBoxSlots();
     });
   </script>
 </body>
