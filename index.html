@@ -543,7 +543,7 @@
   <div class="top-system-bar">
     <div class="system-badge">
       <span class="pulse-indicator"></span>
-      <span>SYS ONLINE • V19.5</span>
+      <span>SYS ONLINE • V20.0</span>
     </div>
     <button class="admin-trigger" id="adminBtn" title="Admin Link Control">⚙️</button>
   </div>
@@ -612,8 +612,10 @@
        👉 हरेक दिन JSONBin API Key बदल्न तलको JSONBIN_API_KEY मात्र अपडेट गर्नुहोस्:
        ========================================================================== */
     const JSONBIN_API_KEY = "$2a$10$KU4BLtT9UbZ6hf3QOtE3VeOn584M6z9A0P.Fl/F8Dk/CpTa2WROYa";
-    const JSONBIN_URL     = "https://api.jsonbin.io/v3/b/6b227ee91b791d55a1f7e495";
+    const JSONBIN_BIN_ID  = "6b227ee91b791d55a1f7e495";
+    const JSONBIN_URL     = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
     const ADMIN_PASSWORD  = "PANEL123";
+    const CACHE_KEY       = "sushant_x_last_valid_url";
 
     const WHATSAPP_CHANNELS = [
       {
@@ -646,7 +648,7 @@
       }
     ];
 
-    let liveTargetUrl = "";
+    let liveTargetUrl = localStorage.getItem(CACHE_KEY) || "";
 
     /* ==========================================================================
        MODULE 1: MATRIX GREEN HACKER CODE RAIN (BACKGROUND LAYER 1)
@@ -785,13 +787,11 @@
        ========================================================================== */
     const codeLines = [
       "[001/100] Booting SUSHANT X OPERATING PANEL SYSTEM...",
-      "[002/100] initKernel({ mode: 'MATRIX_FLOWER_RAIN', threads: 16 });",
-      "[003/100] Verifying encrypted JSONBin cloud handshake...",
+      "[002/100] initKernel({ mode: 'MULTI_DNS_BYPASS', threads: 16 });",
+      "[003/100] Initializing Direct + Relay Cloud Handshake...",
       "async function syncLiveGateway() {",
-      "  const endpoint = `${JSONBIN_URL}/latest?nocache=${Date.now()}`;",
-      "  const res = await fetch(endpoint, { headers: AUTH_HEADERS });",
-      "  const payload = await res.json();",
-      "  return payload.url;",
+      "  const routes = [DIRECT_BIN, RELAY_NODE_1, RELAY_NODE_2];",
+      "  return await resolveActiveEndpoint(routes);",
       "}",
       "[004/100] Checking 4 WhatsApp verification channels...",
       "[005/100] let gateStatus = 'LOCKED_UNTIL_ALL_4_JOINED';",
@@ -885,57 +885,134 @@
     renderChannels();
 
     /* ==========================================================================
-       MODULE 5: JSONBIN REAL-TIME LINK SYNC (ANTI-CACHE FOR ALL DEVICES)
+       MODULE 5: DNS-BYPASS MULTI-ROUTE JSONBIN SYNC
        ========================================================================== */
+    function fetchWithTimeout(url, options = {}, timeoutMs = 6500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal })
+        .finally(() => clearTimeout(timer));
+    }
+
+    function extractUrlFromPayload(raw) {
+      if (!raw) return "";
+      let obj = raw;
+      if (typeof raw === "string") {
+        try {
+          obj = JSON.parse(raw);
+        } catch (_) {
+          return "";
+        }
+      }
+      // Handle AllOrigins wrapper { contents: "..." }
+      if (obj && typeof obj.contents === "string") {
+        try {
+          obj = JSON.parse(obj.contents);
+        } catch (_) {}
+      }
+      const candidate =
+        (obj && (obj.url || obj.link)) ||
+        (obj && obj.record && (obj.record.url || obj.record.link)) ||
+        "";
+      const clean = String(candidate).trim();
+      return clean.startsWith("http://") || clean.startsWith("https://") ? clean : "";
+    }
+
     async function fetchLatestLink(shouldRedirect = false) {
       if (shouldRedirect) {
-        statusText.textContent = "Fetching latest link from JSONBin...";
-        appendTerminalLog("[SYNC] Requesting live target URL from JSONBin...");
+        statusText.style.color = "#a3ffcb";
+        statusText.textContent = "Syncing target link (DNS-Bypass Active)...";
+        appendTerminalLog("[SYNC] Resolving target URL across multi-DNS routes...");
       }
 
-      try {
-        const freshUrl = `${JSONBIN_URL}/latest?t=${Date.now()}`;
-        const response = await fetch(freshUrl, {
-          method: "GET",
-          cache: "no-store",
-          headers: {
-            "X-Master-Key": JSONBIN_API_KEY,
-            "X-Bin-Meta": "false",
-            "Cache-Control": "no-cache, no-store, must-revalidate",
-            "Pragma": "no-cache"
-          }
-        });
+      const cleanBinUrl = JSONBIN_URL.trim().replace(/\/+$/, "");
+      const directTarget = `${cleanBinUrl}/latest?t=${Date.now()}`;
+      const cleanKey = (JSONBIN_API_KEY || "").trim();
 
-        if (!response.ok) {
-          throw new Error("HTTP Status " + response.status);
+      const routes = [
+        // Route 1: Direct JSONBin API (with Master Key)
+        async () => {
+          const res = await fetchWithTimeout(directTarget, {
+            method: "GET",
+            cache: "no-store",
+            headers: cleanKey ? { "X-Master-Key": cleanKey, "X-Bin-Meta": "false" } : { "X-Bin-Meta": "false" }
+          });
+          if (!res.ok) throw new Error(`Direct HTTP ${res.status}`);
+          return await res.text();
+        },
+        // Route 2: Direct Public Read (if Bin is public & header blocked)
+        async () => {
+          const res = await fetchWithTimeout(directTarget, {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (!res.ok) throw new Error(`Public HTTP ${res.status}`);
+          return await res.text();
+        },
+        // Route 3: AllOrigins HTTPS Relay (bypasses DNS/AdGuard block on jsonbin)
+        async () => {
+          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(directTarget)}`;
+          const res = await fetchWithTimeout(proxyUrl, { method: "GET", cache: "no-store" }, 7500);
+          if (!res.ok) throw new Error(`Relay-1 HTTP ${res.status}`);
+          return await res.text();
+        },
+        // Route 4: CodeTabs HTTPS Relay (secondary fallback)
+        async () => {
+          const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directTarget)}`;
+          const res = await fetchWithTimeout(proxyUrl, { method: "GET", cache: "no-store" }, 7500);
+          if (!res.ok) throw new Error(`Relay-2 HTTP ${res.status}`);
+          return await res.text();
         }
+      ];
 
-        const data = await response.json();
-        const extractedUrl =
-          data.url ||
-          data.link ||
-          (data.record && (data.record.url || data.record.link));
+      let resolvedUrl = "";
+      let lastError = "Network unreachable";
 
-        if (extractedUrl && extractedUrl.startsWith("http")) {
-          liveTargetUrl = extractedUrl.trim();
-          if (shouldRedirect) {
-            statusText.textContent = "Redirecting to destination...";
-            appendTerminalLog("[SUCCESS] Launching: " + liveTargetUrl);
-            window.location.href = liveTargetUrl;
+      for (let i = 0; i < routes.length; i++) {
+        try {
+          const raw = await routes[i]();
+          const found = extractUrlFromPayload(raw);
+          if (found) {
+            resolvedUrl = found;
+            if (i > 0) {
+              appendTerminalLog(`[BYPASS] DNS/CORS bypass active via Route #${i + 1}`);
+            }
+            break;
           }
-        } else {
-          if (shouldRedirect) {
-            statusText.style.color = "#ffcc00";
-            statusText.textContent = "No target URL saved in JSONBin yet. Set via Admin (⚙️).";
-          }
+        } catch (err) {
+          lastError = err && err.message ? err.message : "Route failed";
         }
-      } catch (err) {
-        console.error("JSONBin Fetch Error:", err);
+      }
+
+      if (resolvedUrl) {
+        liveTargetUrl = resolvedUrl;
+        localStorage.setItem(CACHE_KEY, resolvedUrl);
         if (shouldRedirect) {
-          statusText.style.color = "#ff5f56";
-          statusText.textContent = "Connection error while fetching JSONBin link.";
-          appendTerminalLog("[ERROR] Failed to sync JSONBin.");
+          statusText.style.color = "#00ff66";
+          statusText.textContent = "Redirecting to destination...";
+          appendTerminalLog("[SUCCESS] Launching: " + liveTargetUrl);
+          window.location.href = liveTargetUrl;
         }
+        return;
+      }
+
+      // Fallback to last known cached link if all live routes are blocked
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached && cached.startsWith("http")) {
+        liveTargetUrl = cached;
+        if (shouldRedirect) {
+          statusText.style.color = "#00ff66";
+          statusText.textContent = "Launching via cached gateway...";
+          appendTerminalLog("[CACHE] Using verified backup link.");
+          window.location.href = liveTargetUrl;
+        }
+        return;
+      }
+
+      if (shouldRedirect) {
+        statusText.style.color = "#ff5f56";
+        statusText.textContent = `Sync failed (${lastError}). Set link in Admin (⚙️) or check internet.`;
+        appendTerminalLog(`[ERROR] All routes failed: ${lastError}`);
       }
     }
 
@@ -990,7 +1067,7 @@
       if (adminPassInput.value.trim() === ADMIN_PASSWORD) {
         passModal.style.display = "none";
         linkMsg.style.color = "#ffcc00";
-        linkMsg.textContent = "Loading current live link from JSONBin...";
+        linkMsg.textContent = "Loading current live link...";
         linkModal.style.display = "flex";
 
         await fetchLatestLink(false);
@@ -1018,17 +1095,18 @@
       linkMsg.textContent = "Syncing new link to JSONBin cloud...";
 
       try {
-        const res = await fetch(JSONBIN_URL, {
+        const cleanBinUrl = JSONBIN_URL.trim().replace(/\/+$/, "");
+        const res = await fetchWithTimeout(cleanBinUrl, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
-            "X-Master-Key": JSONBIN_API_KEY
+            "X-Master-Key": JSONBIN_API_KEY.trim()
           },
           body: JSON.stringify({
             url: newUrl,
             updatedAt: new Date().toISOString()
           })
-        });
+        }, 8000);
 
         const errData = await res.json().catch(() => ({}));
 
@@ -1037,6 +1115,7 @@
         }
 
         liveTargetUrl = newUrl;
+        localStorage.setItem(CACHE_KEY, newUrl);
         linkMsg.style.color = "#00ff66";
         linkMsg.textContent = "Target link updated globally across all devices!";
         appendTerminalLog("[ADMIN] Target URL updated globally -> " + newUrl);
@@ -1047,7 +1126,7 @@
       } catch (err) {
         console.error("Update Error:", err);
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = err.message || "Failed to update JSONBin.";
+        linkMsg.textContent = (err && err.message) ? err.message : "Failed to update JSONBin (Check DNS/Key).";
       }
     });
   </script>
