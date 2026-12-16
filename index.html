@@ -303,7 +303,7 @@
 
     .terminal-body {
       padding: 15px;
-      height: 165px;
+      height: 155px;
       overflow-y: auto;
       font-size: 0.82rem;
       line-height: 1.55;
@@ -331,20 +331,20 @@
 
     .action-area {
       position: relative;
-      margin-top: 22px;
+      margin-top: 20px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 82px;
+      height: 76px;
     }
 
     .gate-btn {
       position: relative;
       z-index: 2;
-      padding: 13px 44px;
-      font-size: 1.15rem;
+      padding: 12px 42px;
+      font-size: 1.12rem;
       font-weight: 900;
       letter-spacing: 2.2px;
       border-radius: 50px;
@@ -368,11 +368,6 @@
       opacity: 1;
     }
 
-    .gate-btn.unlocked:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 34px rgba(0, 255, 102, 1);
-    }
-
     @keyframes shakeLocked {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-6px); }
@@ -384,7 +379,7 @@
     }
 
     .status-text {
-      margin-top: 6px;
+      margin-top: 4px;
       font-size: 0.8rem;
       color: #a3ffcb;
       text-align: center;
@@ -408,12 +403,6 @@
       padding: 12px;
       min-height: 130px;
       box-shadow: 0 0 18px rgba(0, 255, 102, 0.14);
-      position: relative;
-    }
-
-    .left-links-box.is-locked {
-      border-color: rgba(122, 138, 128, 0.4);
-      box-shadow: none;
     }
 
     .box-top-label {
@@ -432,18 +421,6 @@
       gap: 8px;
     }
 
-    .locked-apps-banner {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 18px 8px;
-      border: 1px dashed rgba(255, 204, 0, 0.45);
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.55);
-      color: #ffcc00;
-      font-size: 0.74rem;
-      line-height: 1.45;
-    }
-
     .link-slot-card {
       background: rgba(0, 255, 102, 0.07);
       border: 1px solid rgba(0, 255, 102, 0.42);
@@ -460,7 +437,13 @@
       transition: all 0.2s ease;
     }
 
-    .link-slot-card:hover {
+    .link-slot-card.is-locked-slot {
+      opacity: 0.52;
+      filter: grayscale(0.45);
+      cursor: not-allowed;
+    }
+
+    .link-slot-card:not(.is-locked-slot):hover {
       border-color: #ffffff;
       background: rgba(0, 255, 102, 0.16);
       transform: translateY(-1px);
@@ -473,15 +456,6 @@
       object-fit: cover;
       border: 1px solid var(--primary-green);
       background: #030805;
-    }
-
-    .link-slot-icon {
-      font-size: 1.25rem;
-      color: var(--primary-green);
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .link-slot-name {
@@ -600,10 +574,6 @@
       outline: none;
     }
 
-    .modal-input:focus {
-      box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
-    }
-
     .gallery-picker-box {
       background: #030705;
       border: 1px dashed rgba(0, 255, 102, 0.55);
@@ -665,10 +635,6 @@
       flex: 1;
       background: var(--primary-green);
       color: #000000;
-    }
-
-    .btn-save:hover {
-      background: #33ff85;
     }
 
     .btn-cancel {
@@ -827,7 +793,7 @@
     <div class="status-text" id="statusText">Join all 4 WhatsApp channels/groups above to unlock apps.</div>
 
     <div class="dual-box-section">
-      <div class="left-links-box is-locked" id="leftLinksBox">
+      <div class="left-links-box" id="leftLinksBox">
         <div class="box-top-label">
           <span id="leftBoxLockTag">LEFT BOX // 🔒 LOCKED</span>
           <span id="slotCounterBadge">0/7</span>
@@ -894,6 +860,7 @@
     const ADMIN_PASSWORD  = "PANEL123";
     const MAX_SLOTS       = 7;
 
+    // Replace any reset WhatsApp group invite link here with an active invite link from the group admin
     const WHATSAPP_LINKS = [
       "https://whatsapp.com/channel/0029Vb9C93g4tRrs0bCw5F0j",
       "https://whatsapp.com/channel/0029VbEFycrD38CN4ItLRS1q",
@@ -1109,7 +1076,6 @@
 
     const gateBtn = document.getElementById("gateBtn");
     const statusText = document.getElementById("statusText");
-    const leftLinksBox = document.getElementById("leftLinksBox");
     const leftBoxLockTag = document.getElementById("leftBoxLockTag");
 
     function allChannelsJoined() {
@@ -1122,7 +1088,7 @@
         gateBtn.textContent = "UNLOCKED 🔓";
         gateBtn.setAttribute("aria-disabled", "false");
         statusText.style.color = "#00ff66";
-        statusText.textContent = "All 4 joined! Tap UNLOCKED to reveal left box apps.";
+        statusText.textContent = "All 4 joined! Tap UNLOCKED to enable left box icons.";
         appendTerminalLog("[READY] All 4 WhatsApp channels/groups joined. Button is UNLOCKED.");
       } else {
         const remaining = joinedChannels.filter(v => !v).length;
@@ -1158,11 +1124,10 @@
       }
 
       leftBoxUnlocked = true;
-      leftLinksBox.classList.remove("is-locked");
       leftBoxLockTag.textContent = "LEFT BOX // 🔓 UNLOCKED";
       statusText.style.color = "#00ff66";
-      statusText.textContent = "Left box unlocked! Tap any app icon on the left to open its link.";
-      appendTerminalLog("[UNLOCKED] Left box apps revealed. Tap an icon to launch link.");
+      statusText.textContent = "Unlocked! Tap any app icon on the left to open its link.";
+      appendTerminalLog("[UNLOCKED] Left box apps enabled. Tap an icon to launch link.");
       await fetchLatestSlots();
     });
 
@@ -1176,25 +1141,31 @@
       if (modalCount) modalCount.textContent = String(linkSlots.length);
 
       grid.innerHTML = "";
-      if (!leftBoxUnlocked) {
-        grid.innerHTML = `<div class="locked-apps-banner">🔒 APPS LOCKED<br/>Join all 4 groups &amp; press UNLOCKED to view &amp; open icons.</div>`;
-      } else if (linkSlots.length === 0) {
+      if (linkSlots.length === 0) {
         grid.innerHTML = `<div class="empty-slots-note">No apps added yet. Tap (+) to add up to ${MAX_SLOTS}.</div>`;
       } else {
         linkSlots.forEach(item => {
           const safeUrl = isSafeUrl(item.link) ? item.link : "#";
-          const hasGalleryImg = isSafeImageDataUrl(item.iconDataUrl);
-          const visualHtml = hasGalleryImg
+          const imgHtml = isSafeImageDataUrl(item.iconDataUrl)
             ? `<img src="${item.iconDataUrl}" alt="${escapeHTML(item.name)}" class="link-slot-img" />`
-            : `<div class="link-slot-icon"><i class="fa-solid fa-cube"></i></div>`;
+            : `<div class="link-slot-img" style="display:flex;align-items:center;justify-content:center;color:#00ff66;"><i class="fa-solid fa-cube"></i></div>`;
 
           const a = document.createElement("a");
-          a.href = safeUrl;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "link-slot-card";
+          a.className = leftBoxUnlocked ? "link-slot-card" : "link-slot-card is-locked-slot";
+          if (leftBoxUnlocked) {
+            a.href = safeUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          } else {
+            a.href = "javascript:void(0)";
+            a.addEventListener("click", (e) => {
+              e.preventDefault();
+              statusText.style.color = "#ffcc00";
+              statusText.textContent = "Join all 4 groups & press UNLOCKED first!";
+            });
+          }
           a.innerHTML = `
-            ${visualHtml}
+            ${imgHtml}
             <span class="link-slot-name">${escapeHTML(item.name)}</span>
           `;
           grid.appendChild(a);
