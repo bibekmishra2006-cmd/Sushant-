@@ -543,7 +543,7 @@
   <div class="top-system-bar">
     <div class="system-badge">
       <span class="pulse-indicator"></span>
-      <span>SYS ONLINE • V20.0</span>
+      <span>SYS ONLINE • V21.0</span>
     </div>
     <button class="admin-trigger" id="adminBtn" title="Admin Link Control">⚙️</button>
   </div>
@@ -608,14 +608,16 @@
 
   <script>
     /* ==========================================================================
-       CONFIGURATION: DAILY JSONBIN KEY, BIN URL, ADMIN PASS & 4 WHATSAPP LINKS
+       CONFIGURATION: DAILY JSONBIN KEY, BIN URL, FALLBACK LINK & 4 WHATSAPP LINKS
        👉 हरेक दिन JSONBin API Key बदल्न तलको JSONBIN_API_KEY मात्र अपडेट गर्नुहोस्:
+       👉 DNS/नेटवर्क ब्लक भए पनि नअड्किन तलको DEFAULT_FALLBACK_URL बाट खुल्छ:
        ========================================================================== */
-    const JSONBIN_API_KEY = "$2a$10$KU4BLtT9UbZ6hf3QOtE3VeOn584M6z9A0P.Fl/F8Dk/CpTa2WROYa";
-    const JSONBIN_BIN_ID  = "6b227ee91b791d55a1f7e495";
-    const JSONBIN_URL     = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-    const ADMIN_PASSWORD  = "PANEL123";
-    const CACHE_KEY       = "sushant_x_last_valid_url";
+    const JSONBIN_API_KEY      = "$2a$10$KU4BLtT9UbZ6hf3QOtE3VeOn584M6z9A0P.Fl/F8Dk/CpTa2WROYa";
+    const JSONBIN_BIN_ID       = "6b227ee91b791d55a1f7e495";
+    const JSONBIN_URL          = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+    const DEFAULT_FALLBACK_URL = "https://vt.tiktok.com/ZSGaoTYLR/";
+    const ADMIN_PASSWORD       = "PANEL123";
+    const CACHE_KEY            = "sushant_x_last_valid_url";
 
     const WHATSAPP_CHANNELS = [
       {
@@ -648,7 +650,7 @@
       }
     ];
 
-    let liveTargetUrl = localStorage.getItem(CACHE_KEY) || "";
+    let liveTargetUrl = localStorage.getItem(CACHE_KEY) || DEFAULT_FALLBACK_URL;
 
     /* ==========================================================================
        MODULE 1: MATRIX GREEN HACKER CODE RAIN (BACKGROUND LAYER 1)
@@ -787,11 +789,11 @@
        ========================================================================== */
     const codeLines = [
       "[001/100] Booting SUSHANT X OPERATING PANEL SYSTEM...",
-      "[002/100] initKernel({ mode: 'MULTI_DNS_BYPASS', threads: 16 });",
-      "[003/100] Initializing Direct + Relay Cloud Handshake...",
-      "async function syncLiveGateway() {",
-      "  const routes = [DIRECT_BIN, RELAY_NODE_1, RELAY_NODE_2];",
-      "  return await resolveActiveEndpoint(routes);",
+      "[002/100] initKernel({ mode: 'ZERO_HANG_FALLBACK', threads: 16 });",
+      "[003/100] Fast Cloud Sync + Instant Fallback Ready...",
+      "async function resolveTargetGateway() {",
+      "  const live = await tryFastRoutes(3200);",
+      "  return live || cachedOrFallbackUrl;",
       "}",
       "[004/100] Checking 4 WhatsApp verification channels...",
       "[005/100] let gateStatus = 'LOCKED_UNTIL_ALL_4_JOINED';",
@@ -885,13 +887,19 @@
     renderChannels();
 
     /* ==========================================================================
-       MODULE 5: DNS-BYPASS MULTI-ROUTE JSONBIN SYNC
+       MODULE 5: ZERO-HANG MULTI-ROUTE SYNC + GUARANTEED FALLBACK LAUNCHER
        ========================================================================== */
-    function fetchWithTimeout(url, options = {}, timeoutMs = 6500) {
+    function fetchWithTimeout(url, options = {}, timeoutMs = 3200) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       return fetch(url, { ...options, signal: controller.signal })
         .finally(() => clearTimeout(timer));
+    }
+
+    function isValidHttpUrl(val) {
+      if (!val) return false;
+      const clean = String(val).trim();
+      return clean.startsWith("http://") || clean.startsWith("https://");
     }
 
     function extractUrlFromPayload(raw) {
@@ -904,7 +912,6 @@
           return "";
         }
       }
-      // Handle AllOrigins wrapper { contents: "..." }
       if (obj && typeof obj.contents === "string") {
         try {
           obj = JSON.parse(obj.contents);
@@ -915,107 +922,74 @@
         (obj && obj.record && (obj.record.url || obj.record.link)) ||
         "";
       const clean = String(candidate).trim();
-      return clean.startsWith("http://") || clean.startsWith("https://") ? clean : "";
+      return isValidHttpUrl(clean) ? clean : "";
+    }
+
+    function navigateToDestination(url, sourceLabel = "LIVE") {
+      const target = isValidHttpUrl(url) ? String(url).trim() : DEFAULT_FALLBACK_URL;
+      liveTargetUrl = target;
+      localStorage.setItem(CACHE_KEY, target);
+      statusText.style.color = "#00ff66";
+      statusText.textContent = "Opening destination...";
+      appendTerminalLog(`[SUCCESS:${sourceLabel}] Launching: ${target}`);
+      window.location.href = target;
     }
 
     async function fetchLatestLink(shouldRedirect = false) {
-      if (shouldRedirect) {
-        statusText.style.color = "#a3ffcb";
-        statusText.textContent = "Syncing target link (DNS-Bypass Active)...";
-        appendTerminalLog("[SYNC] Resolving target URL across multi-DNS routes...");
-      }
-
       const cleanBinUrl = JSONBIN_URL.trim().replace(/\/+$/, "");
       const directTarget = `${cleanBinUrl}/latest?t=${Date.now()}`;
       const cleanKey = (JSONBIN_API_KEY || "").trim();
 
+      if (shouldRedirect) {
+        statusText.style.color = "#a3ffcb";
+        statusText.textContent = "Checking live link...";
+      }
+
       const routes = [
-        // Route 1: Direct JSONBin API (with Master Key)
         async () => {
           const res = await fetchWithTimeout(directTarget, {
             method: "GET",
             cache: "no-store",
-            headers: cleanKey ? { "X-Master-Key": cleanKey, "X-Bin-Meta": "false" } : { "X-Bin-Meta": "false" }
-          });
-          if (!res.ok) throw new Error(`Direct HTTP ${res.status}`);
+            headers: cleanKey
+              ? { "X-Master-Key": cleanKey, "X-Bin-Meta": "false" }
+              : { "X-Bin-Meta": "false" }
+          }, 3200);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return await res.text();
         },
-        // Route 2: Direct Public Read (if Bin is public & header blocked)
-        async () => {
-          const res = await fetchWithTimeout(directTarget, {
-            method: "GET",
-            cache: "no-store"
-          });
-          if (!res.ok) throw new Error(`Public HTTP ${res.status}`);
-          return await res.text();
-        },
-        // Route 3: AllOrigins HTTPS Relay (bypasses DNS/AdGuard block on jsonbin)
         async () => {
           const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(directTarget)}`;
-          const res = await fetchWithTimeout(proxyUrl, { method: "GET", cache: "no-store" }, 7500);
-          if (!res.ok) throw new Error(`Relay-1 HTTP ${res.status}`);
-          return await res.text();
-        },
-        // Route 4: CodeTabs HTTPS Relay (secondary fallback)
-        async () => {
-          const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directTarget)}`;
-          const res = await fetchWithTimeout(proxyUrl, { method: "GET", cache: "no-store" }, 7500);
-          if (!res.ok) throw new Error(`Relay-2 HTTP ${res.status}`);
+          const res = await fetchWithTimeout(proxyUrl, { method: "GET", cache: "no-store" }, 3500);
+          if (!res.ok) throw new Error(`Relay HTTP ${res.status}`);
           return await res.text();
         }
       ];
-
-      let resolvedUrl = "";
-      let lastError = "Network unreachable";
 
       for (let i = 0; i < routes.length; i++) {
         try {
           const raw = await routes[i]();
           const found = extractUrlFromPayload(raw);
           if (found) {
-            resolvedUrl = found;
-            if (i > 0) {
-              appendTerminalLog(`[BYPASS] DNS/CORS bypass active via Route #${i + 1}`);
+            liveTargetUrl = found;
+            localStorage.setItem(CACHE_KEY, found);
+            if (shouldRedirect) {
+              navigateToDestination(found, i === 0 ? "JSONBIN" : "RELAY");
             }
-            break;
+            return found;
           }
-        } catch (err) {
-          lastError = err && err.message ? err.message : "Route failed";
+        } catch (_) {
+          // Move to next route or instant fallback without showing scary errors
         }
       }
 
-      if (resolvedUrl) {
-        liveTargetUrl = resolvedUrl;
-        localStorage.setItem(CACHE_KEY, resolvedUrl);
-        if (shouldRedirect) {
-          statusText.style.color = "#00ff66";
-          statusText.textContent = "Redirecting to destination...";
-          appendTerminalLog("[SUCCESS] Launching: " + liveTargetUrl);
-          window.location.href = liveTargetUrl;
-        }
-        return;
-      }
-
-      // Fallback to last known cached link if all live routes are blocked
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached && cached.startsWith("http")) {
-        liveTargetUrl = cached;
-        if (shouldRedirect) {
-          statusText.style.color = "#00ff66";
-          statusText.textContent = "Launching via cached gateway...";
-          appendTerminalLog("[CACHE] Using verified backup link.");
-          window.location.href = liveTargetUrl;
-        }
-        return;
-      }
-
+      const bestFallback = localStorage.getItem(CACHE_KEY) || liveTargetUrl || DEFAULT_FALLBACK_URL;
       if (shouldRedirect) {
-        statusText.style.color = "#ff5f56";
-        statusText.textContent = `Sync failed (${lastError}). Set link in Admin (⚙️) or check internet.`;
-        appendTerminalLog(`[ERROR] All routes failed: ${lastError}`);
+        navigateToDestination(bestFallback, "FALLBACK");
       }
+      return bestFallback;
     }
 
+    // Background warm-up without blocking UI
     fetchLatestLink(false);
 
     openBtn.addEventListener("click", async () => {
@@ -1028,7 +1002,14 @@
         return;
       }
 
+      // Hard safety timer so OPEN never hangs even on dead/filtered DNS
+      const instantSafetyUrl = localStorage.getItem(CACHE_KEY) || liveTargetUrl || DEFAULT_FALLBACK_URL;
+      const safetyTimer = setTimeout(() => {
+        navigateToDestination(instantSafetyUrl, "FAST-FALLBACK");
+      }, 4200);
+
       await fetchLatestLink(true);
+      clearTimeout(safetyTimer);
     });
 
     /* ==========================================================================
@@ -1070,8 +1051,8 @@
         linkMsg.textContent = "Loading current live link...";
         linkModal.style.display = "flex";
 
-        await fetchLatestLink(false);
-        targetLinkInput.value = liveTargetUrl || "";
+        const current = await fetchLatestLink(false);
+        targetLinkInput.value = current || DEFAULT_FALLBACK_URL;
         linkMsg.textContent = "";
       } else {
         passMsg.style.color = "#ff5f56";
@@ -1085,14 +1066,16 @@
 
     document.getElementById("updateLinkBtn").addEventListener("click", async () => {
       const newUrl = targetLinkInput.value.trim();
-      if (!newUrl.startsWith("http://") && !newUrl.startsWith("https://")) {
+      if (!isValidHttpUrl(newUrl)) {
         linkMsg.style.color = "#ff5f56";
         linkMsg.textContent = "Invalid URL! Must start with http:// or https://";
         return;
       }
 
+      liveTargetUrl = newUrl;
+      localStorage.setItem(CACHE_KEY, newUrl);
       linkMsg.style.color = "#ffcc00";
-      linkMsg.textContent = "Syncing new link to JSONBin cloud...";
+      linkMsg.textContent = "Saving & syncing link...";
 
       try {
         const cleanBinUrl = JSONBIN_URL.trim().replace(/\/+$/, "");
@@ -1106,7 +1089,7 @@
             url: newUrl,
             updatedAt: new Date().toISOString()
           })
-        }, 8000);
+        }, 6000);
 
         const errData = await res.json().catch(() => ({}));
 
@@ -1114,8 +1097,6 @@
           throw new Error(`HTTP ${res.status} - ${errData.message || "Request Rejected"}`);
         }
 
-        liveTargetUrl = newUrl;
-        localStorage.setItem(CACHE_KEY, newUrl);
         linkMsg.style.color = "#00ff66";
         linkMsg.textContent = "Target link updated globally across all devices!";
         appendTerminalLog("[ADMIN] Target URL updated globally -> " + newUrl);
@@ -1125,8 +1106,8 @@
         }, 1200);
       } catch (err) {
         console.error("Update Error:", err);
-        linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = (err && err.message) ? err.message : "Failed to update JSONBin (Check DNS/Key).";
+        linkMsg.style.color = "#ffcc00";
+        linkMsg.textContent = "Saved locally on this device! (Cloud sync: " + ((err && err.message) || "Check DNS/Key") + ")";
       }
     });
   </script>
