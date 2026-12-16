@@ -1,211 +1,1555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<title>SUSHANT X OFFICIAL</title>
-<style>
-:root{--bg:#080b16;--panel:#11182a;--panel2:#17213a;--line:#263451;--text:#f4f7ff;--muted:#9aa8c4;--cyan:#54e4ff;--violet:#9b7bff;--danger:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17264b 0,transparent 42%),radial-gradient(ellipse at 90% 15%,#26194c 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#080b16dc;backdrop-filter:blur(16px);border-bottom:1px solid #263451;padding:15px clamp(16px,5vw,70px);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.2px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101e;font-weight:1000;font-size:18px;box-shadow:0 0 24px #54e4ff45}
-nav{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#43d9f5,#9272ff);border:0;color:#08101e}.btn:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1180px;margin:auto;padding:38px 20px 70px}.hero{padding:clamp(28px,6vw,65px);border:1px solid #33466a;border-radius:26px;background:linear-gradient(120deg,#111b32eF,#17132beF);position:relative;overflow:hidden;box-shadow:0 20px 70px #0005}.hero:after{content:"";position:absolute;width:300px;height:300px;right:-90px;top:-120px;border-radius:50%;background:#54e4ff1a;filter:blur(3px)}.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:3px}.hero h1{font-size:clamp(32px,7vw,62px);line-height:1.04;margin:14px 0}.hero p{max-width:600px;color:var(--muted);line-height:1.7;margin:0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 17px}.section-head h2{margin:0;font-size:23px}.section-head p{color:var(--muted);margin:5px 0 0;font-size:13px}.search{width:min(100%,260px);padding:11px 13px;background:#10182a;border:1px solid var(--line);border-radius:11px;color:white;outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:17px}.card{background:linear-gradient(160deg,#151f35,#0e1424);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#536b9b}.photo{height:175px;background:#1a2740;display:grid;place-items:center;overflow:hidden;color:#8292b3;font-size:13px}.photo img{width:100%;height:100%;object-fit:cover}.card-body{padding:16px}.tag{display:inline-block;color:var(--cyan);background:#54e4ff12;border:1px solid #54e4ff33;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:900;letter-spacing:1px}.card h3{margin:11px 0 7px;font-size:18px;overflow-wrap:anywhere}.username{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.card-actions{display:flex;gap:8px;margin-top:15px}.card-actions a{flex:1;text-align:center;text-decoration:none}.empty{padding:38px;text-align:center;border:1px dashed #33415f;border-radius:16px;color:var(--muted);grid-column:1/-1}
-footer{text-align:center;color:#74829e;padding:24px;border-top:1px solid #202c44;font-size:12px}
-.modal{position:fixed;inset:0;background:#02040bdc;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.modal.show{display:flex}.dialog{width:min(100%,520px);background:#10182a;border:1px solid #344363;border-radius:20px;padding:23px;box-shadow:0 25px 90px #000a}.dialog h2{margin:0 0 18px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;color:#b8c5df;font-weight:800}.field input,.field textarea{width:100%;padding:12px;background:#080e1c;border:1px solid #2b3a58;border-radius:10px;color:white;outline:none;font:inherit}.field textarea{min-height:75px;resize:vertical}.hint{font-size:11px;color:#8c9ab5;line-height:1.5}.rowbtn{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.adminbar{display:none;gap:8px;flex-wrap:wrap}.adminbar.show{display:flex}.hidden{display:none!important}
-@media(max-width:560px){header{padding:12px 14px}.brand{font-size:12px;letter-spacing:.5px}.logo{width:34px;height:34px}.btn{padding:9px 11px;font-size:12px}main{padding:24px 14px 50px}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>SUSHANT X OPERATING PANEL SYSTEM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ==========================================================================
+       1. GLOBAL RESET & BASE THEME
+       ========================================================================== */
+    :root {
+      --primary-green: #00ff66;
+      --dark-green: #00cc52;
+      --matrix-green: #00e64d;
+      --bg-black: #000000;
+      --panel-bg: rgba(6, 12, 9, 0.90);
+      --border-glow: rgba(0, 255, 102, 0.45);
+      --locked-gray: #333c37;
+      --locked-text: #7a8a80;
+    }
 
-.gate-overlay{position:fixed;inset:0;z-index:50;background:#050814f5;backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.gate-overlay.show{display:flex}.gate-box{width:min(100%,620px);background:#111a2e;border:1px solid #34466a;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 25px 90px #000b}.gate-box h2{font-size:25px;margin:8px 0}.gate-box>p{color:var(--muted);line-height:1.6;font-size:13px}.gate-item{display:flex;align-items:center;gap:12px;padding:13px;margin:10px 0;background:#0b1222;border:1px solid #293957;border-radius:13px}.gate-item .gate-copy{flex:1;min-width:0}.gate-item strong{display:block;font-size:14px}.gate-item small{color:var(--muted);font-size:11px}.gate-item a{white-space:nowrap;text-decoration:none}.gate-confirm{display:flex;gap:9px;align-items:center;color:#dce6fa;font-size:12px;margin-top:8px}.gate-confirm input{accent-color:#54e4ff;width:17px;height:17px}.gate-note{font-size:11px!important;color:#ffcf8a!important}.gate-unlock{width:100%;margin-top:15px;padding:13px}
-</style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--primary-green);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 24px 14px 48px 14px;
+    }
+
+    /* ==========================================================================
+       2. MULTI-LAYERED BACKGROUND CANVASES (MATRIX RAIN + FLOWERS + DOTS)
+       ========================================================================== */
+    #matrixCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    #flowerDotsCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       3. TOP SYSTEM BAR & ADMIN TRIGGER
+       ========================================================================== */
+    .top-system-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+      pointer-events: none;
+    }
+
+    .system-badge {
+      pointer-events: auto;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--primary-green);
+      background: rgba(0, 255, 102, 0.08);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+      padding: 5px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.15);
+    }
+
+    .pulse-indicator {
+      width: 7px;
+      height: 7px;
+      background-color: var(--primary-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--primary-green);
+      animation: pulseGlow 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+
+    .admin-trigger {
+      pointer-events: auto;
+      background: rgba(10, 20, 14, 0.85);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      color: var(--primary-green);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.2);
+    }
+
+    .admin-trigger:hover {
+      background: rgba(0, 255, 102, 0.2);
+      transform: rotate(45deg);
+      box-shadow: 0 0 18px rgba(0, 255, 102, 0.6);
+    }
+
+    /* ==========================================================================
+       4. MAIN WRAPPER & HEADER TITLE
+       ========================================================================== */
+    .main-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .header-title {
+      text-align: center;
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 0 0 10px var(--primary-green), 0 0 24px var(--primary-green);
+      margin-bottom: 16px;
+      line-height: 1.4;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. WHATSAPP VERIFICATION CHANNELS (4 GATEWAY CARDS)
+       ========================================================================== */
+    .channels-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .channel-card {
+      width: 100%;
+      background: rgba(10, 18, 13, 0.92);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+    }
+
+    .channel-card:hover {
+      border-color: var(--primary-green);
+      box-shadow: 0 0 16px rgba(0, 255, 102, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .channel-card.joined {
+      border-color: var(--primary-green);
+      background: rgba(0, 255, 102, 0.1);
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .wa-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.05rem;
+      box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+      flex-shrink: 0;
+    }
+
+    .channel-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .channel-name {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .channel-sub {
+      font-size: 0.7rem;
+      color: #99ffbb;
+      opacity: 0.82;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .join-pill {
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: rgba(0, 255, 102, 0.15);
+      border: 1px solid var(--primary-green);
+      color: var(--primary-green);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .channel-card.joined .join-pill {
+      background: var(--primary-green);
+      color: #000000;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.6);
+    }
+
+    /* ==========================================================================
+       6. HACKER TERMINAL BOX (CHARACTER-BY-CHARACTER TYPING)
+       ========================================================================== */
+    .terminal-box {
+      width: 100%;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--primary-green);
+      border-radius: 12px;
+      box-shadow: 0 0 28px rgba(0, 255, 102, 0.2), inset 0 0 18px rgba(0, 255, 102, 0.08);
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+
+    .terminal-header {
+      background: #0b1710;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0, 255, 102, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .terminal-user {
+      font-size: 0.78rem;
+      color: #88ffbb;
+      opacity: 0.9;
+    }
+
+    .terminal-body {
+      padding: 15px;
+      height: 175px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--primary-green);
+      white-space: pre-wrap;
+      word-break: break-word;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-green) #050a07;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: var(--primary-green);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       6B. LEFT BOX (APP NAME + GALLERY ICON + FILE LINK) + RIGHT BOX ('+')
+       ========================================================================== */
+    .dual-box-section {
+      width: 100%;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .left-links-box {
+      background: var(--panel-bg);
+      border: 1.5px solid rgba(0, 255, 102, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 124px;
+      box-shadow: 0 0 18px rgba(0, 255, 102, 0.14);
+    }
+
+    .box-top-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: #99ffbb;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .left-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .link-slot-card {
+      background: rgba(0, 255, 102, 0.06);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .link-slot-card:hover {
+      border-color: var(--primary-green);
+      background: rgba(0, 255, 102, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .link-slot-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 255, 102, 0.55);
+      background: #030805;
+    }
+
+    .link-slot-icon {
+      font-size: 1.25rem;
+      color: var(--primary-green);
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-slot-name {
+      font-size: 0.72rem;
+      font-weight: bold;
+      color: #ffffff;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-slots-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #7ea88e;
+      padding: 16px 6px;
+      border: 1px dashed rgba(0, 255, 102, 0.25);
+      border-radius: 8px;
+    }
+
+    .right-plus-box {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--primary-green);
+      border-radius: 12px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 0 18px rgba(0, 255, 102, 0.18);
+    }
+
+    .plus-action-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ff66, #00cc52);
+      color: #000000;
+      border: 1.5px solid #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.55);
+      transition: transform 0.2s ease;
+    }
+
+    .plus-action-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .right-plus-caption {
+      font-size: 0.66rem;
+      font-weight: bold;
+      color: var(--primary-green);
+      line-height: 1.25;
+    }
+
+    /* ==========================================================================
+       7. ACTION AREA: FAINT LARGE 'CLICK HERE' + OVERLAPPING 'OPEN' BUTTON
+       ========================================================================== */
+    .action-area {
+      position: relative;
+      margin-top: 26px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100px;
+    }
+
+    .click-here-bg {
+      position: absolute;
+      bottom: 4px;
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: rgba(255, 255, 255, 0.14);
+      text-transform: uppercase;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
+      z-index: 1;
+      transition: color 0.3s ease;
+    }
+
+    .click-here-bg.unlocked-glow {
+      color: rgba(0, 255, 102, 0.22);
+    }
+
+    .open-btn {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 20px;
+      padding: 14px 52px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+
+      color: var(--locked-text);
+      background: linear-gradient(135deg, #1c221f, #2a332e);
+      border: 2px solid #44524a;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .open-btn.unlocked {
+      color: #000000;
+      background: linear-gradient(135deg, #00ff66, #00cc52);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.85);
+      cursor: pointer;
+      opacity: 1;
+    }
+
+    .open-btn.unlocked:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 36px rgba(0, 255, 102, 1);
+    }
+
+    .open-btn.unlocked:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes shakeLocked {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shakeLocked 0.35s ease;
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #a3ffcb;
+      text-align: center;
+      min-height: 22px;
+      padding: 0 10px;
+    }
+
+    /* ==========================================================================
+       8. ADMIN MODALS (PASSWORD, GALLERY ICON + NAME + LINK, MAX 7 & DELETE)
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.90);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #08100c;
+      border: 1.5px solid var(--primary-green);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 0 35px rgba(0, 255, 102, 0.35);
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: 1.5px;
+    }
+
+    .modal-desc {
+      font-size: 0.76rem;
+      color: #a8c7b5;
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 12px;
+      background: #000000;
+      border: 1px solid var(--primary-green);
+      border-radius: 8px;
+      color: var(--primary-green);
+      font-size: 0.88rem;
+      margin-bottom: 11px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+    }
+
+    .gallery-picker-box {
+      background: #030705;
+      border: 1px dashed rgba(0, 255, 102, 0.55);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gallery-pick-btn {
+      background: rgba(0, 255, 102, 0.14);
+      border: 1px solid var(--primary-green);
+      color: var(--primary-green);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gallery-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .gallery-preview-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--primary-green);
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-save, .btn-cancel, .btn-del-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.8px;
+      transition: 0.2s;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: var(--primary-green);
+      color: #000000;
+    }
+
+    .btn-save:hover {
+      background: #33ff85;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: #1a1f1c;
+      color: #ffffff;
+      border: 1px solid #3a4740;
+    }
+
+    .btn-del-item {
+      background: #991b1b;
+      color: #ffffff;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .saved-slots-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 255, 102, 0.25);
+    }
+
+    .saved-slot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #030705;
+      border: 1px solid rgba(0, 255, 102, 0.22);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+
+    .saved-slot-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 255, 102, 0.45);
+      flex-shrink: 0;
+    }
+
+    .saved-slot-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .saved-slot-title {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--primary-green);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .saved-slot-url {
+      font-size: 0.68rem;
+      color: #88aa96;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-msg {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      text-align: center;
+      color: #ffcc00;
+      min-height: 18px;
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="logo">SX</div><span>SUSHANT X OFFICIAL</span></div>
-  <nav><button class="btn" id="loginBtn">Admin Login</button><button class="btn hidden" id="logoutBtn">Logout</button></nav>
-</header>
-<main>
-  <section class="hero">
-    <div class="eyebrow">WELCOME TO OUR OFFICIAL WEBSITE</div>
-    <h1>SUSHANT X<br><span style="background:linear-gradient(90deg,#54e4ff,#a78bfa);background-clip:text;color:transparent">OFFICIAL</span></h1>
-    <p>Explore our latest panels, tools and digital resources. Product details, usernames, photos and links are managed by the site administrators.</p>
-  </section>
-  <div class="section-head">
-    <div><h2>Our Collection</h2><p>Browse the available items below.</p></div>
-    <input class="search" id="search" placeholder="Search items..." aria-label="Search items">
+
+  <!-- Layer 1: Matrix Green Hacker Rain -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Layer 2: Falling Flowers & White/Black Speckled Dots -->
+  <canvas id="flowerDotsCanvas"></canvas>
+
+  <!-- Layer 3: Dark Radial Vignette -->
+  <div class="bg-vignette"></div>
+
+  <!-- Top System Bar -->
+  <div class="top-system-bar">
+    <div class="system-badge">
+      <span class="pulse-indicator"></span>
+      <span>SYS ONLINE • V19.5</span>
+    </div>
+    <button class="admin-trigger" id="adminBtn" title="Admin Link Control">⚙️</button>
   </div>
-  <div class="adminbar" id="adminbar"><button class="btn primary" id="addBtn">＋ Add Item</button><button class="btn" id="exportBtn">Export Backup</button><button class="btn" id="importBtn">Import Backup</button><input type="file" id="importFile" accept="application/json" class="hidden"></div>
-  <section class="grid" id="grid"></section>
-</main>
-<footer>© <span id="year"></span> SUSHANT X OFFICIAL · All rights reserved</footer>
 
-<div class="modal" id="loginModal">
- <div class="dialog">
-  <h2>Admin Login</h2>
-  <p class="hint">Sign in with one of the two administrator accounts configured in this HTML file.</p>
-  <div class="field"><label>USERNAME</label><input id="loginUser" autocomplete="username" placeholder="Admin username"></div>
-  <div class="field"><label>PASSWORD</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password"></div>
-  <div class="rowbtn"><button class="btn" data-close="loginModal">Cancel</button><button class="btn primary" id="doLogin">Login</button></div>
-  <p class="hint" id="loginError" style="color:#ff8294"></p>
- </div>
-</div>
-<div class="modal" id="editModal">
- <div class="dialog">
-  <h2 id="formTitle">Add Item</h2>
-  <input id="itemId" type="hidden">
-  <div class="field"><label>ITEM / PANEL NAME</label><input id="itemName" maxlength="90" placeholder="Example: Premium Panel"></div>
-  <div class="field"><label>USERNAME / ACCOUNT NAME</label><input id="itemUser" maxlength="90" placeholder="Enter username"></div>
-  <div class="field"><label>PHOTO URL</label><input id="itemPhoto" placeholder="https://example.com/photo.jpg"></div>
-  <div class="field"><label>LINK URL</label><input id="itemLink" placeholder="https://example.com/download"></div>
-  <div class="field"><label>DESCRIPTION (OPTIONAL)</label><textarea id="itemDesc" maxlength="350" placeholder="Short details..."></textarea></div>
-  <p class="hint">Use image and link URLs that you own or are allowed to share.</p>
-  <div class="rowbtn"><button class="btn" data-close="editModal">Cancel</button><button class="btn primary" id="saveItem">Save Item</button></div>
- </div>
-</div>
+  <!-- Main Content Container -->
+  <div class="main-wrapper">
+    <h1 class="header-title" id="headerTitle">SUSHANT X OPERATING PANEL SYSTEM</h1>
 
-<div class="gate-overlay" id="joinGate" aria-modal="true" role="dialog" aria-labelledby="gateTitle">
- <div class="gate-box">
-  <div class="eyebrow">SUSHANT X OFFICIAL · COMMUNITY</div>
-  <h2 id="gateTitle">Join Our Community</h2>
-  <p>Website access is locked until you open all four community links and confirm each one below.</p>
-  <div id="gateLinks">
-   <div class="gate-item"><div class="gate-copy"><strong>WhatsApp Group 01</strong><small>Official community group</small></div><a class="btn primary" href="https://chat.whatsapp.com/JIzz85ssO4SEWHzxYG1eRw?s=sw&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" data-gate-open="0">Open ↗</a></div>
-   <label class="gate-confirm"><input type="checkbox" data-gate-check="0" disabled> I joined this group</label>
-   <div class="gate-item"><div class="gate-copy"><strong>WhatsApp Group 02</strong><small>Second community group</small></div><a class="btn primary" href="https://chat.whatsapp.com/GVNQekm3PyA2PG1kULPam6?s=sw&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" data-gate-open="1">Open ↗</a></div>
-   <label class="gate-confirm"><input type="checkbox" data-gate-check="1" disabled> I joined this group</label>
-   <div class="gate-item"><div class="gate-copy"><strong>WhatsApp Channel 01</strong><small>Official updates channel</small></div><a class="btn primary" href="https://whatsapp.com/channel/0029VbEFycrD38CN4ItLRS1q" target="_blank" rel="noopener noreferrer" data-gate-open="2">Open ↗</a></div>
-   <label class="gate-confirm"><input type="checkbox" data-gate-check="2" disabled> I followed this channel</label>
-   <div class="gate-item"><div class="gate-copy"><strong>WhatsApp Channel 02</strong><small>More news and updates</small></div><a class="btn primary" href="https://whatsapp.com/channel/0029Vb9C93g4tRrs0bCw5F0j" target="_blank" rel="noopener noreferrer" data-gate-open="3">Open ↗</a></div>
-   <label class="gate-confirm"><input type="checkbox" data-gate-check="3" disabled> I followed this channel</label>
+    <!-- 4 Mandatory WhatsApp Channel/Group Join Cards -->
+    <div class="channels-container">
+      <div class="channel-card" id="waCard1">
+        <div class="channel-left">
+          <div class="wa-icon">W</div>
+          <div class="channel-info">
+            <span class="channel-name">Join WhatsApp Channel 1</span>
+            <span class="channel-sub">SUSHANT X OFFICIAL UPDATES</span>
+          </div>
+        </div>
+        <div class="join-pill" id="waBadge1">JOIN</div>
+      </div>
+
+      <div class="channel-card" id="waCard2">
+        <div class="channel-left">
+          <div class="wa-icon">W</div>
+          <div class="channel-info">
+            <span class="channel-name">Join WhatsApp Channel 2</span>
+            <span class="channel-sub">BACKUP &amp; VIP PANEL CHANNEL</span>
+          </div>
+        </div>
+        <div class="join-pill" id="waBadge2">JOIN</div>
+      </div>
+
+      <div class="channel-card" id="waCard3">
+        <div class="channel-left">
+          <div class="wa-icon">W</div>
+          <div class="channel-info">
+            <span class="channel-name">Join WhatsApp Group 3</span>
+            <span class="channel-sub">OFFICIAL COMMUNITY GROUP 1</span>
+          </div>
+        </div>
+        <div class="join-pill" id="waBadge3">JOIN</div>
+      </div>
+
+      <div class="channel-card" id="waCard4">
+        <div class="channel-left">
+          <div class="wa-icon">W</div>
+          <div class="channel-info">
+            <span class="channel-name">Join WhatsApp Group 4</span>
+            <span class="channel-sub">OFFICIAL COMMUNITY GROUP 2</span>
+          </div>
+        </div>
+        <div class="join-pill" id="waBadge4">JOIN</div>
+      </div>
+    </div>
+
+    <!-- Hacker Terminal Box -->
+    <div class="terminal-box">
+      <div class="terminal-header">
+        <div class="dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="terminal-user">root@sushant-x:~#</span>
+      </div>
+      <div class="terminal-body" id="terminalBody"><span id="typedText"></span><span class="cursor"></span></div>
+    </div>
+
+    <!-- Left Box (App Name + Gallery Icon + File Link) + Right Box ('+' Admin Trigger) -->
+    <div class="dual-box-section">
+      <div class="left-links-box">
+        <div class="box-top-label">
+          <span>LEFT BOX // APPS &amp; FILES</span>
+          <span id="slotCounterBadge">0/7</span>
+        </div>
+        <div class="left-links-grid" id="leftLinksGrid"></div>
+      </div>
+
+      <div class="right-plus-box">
+        <span style="font-size:0.62rem;color:#99ffbb;">ADMIN</span>
+        <button class="plus-action-btn" id="rightBoxPlusBtn" title="Add App Name, File Link &amp; Gallery Icon">+</button>
+        <span class="right-plus-caption">ADD / DEL<br/>(MAX 7)</span>
+      </div>
+    </div>
+
+    <!-- Action Area: OPEN Button Slightly Overlapping Large Faint CLICK HERE -->
+    <div class="action-area">
+      <button class="open-btn" id="openBtn" aria-disabled="true">LOCKED 🔒</button>
+      <div class="click-here-bg" id="clickHereBg">CLICK HERE</div>
+    </div>
+
+    <!-- Live Sync Status Message -->
+    <div class="status-text" id="statusText">Join all 4 WhatsApp channels/groups above to unlock OPEN button.</div>
   </div>
-  <p class="gate-note">Note: This page cannot technically verify WhatsApp membership. The checkboxes are self-confirmation only and can be bypassed by someone who can edit browser data or the HTML.</p>
-  <button class="btn primary gate-unlock" id="gateUnlock" disabled>Confirm and Enter Website</button>
- </div>
-</div>
 
-<script>
-/*
- * IMPORTANT:
- * This is a standalone front-end starter. The two demo admin accounts below
- * are NOT secure authentication: anyone who can inspect this HTML can find
- * or bypass them. Change these values for a private local demo only.
- * Data is saved in this browser's localStorage; it does NOT sync to other
- * visitors/devices. For real two-person access and live website updates,
- * connect a server-side authentication/API (e.g. a Cloudflare Worker).
- */
-const ADMINS = [
-  { username: "sushant", password: "CHANGE_THIS_PASSWORD_1" },
-  { username: "friend",  password: "CHANGE_THIS_PASSWORD_2" }
-];
-const STORAGE_KEY = "sxo_items_v1";
-let isAdmin = false;
-let items = loadItems();
+  <!-- Admin Password Modal -->
+  <div class="modal-overlay" id="passModal">
+    <div class="modal-box">
+      <div class="modal-title">ADMIN ACCESS</div>
+      <div class="modal-desc">Enter password to add/delete up to 7 apps/files or update target URL.</div>
+      <input type="password" id="adminPassInput" class="modal-input" placeholder="Enter Password" />
+      <div class="modal-btns">
+        <button class="btn-save" id="unlockBtn">UNLOCK</button>
+        <button class="btn-cancel" id="closePassModal">CANCEL</button>
+      </div>
+      <div class="modal-msg" id="passMsg"></div>
+    </div>
+  </div>
 
-// Community entry screen: this records the visitor's own confirmation only.
-// WhatsApp does not expose membership verification to a static HTML page.
-(function setupJoinGate(){
-  const gate=document.getElementById("joinGate");
-  const checks=[...document.querySelectorAll("[data-gate-check]")];
-  const opens=[...document.querySelectorAll("[data-gate-open]")];
-  const unlock=document.getElementById("gateUnlock");
-  if(localStorage.getItem("sxo_community_confirmed_v1")==="yes") return;
-  gate.classList.add("show");
-  opens.forEach(a=>a.addEventListener("click",()=>{
-    const i=Number(a.dataset.gateOpen), box=checks.find(c=>Number(c.dataset.gateCheck)===i);
-    if(box) box.disabled=false;
-  }));
-  const update=()=>{unlock.disabled=!checks.every(c=>c.checked);};
-  checks.forEach(c=>c.addEventListener("change",update));
-  unlock.addEventListener("click",()=>{
-    if(!checks.every(c=>c.checked)) return;
-    localStorage.setItem("sxo_community_confirmed_v1","yes");
-    gate.classList.remove("show");
-  });
-})();
+  <!-- Admin App Name + File Link + Gallery Icon Modal -->
+  <div class="modal-overlay" id="linkModal">
+    <div class="modal-box">
+      <div class="modal-title">ADMIN PANEL // MAX 7 APPS</div>
+      <div class="modal-desc">Enter App Name, File Link, and pick Icon directly from your Gallery.</div>
 
-function loadItems(){
-  try { const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); return Array.isArray(v)?v:[]; }
-  catch(e){ return []; }
-}
-function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(items)); }
-function safeText(value){ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function safeUrl(value){
-  try { const u=new URL(value); return ["http:","https:"].includes(u.protocol)?u.href:""; }
-  catch(e){ return ""; }
-}
-function render(){
-  const term=document.getElementById("search").value.trim().toLowerCase();
-  const list=items.filter(x=>(x.name+" "+x.username+" "+x.description).toLowerCase().includes(term));
-  const grid=document.getElementById("grid");
-  if(!list.length){ grid.innerHTML='<div class="empty">'+(items.length?'No matching items found.':'No items have been added yet.')+'</div>'; return; }
-  grid.innerHTML=list.map(x=>{
-    const photo=safeUrl(x.photo), link=safeUrl(x.link);
-    return `<article class="card">
-      <div class="photo">${photo?`<img src="${safeText(photo)}" alt="${safeText(x.name)}" loading="lazy" onerror="this.parentElement.textContent='Image unavailable'">`:'Photo not added'}</div>
-      <div class="card-body"><span class="tag">OFFICIAL ITEM</span>
-      <h3>${safeText(x.name)}</h3><div class="username">Username: ${safeText(x.username||"Not specified")}</div>
-      ${x.description?`<p class="username">${safeText(x.description)}</p>`:""}
-      <div class="card-actions">${link?`<a class="btn primary" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">Open Link ↗</a>`:'<span class="btn" style="flex:1;text-align:center;opacity:.6">No link added</span>'}
-      ${isAdmin?`<button class="btn" onclick="editItem('${safeText(x.id)}')">Edit</button><button class="btn" style="color:var(--danger)" onclick="deleteItem('${safeText(x.id)}')">Delete</button>`:""}
-      </div></div></article>`;
-  }).join("");
-}
-function showModal(id){document.getElementById(id).classList.add("show");}
-function hideModal(id){document.getElementById(id).classList.remove("show");}
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hideModal(b.dataset.close)));
-document.getElementById("loginBtn").onclick=()=>{document.getElementById("loginError").textContent="";showModal("loginModal");};
-document.getElementById("doLogin").onclick=()=>{
-  const u=document.getElementById("loginUser").value.trim(), p=document.getElementById("loginPass").value;
-  if(ADMINS.some(a=>a.username===u&&a.password===p)){
-    isAdmin=true;hideModal("loginModal");document.getElementById("loginBtn").classList.add("hidden");
-    document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("adminbar").classList.add("show");render();
-  }else document.getElementById("loginError").textContent="Incorrect username or password.";
-};
-document.getElementById("logoutBtn").onclick=()=>{isAdmin=false;document.getElementById("loginBtn").classList.remove("hidden");document.getElementById("logoutBtn").classList.add("hidden");document.getElementById("adminbar").classList.remove("show");render();};
-document.getElementById("addBtn").onclick=()=>openEditor();
-function openEditor(item){
-  document.getElementById("formTitle").textContent=item?"Edit Item":"Add Item";
-  document.getElementById("itemId").value=item?.id||"";
-  document.getElementById("itemName").value=item?.name||"";
-  document.getElementById("itemUser").value=item?.username||"";
-  document.getElementById("itemPhoto").value=item?.photo||"";
-  document.getElementById("itemLink").value=item?.link||"";
-  document.getElementById("itemDesc").value=item?.description||"";
-  showModal("editModal");
-}
-function editItem(id){if(!isAdmin)return;const item=items.find(x=>x.id===id);if(item)openEditor(item);}
-function deleteItem(id){
-  if(!isAdmin)return;
-  const item=items.find(x=>x.id===id);
-  if(item&&confirm("Delete “"+item.name+"”?")){items=items.filter(x=>x.id!==id);persist();render();}
-}
-document.getElementById("saveItem").onclick=()=>{
-  if(!isAdmin)return;
-  const name=document.getElementById("itemName").value.trim();
-  if(!name){alert("Please enter an item name.");return;}
-  const photo=document.getElementById("itemPhoto").value.trim(),link=document.getElementById("itemLink").value.trim();
-  if(photo&&!safeUrl(photo)){alert("Photo URL must start with http:// or https://");return;}
-  if(link&&!safeUrl(link)){alert("Link URL must start with http:// or https://");return;}
-  const id=document.getElementById("itemId").value;
-  const item={id:id||("item_"+Date.now()),name,username:document.getElementById("itemUser").value.trim(),photo,link,description:document.getElementById("itemDesc").value.trim()};
-  if(id){items=items.map(x=>x.id===id?item:x);}else items.unshift(item);
-  persist();hideModal("editModal");render();
-};
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("exportBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sushant-x-official-backup.json";a.click();URL.revokeObjectURL(a.href);
-};
-document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=async e=>{
-  if(!isAdmin)return;const f=e.target.files[0];if(!f)return;
-  try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();items=data.filter(x=>x&&typeof x.name==="string").map(x=>({id:String(x.id||("item_"+Math.random().toString(36).slice(2))),name:String(x.name),username:String(x.username||""),photo:String(x.photo||""),link:String(x.link||""),description:String(x.description||"")}));persist();render();alert("Backup imported.");}
-  catch(err){alert("Invalid backup JSON file.");}e.target.value="";
-};
-document.getElementById("year").textContent=new Date().getFullYear();
-render();
-</script>
+      <input type="text" id="slotNameInput" class="modal-input" placeholder="App Name (e.g. FF VIP Panel)" />
+      <input type="url" id="slotUrlInput" class="modal-input" placeholder="File Link (https://...)" />
+
+      <!-- Gallery File Picker -->
+      <div class="gallery-picker-box">
+        <div class="gallery-preview-wrap">
+          <img id="galleryPreviewImg" class="gallery-preview-img" alt="Icon Preview" />
+          <span id="galleryStatusLabel" style="font-size:0.72rem;color:#99ffbb;">No gallery icon picked</span>
+        </div>
+        <button type="button" class="gallery-pick-btn" id="pickGalleryBtn">
+          <i class="fa-solid fa-image"></i> GALLERY
+        </button>
+        <input type="file" id="galleryFileInput" accept="image/*" style="display:none;" />
+      </div>
+
+      <button class="btn-save" id="addSlotBtn" style="width:100%;margin-bottom:14px;">+ ADD APP &amp; SYNC (MAX 7)</button>
+
+      <div style="font-size:0.74rem;color:#99ffbb;margin-bottom:6px;">OPEN Button Target Link (Global Sync):</div>
+      <input type="url" id="targetLinkInput" class="modal-input" placeholder="https://..." />
+      <div class="modal-btns">
+        <button class="btn-save" id="updateLinkBtn">UPDATE TARGET</button>
+        <button class="btn-cancel" id="closeLinkModal">CLOSE</button>
+      </div>
+      <div class="modal-msg" id="linkMsg"></div>
+
+      <div class="saved-slots-wrap">
+        <div style="font-size:0.74rem;color:#00ff66;margin-bottom:8px;">SAVED APPS (<span id="modalSlotCount">0</span>/7):</div>
+        <div id="adminSlotsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURATION: JSONBIN CREDENTIALS, ADMIN PASS & 4 WHATSAPP LINKS
+       ========================================================================== */
+    const JSONBIN_API_KEY = "$2a$10$FlrFQaJ4obtPvWRGu9CtLOQ6Aq2zQvXrAkeT6BIbMU2sl3MHe7JWy";
+    const JSONBIN_URL     = "https://api.jsonbin.io/v3/b/6b227ee91b791d55a1f7e495";
+    const ADMIN_PASSWORD  = "PANEL123";
+    const MAX_SLOTS       = 7;
+
+    const WHATSAPP_LINKS = [
+      "https://whatsapp.com/channel/0029Vb9C93g4tRrs0bCw5F0j",
+      "https://whatsapp.com/channel/0029VbEFycrD38CN4ItLRS1q",
+      "https://chat.whatsapp.com/GVNQekm3PyA2PG1kULPam6?s=sw&p=a&iam=2",
+      "https://chat.whatsapp.com/JIzz85ssO4SEWHzxYG1eRw?s=sw&p=a&iam=2"
+    ];
+
+    let liveTargetUrl = "";
+    let linkSlots = [];
+    let selectedGalleryIconDataUrl = "";
+    const joinedChannels = [false, false, false, false];
+
+    function isSafeUrl(url) {
+      try {
+        const parsed = new URL(String(url || "").trim());
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function isSafeImageDataUrl(val) {
+      return /^data:image\/(png|jpe?g|webp|gif);base64,[a-zA-Z0-9+/=]+$/i.test(String(val || "").trim());
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>'"]/g, tag => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+      }[tag]));
+    }
+
+    /* ==========================================================================
+       COMPRESS GALLERY IMAGE TO COMPACT ICON DATA URL (FOR FAST JSONBIN SYNC)
+       ========================================================================== */
+    function compressImageToIconDataUrl(file, maxSize = 96, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = maxSize;
+            canvas.height = maxSize;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, maxSize, maxSize);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Failed to read file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==========================================================================
+       MODULE 1: MATRIX GREEN HACKER CODE RAIN (BACKGROUND LAYER 1)
+       ========================================================================== */
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+
+    function resizeMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeMatrix);
+    resizeMatrix();
+
+    const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノSUSHANTXPANEL<>/{}[]$#@";
+    const fontSize = 14;
+    let columns = Math.floor(matrixCanvas.width / fontSize);
+    let drops = [];
+
+    function initMatrixDrops() {
+      columns = Math.floor(matrixCanvas.width / fontSize);
+      drops = [];
+      for (let x = 0; x < columns; x++) {
+        drops[x] = Math.random() * -50;
+      }
+    }
+    initMatrixDrops();
+    window.addEventListener("resize", initMatrixDrops);
+
+    function drawMatrixRain() {
+      mCtx.fillStyle = "rgba(0, 0, 0, 0.06)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+      mCtx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+        const xPos = i * fontSize;
+        const yPos = drops[i] * fontSize;
+
+        mCtx.fillStyle = Math.random() > 0.94 ? "#b3ffd1" : "#00e64d";
+        mCtx.fillText(text, xPos, yPos);
+
+        if (yPos > matrixCanvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrixRain, 45);
+
+    /* ==========================================================================
+       MODULE 2: FALLING FLOWERS & WHITE/BLACK SPECKLED DOTS (BACKGROUND LAYER 2)
+       ========================================================================== */
+    const fdCanvas = document.getElementById("flowerDotsCanvas");
+    const fdCtx = fdCanvas.getContext("2d");
+
+    function resizeFDCanvas() {
+      fdCanvas.width = window.innerWidth;
+      fdCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFDCanvas);
+    resizeFDCanvas();
+
+    const flowerEmojis = ["🌸", "🌺", "🌼", "🌷", "💮", "🌹"];
+    const particles = [];
+    const totalParticles = 85;
+
+    for (let i = 0; i < totalParticles; i++) {
+      const isFlower = i % 2 === 0;
+      particles.push({
+        x: Math.random() * fdCanvas.width,
+        y: Math.random() * fdCanvas.height,
+        size: isFlower ? (15 + Math.random() * 14) : (2.5 + Math.random() * 4.2),
+        speedY: 1.1 + Math.random() * 2.3,
+        speedX: (Math.random() - 0.5) * 1.2,
+        rotation: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 2.2,
+        isFlower: isFlower,
+        emoji: flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)],
+        dotType: Math.random() > 0.35 ? "white" : "black"
+      });
+    }
+
+    function animateFlowersAndDots() {
+      fdCtx.clearRect(0, 0, fdCanvas.width, fdCanvas.height);
+
+      for (let p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotSpeed;
+
+        if (p.y > fdCanvas.height + 25) {
+          p.y = -25;
+          p.x = Math.random() * fdCanvas.width;
+        }
+        if (p.x > fdCanvas.width + 25) p.x = -25;
+        if (p.x < -25) p.x = fdCanvas.width + 25;
+
+        if (p.isFlower) {
+          fdCtx.save();
+          fdCtx.translate(p.x, p.y);
+          fdCtx.rotate((p.rotation * Math.PI) / 180);
+          fdCtx.font = `${p.size}px serif`;
+          fdCtx.textAlign = "center";
+          fdCtx.textBaseline = "middle";
+          fdCtx.fillText(p.emoji, 0, 0);
+          fdCtx.restore();
+        } else {
+          fdCtx.beginPath();
+          fdCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          if (p.dotType === "white") {
+            fdCtx.fillStyle = "rgba(255, 255, 255, 0.88)";
+            fdCtx.fill();
+          } else {
+            fdCtx.fillStyle = "#080808";
+            fdCtx.fill();
+            fdCtx.lineWidth = 1.3;
+            fdCtx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+            fdCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateFlowersAndDots);
+    }
+    animateFlowersAndDots();
+
+    /* ==========================================================================
+       MODULE 3: TERMINAL CHARACTER-BY-CHARACTER CODE WRITER
+       ========================================================================== */
+    const codeLines = [
+      "[001/100] Booting SUSHANT X OPERATING PANEL SYSTEM...",
+      "[002/100] initKernel({ mode: 'MATRIX_FLOWER_RAIN', slots: 7 });",
+      "[003/100] Verifying global JSONBin cloud handshake...",
+      "async function syncLiveGateway() {",
+      "  const endpoint = `${JSONBIN_URL}/latest?t=${Date.now()}`;",
+      "  const res = await fetch(endpoint, { cache: 'no-store' });",
+      "  const payload = await res.json();",
+      "  return { url: payload.url, slots: payload.slots };",
+      "}",
+      "[004/100] Checking 4 WhatsApp Channel/Group verifications...",
+      "[005/100] let gateStatus = 'LOCKED_UNTIL_ALL_4_JOINED';",
+      "[006/100] Complete all 4 WhatsApp joins to activate OPEN button."
+    ];
+
+    const fullTerminalText = codeLines.join("\n");
+    const typedTextEl = document.getElementById("typedText");
+    const terminalBody = document.getElementById("terminalBody");
+    let charIdx = 0;
+
+    function typeNextCharacter() {
+      if (charIdx < fullTerminalText.length) {
+        typedTextEl.textContent += fullTerminalText.charAt(charIdx);
+        charIdx++;
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+        setTimeout(typeNextCharacter, 24);
+      }
+    }
+    typeNextCharacter();
+
+    function appendTerminalLog(msg) {
+      typedTextEl.textContent += "\n" + msg;
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+
+    /* ==========================================================================
+       MODULE 4: 4 WHATSAPP CHANNEL/GROUP GATEWAY UNLOCK LOGIC
+       ========================================================================== */
+    const openBtn = document.getElementById("openBtn");
+    const clickHereBg = document.getElementById("clickHereBg");
+    const statusText = document.getElementById("statusText");
+
+    function allChannelsJoined() {
+      return joinedChannels.every(Boolean);
+    }
+
+    function checkUnlockState() {
+      if (allChannelsJoined()) {
+        openBtn.classList.add("unlocked");
+        openBtn.textContent = "OPEN";
+        openBtn.setAttribute("aria-disabled", "false");
+        clickHereBg.classList.add("unlocked-glow");
+        statusText.style.color = "#00ff66";
+        statusText.textContent = "All 4 WhatsApp links verified! Press OPEN to launch.";
+        appendTerminalLog("[UNLOCKED] All 4 WhatsApp channels/groups verified. OPEN button active.");
+      } else {
+        const remaining = joinedChannels.filter(v => !v).length;
+        statusText.textContent = `Join remaining ${remaining} WhatsApp channel/group(s) to unlock OPEN.`;
+      }
+    }
+
+    WHATSAPP_LINKS.forEach((waUrl, idx) => {
+      const card = document.getElementById(`waCard${idx + 1}`);
+      const badge = document.getElementById(`waBadge${idx + 1}`);
+      if (!card || !badge) return;
+
+      card.addEventListener("click", () => {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!joinedChannels[idx]) {
+          joinedChannels[idx] = true;
+          card.classList.add("joined");
+          badge.textContent = "JOINED ✓";
+          appendTerminalLog(`[VERIFY] WhatsApp #${idx + 1} -> JOINED`);
+          checkUnlockState();
+        }
+      });
+    });
+
+    /* ==========================================================================
+       MODULE 5: JSONBIN REAL-TIME APP SLOTS (NAME + GALLERY ICON + FILE LINK)
+       ========================================================================== */
+    function renderLeftBoxSlots() {
+      const grid = document.getElementById("leftLinksGrid");
+      const badge = document.getElementById("slotCounterBadge");
+      const modalCount = document.getElementById("modalSlotCount");
+      const adminList = document.getElementById("adminSlotsList");
+
+      badge.textContent = `${linkSlots.length}/${MAX_SLOTS}`;
+      if (modalCount) modalCount.textContent = String(linkSlots.length);
+
+      grid.innerHTML = "";
+      if (linkSlots.length === 0) {
+        grid.innerHTML = `<div class="empty-slots-note">No apps added yet. Tap (+) to add up to ${MAX_SLOTS}.</div>`;
+      } else {
+        linkSlots.forEach(item => {
+          const safeUrl = isSafeUrl(item.link) ? item.link : "#";
+          const hasGalleryImg = isSafeImageDataUrl(item.iconDataUrl);
+          const visualHtml = hasGalleryImg
+            ? `<img src="${item.iconDataUrl}" alt="${escapeHTML(item.name)}" class="link-slot-img" />`
+            : `<div class="link-slot-icon"><i class="fa-solid fa-cube"></i></div>`;
+
+          const a = document.createElement("a");
+          a.href = safeUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "link-slot-card";
+          a.innerHTML = `
+            ${visualHtml}
+            <span class="link-slot-name">${escapeHTML(item.name)}</span>
+          `;
+          grid.appendChild(a);
+        });
+      }
+
+      if (adminList) {
+        adminList.innerHTML = "";
+        if (linkSlots.length === 0) {
+          adminList.innerHTML = `<div style="font-size:0.72rem;color:#7ea88e;">No apps saved yet.</div>`;
+        } else {
+          linkSlots.forEach((item, idx) => {
+            const thumbHtml = isSafeImageDataUrl(item.iconDataUrl)
+              ? `<img src="${item.iconDataUrl}" alt="${escapeHTML(item.name)}" class="saved-slot-thumb" />`
+              : `<div class="saved-slot-thumb" style="display:flex;align-items:center;justify-content:center;color:#00ff66;"><i class="fa-solid fa-cube"></i></div>`;
+
+            const row = document.createElement("div");
+            row.className = "saved-slot-row";
+            row.innerHTML = `
+              ${thumbHtml}
+              <div class="saved-slot-meta">
+                <div class="saved-slot-title">${escapeHTML(item.name)}</div>
+                <div class="saved-slot-url">${escapeHTML(item.link)}</div>
+              </div>
+              <button class="btn-del-item" onclick="deleteSlotItem(${idx})">DEL</button>
+            `;
+            adminList.appendChild(row);
+          });
+        }
+      }
+    }
+
+    async function persistJsonBinState() {
+      const res = await fetch(JSONBIN_URL, {
+        method: "PUT",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": JSONBIN_API_KEY
+        },
+        body: JSON.stringify({
+          url: liveTargetUrl,
+          slots: linkSlots.slice(0, MAX_SLOTS),
+          updatedAt: new Date().toISOString()
+        })
+      });
+
+      const errData = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} - ${errData.message || "Request Rejected"}`);
+      }
+    }
+
+    async function fetchLatestLink(shouldRedirect = false) {
+      if (shouldRedirect) {
+        statusText.textContent = "Fetching latest link from JSONBin...";
+        appendTerminalLog("[SYNC] Requesting live target URL from JSONBin...");
+      }
+
+      try {
+        const freshUrl = `${JSONBIN_URL}/latest?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
+        const response = await fetch(freshUrl, {
+          method: "GET",
+          cache: "no-store",
+          headers: {
+            "X-Master-Key": JSONBIN_API_KEY,
+            "X-Bin-Meta": "false",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP Status " + response.status);
+        }
+
+        const data = await response.json();
+        const rootObj = data.record || data;
+        const extractedUrl = rootObj.url || rootObj.link || "";
+        const rawSlots = Array.isArray(rootObj.slots) ? rootObj.slots : [];
+
+        linkSlots = rawSlots.slice(0, MAX_SLOTS).filter(s => s && s.name && isSafeUrl(s.link));
+        renderLeftBoxSlots();
+
+        if (extractedUrl && isSafeUrl(extractedUrl)) {
+          liveTargetUrl = extractedUrl.trim();
+          if (shouldRedirect) {
+            statusText.textContent = "Redirecting to destination...";
+            appendTerminalLog("[SUCCESS] Launching: " + liveTargetUrl);
+            window.location.href = liveTargetUrl;
+          }
+        } else {
+          if (shouldRedirect) {
+            statusText.style.color = "#ffcc00";
+            statusText.textContent = "No target URL saved in JSONBin yet. Set via Admin (+).";
+          }
+        }
+      } catch (err) {
+        console.error("JSONBin Fetch Error:", err);
+        renderLeftBoxSlots();
+        if (shouldRedirect) {
+          statusText.style.color = "#ff5f56";
+          statusText.textContent = "Connection error while fetching JSONBin link.";
+          appendTerminalLog("[ERROR] Failed to sync JSONBin.");
+        }
+      }
+    }
+
+    fetchLatestLink(false);
+
+    openBtn.addEventListener("click", async () => {
+      if (!allChannelsJoined()) {
+        openBtn.classList.remove("shake");
+        void openBtn.offsetWidth;
+        openBtn.classList.add("shake");
+        statusText.style.color = "#ffcc00";
+        statusText.textContent = "Please join ALL 4 WhatsApp channels/groups first!";
+        return;
+      }
+
+      await fetchLatestLink(true);
+    });
+
+    /* ==========================================================================
+       MODULE 6: ADMIN PANEL (PASSWORD + GALLERY ICON + MAX 7 + DELETE)
+       ========================================================================== */
+    const passModal = document.getElementById("passModal");
+    const linkModal = document.getElementById("linkModal");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const targetLinkInput = document.getElementById("targetLinkInput");
+    const passMsg = document.getElementById("passMsg");
+    const linkMsg = document.getElementById("linkMsg");
+    const galleryFileInput = document.getElementById("galleryFileInput");
+    const galleryPreviewImg = document.getElementById("galleryPreviewImg");
+    const galleryStatusLabel = document.getElementById("galleryStatusLabel");
+
+    function resetGalleryPicker() {
+      selectedGalleryIconDataUrl = "";
+      galleryFileInput.value = "";
+      galleryPreviewImg.src = "";
+      galleryPreviewImg.style.display = "none";
+      galleryStatusLabel.textContent = "No gallery icon picked";
+    }
+
+    document.getElementById("pickGalleryBtn").addEventListener("click", () => {
+      galleryFileInput.click();
+    });
+
+    galleryFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        galleryStatusLabel.textContent = "Processing icon...";
+        const compressedDataUrl = await compressImageToIconDataUrl(file);
+        selectedGalleryIconDataUrl = compressedDataUrl;
+        galleryPreviewImg.src = compressedDataUrl;
+        galleryPreviewImg.style.display = "block";
+        galleryStatusLabel.textContent = file.name.slice(0, 18);
+      } catch (err) {
+        resetGalleryPicker();
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = err.message || "Could not load gallery image.";
+      }
+    });
+
+    function openAdminModal() {
+      passMsg.textContent = "";
+      adminPassInput.value = "";
+      passModal.style.display = "flex";
+    }
+
+    document.getElementById("adminBtn").addEventListener("click", openAdminModal);
+    document.getElementById("rightBoxPlusBtn").addEventListener("click", openAdminModal);
+
+    let headerTapCount = 0;
+    document.getElementById("headerTitle").addEventListener("click", () => {
+      headerTapCount++;
+      setTimeout(() => { headerTapCount = 0; }, 800);
+      if (headerTapCount >= 3) {
+        headerTapCount = 0;
+        openAdminModal();
+      }
+    });
+
+    document.getElementById("closePassModal").addEventListener("click", () => {
+      passModal.style.display = "none";
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", async () => {
+      if (adminPassInput.value.trim() === ADMIN_PASSWORD) {
+        passModal.style.display = "none";
+        linkMsg.style.color = "#ffcc00";
+        linkMsg.textContent = "Loading current data from JSONBin...";
+        linkModal.style.display = "flex";
+
+        await fetchLatestLink(false);
+        targetLinkInput.value = liveTargetUrl || "";
+        resetGalleryPicker();
+        renderLeftBoxSlots();
+        linkMsg.textContent = "";
+      } else {
+        passMsg.style.color = "#ff5f56";
+        passMsg.textContent = "Access Denied: Incorrect Password!";
+      }
+    });
+
+    document.getElementById("addSlotBtn").addEventListener("click", async () => {
+      if (linkSlots.length >= MAX_SLOTS) {
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = `Maximum ${MAX_SLOTS} items reached! Delete an old item first.`;
+        return;
+      }
+
+      const name = document.getElementById("slotNameInput").value.trim();
+      const url = document.getElementById("slotUrlInput").value.trim();
+
+      if (!name || !isSafeUrl(url)) {
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = "Enter valid App Name and http:// or https:// File Link!";
+        return;
+      }
+
+      if (!selectedGalleryIconDataUrl) {
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = "Please pick an Icon image from your Gallery!";
+        return;
+      }
+
+      linkMsg.style.color = "#ffcc00";
+      linkMsg.textContent = "Adding app & syncing to JSONBin...";
+
+      linkSlots.push({
+        id: String(Date.now()),
+        name,
+        link: url,
+        iconDataUrl: selectedGalleryIconDataUrl
+      });
+
+      try {
+        await persistJsonBinState();
+        document.getElementById("slotNameInput").value = "";
+        document.getElementById("slotUrlInput").value = "";
+        resetGalleryPicker();
+        renderLeftBoxSlots();
+        linkMsg.style.color = "#00ff66";
+        linkMsg.textContent = `Added "${name}" (${linkSlots.length}/${MAX_SLOTS})!`;
+        appendTerminalLog(`[ADMIN] Added app "${name}" with gallery icon -> ${url}`);
+      } catch (err) {
+        linkSlots.pop();
+        renderLeftBoxSlots();
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = err.message || "Failed to save app slot.";
+      }
+    });
+
+    window.deleteSlotItem = async function(index) {
+      if (!confirm("Delete this old app/file?")) return;
+      const removed = linkSlots.splice(index, 1);
+      linkMsg.style.color = "#ffcc00";
+      linkMsg.textContent = "Deleting & syncing...";
+      try {
+        await persistJsonBinState();
+        renderLeftBoxSlots();
+        linkMsg.style.color = "#00ff66";
+        linkMsg.textContent = "Old item deleted.";
+        appendTerminalLog(`[ADMIN] Deleted slot index ${index}`);
+      } catch (err) {
+        linkSlots.splice(index, 0, ...removed);
+        renderLeftBoxSlots();
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = err.message || "Failed to delete item.";
+      }
+    };
+
+    document.getElementById("closeLinkModal").addEventListener("click", () => {
+      linkModal.style.display = "none";
+    });
+
+    document.getElementById("updateLinkBtn").addEventListener("click", async () => {
+      const newUrl = targetLinkInput.value.trim();
+      if (!isSafeUrl(newUrl)) {
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = "Invalid URL! Must start with http:// or https://";
+        return;
+      }
+
+      linkMsg.style.color = "#ffcc00";
+      linkMsg.textContent = "Syncing new link to JSONBin cloud...";
+
+      const prevUrl = liveTargetUrl;
+      liveTargetUrl = newUrl;
+
+      try {
+        await persistJsonBinState();
+        linkMsg.style.color = "#00ff66";
+        linkMsg.textContent = "Target link updated globally across all phones!";
+        appendTerminalLog("[ADMIN] Target URL updated globally -> " + newUrl);
+
+        setTimeout(() => {
+          linkModal.style.display = "none";
+        }, 1200);
+      } catch (err) {
+        liveTargetUrl = prevUrl;
+        console.error("Update Error:", err);
+        linkMsg.style.color = "#ff5f56";
+        linkMsg.textContent = err.message || "Failed to update JSONBin.";
+      }
+    });
+  </script>
 </body>
-                                                                                         </html>
+</html>
