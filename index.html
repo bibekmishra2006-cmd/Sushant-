@@ -321,7 +321,7 @@
 
     .terminal-body {
       padding: 15px;
-      height: 175px;
+      height: 165px;
       overflow-y: auto;
       font-size: 0.82rem;
       line-height: 1.55;
@@ -348,11 +348,77 @@
     }
 
     /* ==========================================================================
-       6B. LEFT BOX (APP NAME + GALLERY ICON + FILE LINK) + RIGHT BOX ('+')
+       7. LOCK / UNLOCK BUTTON AREA
+       ========================================================================== */
+    .action-area {
+      position: relative;
+      margin-top: 22px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 82px;
+    }
+
+    .gate-btn {
+      position: relative;
+      z-index: 2;
+      padding: 13px 44px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+
+      color: var(--locked-text);
+      background: linear-gradient(135deg, #1c221f, #2a332e);
+      border: 2px solid #44524a;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .gate-btn.unlocked {
+      color: #000000;
+      background: linear-gradient(135deg, #00ff66, #00cc52);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.85);
+      cursor: pointer;
+      opacity: 1;
+    }
+
+    .gate-btn.unlocked:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 34px rgba(0, 255, 102, 1);
+    }
+
+    @keyframes shakeLocked {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shakeLocked 0.35s ease;
+    }
+
+    .status-text {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #a3ffcb;
+      text-align: center;
+      min-height: 22px;
+      padding: 0 10px;
+    }
+
+    /* ==========================================================================
+       8. LEFT BOX (UNLOCKED APPS & ICONS) + RIGHT BOX ('+' ADMIN TRIGGER)
        ========================================================================== */
     .dual-box-section {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 14px;
       display: grid;
       grid-template-columns: 1fr 112px;
       gap: 10px;
@@ -364,8 +430,14 @@
       border: 1.5px solid rgba(0, 255, 102, 0.45);
       border-radius: 12px;
       padding: 12px;
-      min-height: 124px;
+      min-height: 130px;
       box-shadow: 0 0 18px rgba(0, 255, 102, 0.14);
+      position: relative;
+    }
+
+    .left-links-box.is-locked {
+      border-color: rgba(122, 138, 128, 0.4);
+      box-shadow: none;
     }
 
     .box-top-label {
@@ -384,9 +456,21 @@
       gap: 8px;
     }
 
+    .locked-apps-banner {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 18px 8px;
+      border: 1px dashed rgba(255, 204, 0, 0.45);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffcc00;
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
     .link-slot-card {
-      background: rgba(0, 255, 102, 0.06);
-      border: 1px solid rgba(0, 255, 102, 0.35);
+      background: rgba(0, 255, 102, 0.07);
+      border: 1px solid rgba(0, 255, 102, 0.42);
       border-radius: 10px;
       padding: 9px 8px;
       text-decoration: none;
@@ -401,24 +485,24 @@
     }
 
     .link-slot-card:hover {
-      border-color: var(--primary-green);
-      background: rgba(0, 255, 102, 0.14);
+      border-color: #ffffff;
+      background: rgba(0, 255, 102, 0.16);
       transform: translateY(-1px);
     }
 
     .link-slot-img {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid rgba(0, 255, 102, 0.55);
+      border: 1px solid var(--primary-green);
       background: #030805;
     }
 
     .link-slot-icon {
       font-size: 1.25rem;
       color: var(--primary-green);
-      height: 38px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -487,98 +571,7 @@
     }
 
     /* ==========================================================================
-       7. ACTION AREA: FAINT LARGE 'CLICK HERE' + OVERLAPPING 'OPEN' BUTTON
-       ========================================================================== */
-    .action-area {
-      position: relative;
-      margin-top: 26px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100px;
-    }
-
-    .click-here-bg {
-      position: absolute;
-      bottom: 4px;
-      font-size: 2.35rem;
-      font-weight: 900;
-      letter-spacing: 3.5px;
-      color: rgba(255, 255, 255, 0.14);
-      text-transform: uppercase;
-      user-select: none;
-      pointer-events: none;
-      white-space: nowrap;
-      text-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
-      z-index: 1;
-      transition: color 0.3s ease;
-    }
-
-    .click-here-bg.unlocked-glow {
-      color: rgba(0, 255, 102, 0.22);
-    }
-
-    .open-btn {
-      position: relative;
-      z-index: 2;
-      margin-bottom: 20px;
-      padding: 14px 52px;
-      font-size: 1.22rem;
-      font-weight: 900;
-      letter-spacing: 2.5px;
-      border-radius: 50px;
-      text-transform: uppercase;
-      transition: all 0.35s ease;
-
-      color: var(--locked-text);
-      background: linear-gradient(135deg, #1c221f, #2a332e);
-      border: 2px solid #44524a;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-      cursor: not-allowed;
-      opacity: 0.72;
-    }
-
-    .open-btn.unlocked {
-      color: #000000;
-      background: linear-gradient(135deg, #00ff66, #00cc52);
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 24px rgba(0, 255, 102, 0.85);
-      cursor: pointer;
-      opacity: 1;
-    }
-
-    .open-btn.unlocked:hover {
-      transform: scale(1.06);
-      box-shadow: 0 0 36px rgba(0, 255, 102, 1);
-    }
-
-    .open-btn.unlocked:active {
-      transform: scale(0.97);
-    }
-
-    @keyframes shakeLocked {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-
-    .shake {
-      animation: shakeLocked 0.35s ease;
-    }
-
-    .status-text {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: #a3ffcb;
-      text-align: center;
-      min-height: 22px;
-      padding: 0 10px;
-    }
-
-    /* ==========================================================================
-       8. ADMIN MODALS (PASSWORD, GALLERY ICON + NAME + LINK, MAX 7 & DELETE)
+       9. ADMIN MODALS (PASSWORD, GALLERY ICON + NAME + LINK, MAX 7 & DELETE)
        ========================================================================== */
     .modal-overlay {
       display: none;
@@ -795,7 +788,7 @@
       <span class="pulse-indicator"></span>
       <span>SYS ONLINE • V19.5</span>
     </div>
-    <button class="admin-trigger" id="adminBtn" title="Admin Link Control">⚙️</button>
+    <button class="admin-trigger" id="adminBtn" title="Admin App Control">⚙️</button>
   </div>
 
   <!-- Main Content Container -->
@@ -862,11 +855,19 @@
       <div class="terminal-body" id="terminalBody"><span id="typedText"></span><span class="cursor"></span></div>
     </div>
 
-    <!-- Left Box (App Name + Gallery Icon + File Link) + Right Box ('+' Admin Trigger) -->
+    <!-- Lock / Unlocked Button Area -->
+    <div class="action-area">
+      <button class="gate-btn" id="gateBtn" aria-disabled="true">LOCKED 🔒</button>
+    </div>
+
+    <!-- Live Status Message -->
+    <div class="status-text" id="statusText">Join all 4 WhatsApp channels/groups above to unlock apps.</div>
+
+    <!-- Left Box (App Name + Gallery Icon + Link) + Right Box ('+' Admin Trigger) -->
     <div class="dual-box-section">
-      <div class="left-links-box">
+      <div class="left-links-box is-locked" id="leftLinksBox">
         <div class="box-top-label">
-          <span>LEFT BOX // APPS &amp; FILES</span>
+          <span id="leftBoxLockTag">LEFT BOX // 🔒 LOCKED</span>
           <span id="slotCounterBadge">0/7</span>
         </div>
         <div class="left-links-grid" id="leftLinksGrid"></div>
@@ -874,26 +875,17 @@
 
       <div class="right-plus-box">
         <span style="font-size:0.62rem;color:#99ffbb;">ADMIN</span>
-        <button class="plus-action-btn" id="rightBoxPlusBtn" title="Add App Name, File Link &amp; Gallery Icon">+</button>
+        <button class="plus-action-btn" id="rightBoxPlusBtn" title="Add App Name, Link &amp; Gallery Icon">+</button>
         <span class="right-plus-caption">ADD / DEL<br/>(MAX 7)</span>
       </div>
     </div>
-
-    <!-- Action Area: OPEN Button Slightly Overlapping Large Faint CLICK HERE -->
-    <div class="action-area">
-      <button class="open-btn" id="openBtn" aria-disabled="true">LOCKED 🔒</button>
-      <div class="click-here-bg" id="clickHereBg">CLICK HERE</div>
-    </div>
-
-    <!-- Live Sync Status Message -->
-    <div class="status-text" id="statusText">Join all 4 WhatsApp channels/groups above to unlock OPEN button.</div>
   </div>
 
   <!-- Admin Password Modal -->
   <div class="modal-overlay" id="passModal">
     <div class="modal-box">
       <div class="modal-title">ADMIN ACCESS</div>
-      <div class="modal-desc">Enter password to add/delete up to 7 apps/files or update target URL.</div>
+      <div class="modal-desc">Enter password to add/delete up to 7 apps or links with gallery icon.</div>
       <input type="password" id="adminPassInput" class="modal-input" placeholder="Enter Password" />
       <div class="modal-btns">
         <button class="btn-save" id="unlockBtn">UNLOCK</button>
@@ -903,14 +895,14 @@
     </div>
   </div>
 
-  <!-- Admin App Name + File Link + Gallery Icon Modal -->
+  <!-- Admin App Name + Link + Gallery Icon Modal -->
   <div class="modal-overlay" id="linkModal">
     <div class="modal-box">
-      <div class="modal-title">ADMIN PANEL // MAX 7 APPS</div>
-      <div class="modal-desc">Enter App Name, File Link, and pick Icon directly from your Gallery.</div>
+      <div class="modal-title">ADMIN PANEL // MAX 7 ITEMS</div>
+      <div class="modal-desc">Enter App/Video Name, Link (e.g. Insta/File link), and pick Icon from Gallery.</div>
 
-      <input type="text" id="slotNameInput" class="modal-input" placeholder="App Name (e.g. FF VIP Panel)" />
-      <input type="url" id="slotUrlInput" class="modal-input" placeholder="File Link (https://...)" />
+      <input type="text" id="slotNameInput" class="modal-input" placeholder="Name (e.g. Insta Reel / FF App)" />
+      <input type="url" id="slotUrlInput" class="modal-input" placeholder="Link (https://...)" />
 
       <!-- Gallery File Picker -->
       <div class="gallery-picker-box">
@@ -924,18 +916,14 @@
         <input type="file" id="galleryFileInput" accept="image/*" style="display:none;" />
       </div>
 
-      <button class="btn-save" id="addSlotBtn" style="width:100%;margin-bottom:14px;">+ ADD APP &amp; SYNC (MAX 7)</button>
-
-      <div style="font-size:0.74rem;color:#99ffbb;margin-bottom:6px;">OPEN Button Target Link (Global Sync):</div>
-      <input type="url" id="targetLinkInput" class="modal-input" placeholder="https://..." />
       <div class="modal-btns">
-        <button class="btn-save" id="updateLinkBtn">UPDATE TARGET</button>
+        <button class="btn-save" id="addSlotBtn">+ ADD &amp; SYNC (MAX 7)</button>
         <button class="btn-cancel" id="closeLinkModal">CLOSE</button>
       </div>
       <div class="modal-msg" id="linkMsg"></div>
 
       <div class="saved-slots-wrap">
-        <div style="font-size:0.74rem;color:#00ff66;margin-bottom:8px;">SAVED APPS (<span id="modalSlotCount">0</span>/7):</div>
+        <div style="font-size:0.74rem;color:#00ff66;margin-bottom:8px;">SAVED ITEMS (<span id="modalSlotCount">0</span>/7):</div>
         <div id="adminSlotsList"></div>
       </div>
     </div>
@@ -957,10 +945,10 @@
       "https://chat.whatsapp.com/JIzz85ssO4SEWHzxYG1eRw?s=sw&p=a&iam=2"
     ];
 
-    let liveTargetUrl = "";
     let linkSlots = [];
     let selectedGalleryIconDataUrl = "";
     const joinedChannels = [false, false, false, false];
+    let leftBoxUnlocked = false;
 
     function isSafeUrl(url) {
       try {
@@ -981,9 +969,6 @@
       }[tag]));
     }
 
-    /* ==========================================================================
-       COMPRESS GALLERY IMAGE TO COMPACT ICON DATA URL (FOR FAST JSONBIN SYNC)
-       ========================================================================== */
     function compressImageToIconDataUrl(file, maxSize = 96, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1138,15 +1123,15 @@
       "[001/100] Booting SUSHANT X OPERATING PANEL SYSTEM...",
       "[002/100] initKernel({ mode: 'MATRIX_FLOWER_RAIN', slots: 7 });",
       "[003/100] Verifying global JSONBin cloud handshake...",
-      "async function syncLiveGateway() {",
+      "async function syncAppSlots() {",
       "  const endpoint = `${JSONBIN_URL}/latest?t=${Date.now()}`;",
       "  const res = await fetch(endpoint, { cache: 'no-store' });",
       "  const payload = await res.json();",
-      "  return { url: payload.url, slots: payload.slots };",
+      "  return payload.slots || [];",
       "}",
       "[004/100] Checking 4 WhatsApp Channel/Group verifications...",
       "[005/100] let gateStatus = 'LOCKED_UNTIL_ALL_4_JOINED';",
-      "[006/100] Complete all 4 WhatsApp joins to activate OPEN button."
+      "[006/100] Join all 4, click UNLOCKED, then tap left icons."
     ];
 
     const fullTerminalText = codeLines.join("\n");
@@ -1170,11 +1155,12 @@
     }
 
     /* ==========================================================================
-       MODULE 4: 4 WHATSAPP CHANNEL/GROUP GATEWAY UNLOCK LOGIC
+       MODULE 4: 4 WHATSAPP CHANNEL/GROUP GATEWAY -> LOCKED / UNLOCKED BUTTON
        ========================================================================== */
-    const openBtn = document.getElementById("openBtn");
-    const clickHereBg = document.getElementById("clickHereBg");
+    const gateBtn = document.getElementById("gateBtn");
     const statusText = document.getElementById("statusText");
+    const leftLinksBox = document.getElementById("leftLinksBox");
+    const leftBoxLockTag = document.getElementById("leftBoxLockTag");
 
     function allChannelsJoined() {
       return joinedChannels.every(Boolean);
@@ -1182,16 +1168,15 @@
 
     function checkUnlockState() {
       if (allChannelsJoined()) {
-        openBtn.classList.add("unlocked");
-        openBtn.textContent = "OPEN";
-        openBtn.setAttribute("aria-disabled", "false");
-        clickHereBg.classList.add("unlocked-glow");
+        gateBtn.classList.add("unlocked");
+        gateBtn.textContent = "UNLOCKED 🔓";
+        gateBtn.setAttribute("aria-disabled", "false");
         statusText.style.color = "#00ff66";
-        statusText.textContent = "All 4 WhatsApp links verified! Press OPEN to launch.";
-        appendTerminalLog("[UNLOCKED] All 4 WhatsApp channels/groups verified. OPEN button active.");
+        statusText.textContent = "All 4 joined! Tap UNLOCKED to reveal left box apps.";
+        appendTerminalLog("[READY] All 4 WhatsApp channels/groups joined. Button is UNLOCKED.");
       } else {
         const remaining = joinedChannels.filter(v => !v).length;
-        statusText.textContent = `Join remaining ${remaining} WhatsApp channel/group(s) to unlock OPEN.`;
+        statusText.textContent = `Join remaining ${remaining} WhatsApp channel/group(s) to unlock.`;
       }
     }
 
@@ -1212,8 +1197,27 @@
       });
     });
 
+    gateBtn.addEventListener("click", async () => {
+      if (!allChannelsJoined()) {
+        gateBtn.classList.remove("shake");
+        void gateBtn.offsetWidth;
+        gateBtn.classList.add("shake");
+        statusText.style.color = "#ffcc00";
+        statusText.textContent = "Join ALL 4 WhatsApp channels/groups first!";
+        return;
+      }
+
+      leftBoxUnlocked = true;
+      leftLinksBox.classList.remove("is-locked");
+      leftBoxLockTag.textContent = "LEFT BOX // 🔓 UNLOCKED";
+      statusText.style.color = "#00ff66";
+      statusText.textContent = "Left box unlocked! Tap any app icon on the left to open its link.";
+      appendTerminalLog("[UNLOCKED] Left box apps revealed. Tap an icon to launch link.");
+      await fetchLatestSlots();
+    });
+
     /* ==========================================================================
-       MODULE 5: JSONBIN REAL-TIME APP SLOTS (NAME + GALLERY ICON + FILE LINK)
+       MODULE 5: JSONBIN REAL-TIME APP SLOTS (NAME + GALLERY ICON + LINK)
        ========================================================================== */
     function renderLeftBoxSlots() {
       const grid = document.getElementById("leftLinksGrid");
@@ -1225,7 +1229,9 @@
       if (modalCount) modalCount.textContent = String(linkSlots.length);
 
       grid.innerHTML = "";
-      if (linkSlots.length === 0) {
+      if (!leftBoxUnlocked) {
+        grid.innerHTML = `<div class="locked-apps-banner">🔒 APPS LOCKED<br/>Join all 4 groups &amp; press UNLOCKED to view &amp; open icons.</div>`;
+      } else if (linkSlots.length === 0) {
         grid.innerHTML = `<div class="empty-slots-note">No apps added yet. Tap (+) to add up to ${MAX_SLOTS}.</div>`;
       } else {
         linkSlots.forEach(item => {
@@ -1251,7 +1257,7 @@
       if (adminList) {
         adminList.innerHTML = "";
         if (linkSlots.length === 0) {
-          adminList.innerHTML = `<div style="font-size:0.72rem;color:#7ea88e;">No apps saved yet.</div>`;
+          adminList.innerHTML = `<div style="font-size:0.72rem;color:#7ea88e;">No items saved yet.</div>`;
         } else {
           linkSlots.forEach((item, idx) => {
             const thumbHtml = isSafeImageDataUrl(item.iconDataUrl)
@@ -1283,7 +1289,6 @@
           "X-Master-Key": JSONBIN_API_KEY
         },
         body: JSON.stringify({
-          url: liveTargetUrl,
           slots: linkSlots.slice(0, MAX_SLOTS),
           updatedAt: new Date().toISOString()
         })
@@ -1295,12 +1300,7 @@
       }
     }
 
-    async function fetchLatestLink(shouldRedirect = false) {
-      if (shouldRedirect) {
-        statusText.textContent = "Fetching latest link from JSONBin...";
-        appendTerminalLog("[SYNC] Requesting live target URL from JSONBin...");
-      }
-
+    async function fetchLatestSlots() {
       try {
         const freshUrl = `${JSONBIN_URL}/latest?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
         const response = await fetch(freshUrl, {
@@ -1320,50 +1320,17 @@
 
         const data = await response.json();
         const rootObj = data.record || data;
-        const extractedUrl = rootObj.url || rootObj.link || "";
         const rawSlots = Array.isArray(rootObj.slots) ? rootObj.slots : [];
 
         linkSlots = rawSlots.slice(0, MAX_SLOTS).filter(s => s && s.name && isSafeUrl(s.link));
         renderLeftBoxSlots();
-
-        if (extractedUrl && isSafeUrl(extractedUrl)) {
-          liveTargetUrl = extractedUrl.trim();
-          if (shouldRedirect) {
-            statusText.textContent = "Redirecting to destination...";
-            appendTerminalLog("[SUCCESS] Launching: " + liveTargetUrl);
-            window.location.href = liveTargetUrl;
-          }
-        } else {
-          if (shouldRedirect) {
-            statusText.style.color = "#ffcc00";
-            statusText.textContent = "No target URL saved in JSONBin yet. Set via Admin (+).";
-          }
-        }
       } catch (err) {
         console.error("JSONBin Fetch Error:", err);
         renderLeftBoxSlots();
-        if (shouldRedirect) {
-          statusText.style.color = "#ff5f56";
-          statusText.textContent = "Connection error while fetching JSONBin link.";
-          appendTerminalLog("[ERROR] Failed to sync JSONBin.");
-        }
       }
     }
 
-    fetchLatestLink(false);
-
-    openBtn.addEventListener("click", async () => {
-      if (!allChannelsJoined()) {
-        openBtn.classList.remove("shake");
-        void openBtn.offsetWidth;
-        openBtn.classList.add("shake");
-        statusText.style.color = "#ffcc00";
-        statusText.textContent = "Please join ALL 4 WhatsApp channels/groups first!";
-        return;
-      }
-
-      await fetchLatestLink(true);
-    });
+    fetchLatestSlots();
 
     /* ==========================================================================
        MODULE 6: ADMIN PANEL (PASSWORD + GALLERY ICON + MAX 7 + DELETE)
@@ -1371,7 +1338,6 @@
     const passModal = document.getElementById("passModal");
     const linkModal = document.getElementById("linkModal");
     const adminPassInput = document.getElementById("adminPassInput");
-    const targetLinkInput = document.getElementById("targetLinkInput");
     const passMsg = document.getElementById("passMsg");
     const linkMsg = document.getElementById("linkMsg");
     const galleryFileInput = document.getElementById("galleryFileInput");
@@ -1434,11 +1400,10 @@
       if (adminPassInput.value.trim() === ADMIN_PASSWORD) {
         passModal.style.display = "none";
         linkMsg.style.color = "#ffcc00";
-        linkMsg.textContent = "Loading current data from JSONBin...";
+        linkMsg.textContent = "Loading current items from JSONBin...";
         linkModal.style.display = "flex";
 
-        await fetchLatestLink(false);
-        targetLinkInput.value = liveTargetUrl || "";
+        await fetchLatestSlots();
         resetGalleryPicker();
         renderLeftBoxSlots();
         linkMsg.textContent = "";
@@ -1460,7 +1425,7 @@
 
       if (!name || !isSafeUrl(url)) {
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = "Enter valid App Name and http:// or https:// File Link!";
+        linkMsg.textContent = "Enter valid Name and http:// or https:// Link!";
         return;
       }
 
@@ -1471,7 +1436,7 @@
       }
 
       linkMsg.style.color = "#ffcc00";
-      linkMsg.textContent = "Adding app & syncing to JSONBin...";
+      linkMsg.textContent = "Adding item & syncing to JSONBin...";
 
       linkSlots.push({
         id: String(Date.now()),
@@ -1488,17 +1453,17 @@
         renderLeftBoxSlots();
         linkMsg.style.color = "#00ff66";
         linkMsg.textContent = `Added "${name}" (${linkSlots.length}/${MAX_SLOTS})!`;
-        appendTerminalLog(`[ADMIN] Added app "${name}" with gallery icon -> ${url}`);
+        appendTerminalLog(`[ADMIN] Added "${name}" with gallery icon -> ${url}`);
       } catch (err) {
         linkSlots.pop();
         renderLeftBoxSlots();
         linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = err.message || "Failed to save app slot.";
+        linkMsg.textContent = err.message || "Failed to save item.";
       }
     });
 
     window.deleteSlotItem = async function(index) {
-      if (!confirm("Delete this old app/file?")) return;
+      if (!confirm("Delete this old item?")) return;
       const removed = linkSlots.splice(index, 1);
       linkMsg.style.color = "#ffcc00";
       linkMsg.textContent = "Deleting & syncing...";
@@ -1518,37 +1483,6 @@
 
     document.getElementById("closeLinkModal").addEventListener("click", () => {
       linkModal.style.display = "none";
-    });
-
-    document.getElementById("updateLinkBtn").addEventListener("click", async () => {
-      const newUrl = targetLinkInput.value.trim();
-      if (!isSafeUrl(newUrl)) {
-        linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = "Invalid URL! Must start with http:// or https://";
-        return;
-      }
-
-      linkMsg.style.color = "#ffcc00";
-      linkMsg.textContent = "Syncing new link to JSONBin cloud...";
-
-      const prevUrl = liveTargetUrl;
-      liveTargetUrl = newUrl;
-
-      try {
-        await persistJsonBinState();
-        linkMsg.style.color = "#00ff66";
-        linkMsg.textContent = "Target link updated globally across all phones!";
-        appendTerminalLog("[ADMIN] Target URL updated globally -> " + newUrl);
-
-        setTimeout(() => {
-          linkModal.style.display = "none";
-        }, 1200);
-      } catch (err) {
-        liveTargetUrl = prevUrl;
-        console.error("Update Error:", err);
-        linkMsg.style.color = "#ff5f56";
-        linkMsg.textContent = err.message || "Failed to update JSONBin.";
-      }
     });
   </script>
 </body>
